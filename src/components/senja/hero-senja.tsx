@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { AulaBarat, Lampu, LatarDepan, Pepohonan, RimAtap } from "./aula-barat";
-import { gaya } from "./gaya";
 import { NavSenja } from "./nav-senja";
 import { Panggung } from "./panggung";
+import { Pemandangan } from "./pemandangan";
 
 type Props = {
   /** Saat senja sebelum scroll: 0 matahari di atas atap, 1 malam. */
@@ -16,36 +14,12 @@ type Props = {
 };
 
 export function HeroSenja({ awal, tanggal, tempat, kabar, tombol }: Props) {
-  const g = gaya(awal);
   return (
     <>
-      <NavSenja />
-      <Panggung awal={awal}>
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="langit" />
-          <div data-lapisan="malam" className="langit-malam" style={g.malam} />
-          <Berlapis nama="awan" gaya={g.awan}>
-            <div className="awan top-[33%] h-[42%] bg-[url(/senja/awan-jauh.webp)]" />
-          </Berlapis>
-          <div data-lapisan="pendar" className="di-matahari" style={g.pendar}>
-            <div className="pendar-luas" />
-          </div>
-          <div data-lapisan="matahari" className="di-matahari" style={g.matahari}>
-            <div className="inti-surya" />
-          </div>
-          <Berlapis nama="awan" gaya={g.awan}>
-            <div className="awan top-[50%] h-[28%] bg-[url(/senja/awan-dekat.webp)]" />
-          </Berlapis>
-          <div data-lapisan="kabut" className="kabut" style={g.kabut} />
-          <Pepohonan p={awal} />
-          <div data-lapisan="kabut" className="kabut opacity-40" style={g.kabut} />
-        </div>
-        <div className="absolute inset-0 -z-10">
-          <AulaBarat />
-          <Lampu p={awal} />
-          <RimAtap p={awal} />
-          <LatarDepan />
-          <div aria-hidden className="bintik" />
+      <NavSenja logoBesar />
+      <Panggung label="Jazz Aula Barat" gerak="terbenam" awal={awal} panjang={90}>
+        <div data-panggung className="absolute inset-0 -z-10">
+          <Pemandangan p={awal} label="Siluet Aula Barat ITB saat matahari terbenam" />
         </div>
 
         <div className="flex flex-col items-center px-5 pt-[clamp(3.75rem,8.5svh,5.5rem)] text-center">
@@ -72,13 +46,5 @@ export function HeroSenja({ awal, tanggal, tempat, kabar, tombol }: Props) {
         </div>
       </Panggung>
     </>
-  );
-}
-
-function Berlapis({ nama, gaya, children }: { nama: string; gaya: React.CSSProperties; children: ReactNode }) {
-  return (
-    <div data-lapisan={nama} className="absolute inset-0" style={gaya}>
-      {children}
-    </div>
   );
 }
