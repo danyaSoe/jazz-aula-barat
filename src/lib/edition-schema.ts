@@ -66,7 +66,12 @@ export const editionSchema = z.strictObject({
   tema: teks,
   deskripsi: teks,
   lineup: z.array(z.strictObject({ nama: teks, peran: teks.optional() })).min(1),
-  poster: z.strictObject({ src: berkas, alt: teks }),
+  poster: z.strictObject({
+    src: berkas,
+    alt: teks,
+    /** Bagian yang terlihat saat poster menjadi pita: posisi x dan y dalam persen. */
+    fokus: z.string().regex(/^\d{1,3}% \d{1,3}%$/, 'Tulis fokus seperti "50% 30%".').default("50% 50%"),
+  }),
   foto: z.array(fotoSchema),
   video: z.array(
     z.strictObject({

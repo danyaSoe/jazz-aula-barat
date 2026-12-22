@@ -13,7 +13,8 @@
   ],
   "poster": {
     "src": "/placeholder/edisi-contoh-d.svg",
-    "alt": "Poster contoh gelap yang hampir seluruhnya tipografi"
+    "alt": "Poster contoh gelap yang hampir seluruhnya tipografi",
+    "fokus": "50% 52%"
   },
   "foto": [
     {
