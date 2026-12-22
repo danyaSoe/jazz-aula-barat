@@ -35,13 +35,13 @@ export function VideoYoutube({ judul, id }: { judul: string; id: string | null }
     <button
       type="button"
       onClick={() => setPutar(true)}
-      className="group relative isolate flex aspect-video w-full cursor-pointer flex-col items-start justify-between overflow-hidden bg-latar p-5 text-left text-teks md:p-8"
+      className="group relative isolate flex aspect-video w-full cursor-pointer flex-col items-start justify-between overflow-hidden bg-nila p-5 text-left text-gading md:p-8"
     >
-      <span className="text-xl leading-tight font-bold underline-offset-4 group-hover:underline md:text-3xl">
+      <span className="font-tajuk text-3xl leading-none font-semibold underline-offset-4 group-hover:underline md:text-4xl">
         <span className="sr-only">Putar video: </span>
         {judul}
       </span>
-      <span aria-hidden className="absolute top-1/2 left-1/2 grid aspect-square w-[clamp(4.5rem,14%,7rem)] -translate-1/2 place-items-center rounded-full bg-aksen text-latar transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:transition-none">
+      <span aria-hidden className="absolute top-1/2 left-1/2 grid aspect-square w-[clamp(4.5rem,14%,7rem)] -translate-1/2 place-items-center rounded-full bg-ambar text-malam transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:transition-none">
         <svg viewBox="0 0 24 24" className="ml-[8%] w-1/2 fill-current">
           <path d="M5 3l16 9-16 9z" />
         </svg>
