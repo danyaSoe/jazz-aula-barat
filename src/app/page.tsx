@@ -1,6 +1,7 @@
-import { redirect } from "next/navigation";
+import { Beranda } from "@/components/beranda";
+import { loadEditions } from "@/lib/editions";
+import { situs } from "@/lib/situs";
 
-// Sementara, sampai beranda dibuat.
-export default function Beranda() {
-  redirect("/pratinjau");
+export default function Page() {
+  return <Beranda edisi={loadEditions()} status={situs.status} />;
 }
