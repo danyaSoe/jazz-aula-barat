@@ -95,4 +95,6 @@ Jalankan `npm run check:placeholder` untuk melihat yang tersisa dan letaknya.
 
 - **Video:** ganti `"url": null` dengan tautan YouTube, lalu isi `judul`.
 
+  Video baru dimuat dari YouTube setelah pengunjung mengkliknya.
+- **Belum ada foto atau video:** tulis `"foto": []` dan `"video": []`. Halaman edisi menampilkan keterangan singkat. Kotak "Dibutuhkan" hanya tampil di edisi dengan `isPlaceholder: true`.
 - **Edisi contoh:** setelah ada edisi asli, hapus `content/editions/edisi-contoh-*.json` dan folder `public/placeholder/`. Tes memakai `edisi-contoh-a` sebagai bahan uji, jadi arahkan `contoh()` di `tests/editions.test.ts` ke edisi lain.
