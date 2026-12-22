@@ -51,7 +51,7 @@ Tidak ada kode yang perlu diubah.
 | `tanggal` | `"TTTT-BB-HH"`, atau `"[PERLU DATA]"` |
 | `tema`, `deskripsi` | Teks |
 | `lineup` | Daftar `{ "nama": "...", "peran": "..." }`. `peran` boleh dihapus |
-| `poster` | `src` (path dari folder `public`), `alt` (gambaran isi poster), dan `fokus` (bagian yang terlihat saat poster menjadi pita, misalnya `"50% 30%"`; boleh dihapus) |
+| `poster` | `src` (path dari folder `public`) dan `alt` (gambaran isi poster). Poster selalu tampil utuh |
 | `foto` | Daftar foto, boleh kosong: `[]` |
 | `video` | Daftar `{ "judul": "...", "url": "https://youtu.be/..." }`, boleh kosong: `[]` |
 | `isPlaceholder` | `true` menampilkan label "Placeholder" |
