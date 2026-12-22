@@ -2,7 +2,14 @@
 
 Situs Jazz Aula Barat (JAB), konser jazz tahunan di Aula Barat ITB. Dibuat dengan Next.js, TypeScript, dan Tailwind CSS.
 
-Saat ini baru fondasinya yang ada. Beranda, filosofi, arsip, detail edisi, dan tiket belum dibuat, jadi `/` sementara mengarah ke `/pratinjau`, yang menampilkan semua edisi berdampingan.
+| Halaman | Isi |
+|---|---|
+| `/` | Beranda |
+| `/filosofi` | Cerita matahari terbenam |
+| `/arsip`, `/arsip/<slug>` | Semua edisi dan detail tiap edisi |
+| `/tiket` | Prototipe pembelian. Hanya simulasi, tanpa pembayaran sungguhan |
+| `/pratinjau` | Alat kerja: semua edisi berdampingan |
+| `/pratinjau/beranda/segera`, `/dijual`, `/selesai` | Alat kerja: beranda dalam tiap status |
 
 ## Menjalankan
 
@@ -13,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Buka http://localhost:3000/pratinjau.
+Buka http://localhost:3000.
 
 | Perintah | Fungsi |
 |---|---|
