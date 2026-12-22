@@ -41,14 +41,13 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
   const [sibuk, setSibuk] = useState(false);
 
   const judul = useRef<HTMLHeadingElement>(null);
-  const pertama = useRef(true);
+  const langkahLalu = useRef(langkah);
   useEffect(() => {
     // Pindah langkah memindahkan fokus, supaya pembaca layar dan keyboard ikut berpindah.
-    if (pertama.current) pertama.current = false;
-    else {
-      judul.current?.focus({ preventScroll: true });
-      judul.current?.scrollIntoView({ block: "center" });
-    }
+    if (langkahLalu.current === langkah) return;
+    langkahLalu.current = langkah;
+    judul.current?.focus({ preventScroll: true });
+    judul.current?.scrollIntoView({ block: "center" });
   }, [langkah]);
 
   const jalankan = useCallback(async (kerja: () => Promise<void>) => {
