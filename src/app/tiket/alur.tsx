@@ -145,8 +145,8 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
   const maju = ke / (urutan.length - 1);
 
   return (
-    <>
-      <div className="relative isolate h-[clamp(23rem,58svh,34rem)] text-gading">
+    <main className="bg-malam text-gading">
+      <div className="relative isolate h-[clamp(23rem,58svh,34rem)]">
         <div className="pelan absolute inset-0 -z-10">
           <Pemandangan p={maju} />
         </div>
@@ -159,8 +159,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
         </div>
       </div>
 
-      <main className="min-h-[34rem] bg-malam text-gading">
-        <div className="mx-auto max-w-5xl px-5 pt-8 pb-16 md:px-10">
+      <div className="mx-auto min-h-[34rem] max-w-5xl px-5 pt-8 pb-16 md:px-10">
         <nav aria-label="Langkah pembelian">
           <p className="font-bold md:hidden">
             Langkah {ke + 1} dari {urutan.length}
@@ -381,9 +380,8 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
             </>
           )}
         </div>
-        </div>
-      </main>
-    </>
+      </div>
+    </main>
   );
 }
 

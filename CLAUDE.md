@@ -11,9 +11,9 @@ Fakta produk ada di `PRODUCT.md`. Arah visual ada di `DESIGN.md`. Cara mengisi d
 
 ## Arah visual: Satu Malam di Aula Barat
 
-- `DESIGN.md` adalah acuannya. Baru token dan hero beranda yang memakainya; halaman lain masih bertampilan lama sampai disetujui.
+- `DESIGN.md` adalah acuannya.
 - Langit, ufuk, tata letak, dan huruf sama untuk semua edisi. Yang berganti hanya poster dan `theme.cahaya`.
-- Poster tampil utuh, kecuali di pita `Layers`, yang memakai potongan pilihan panitia. Jangan diberi filter, diwarnai ulang, atau ditimpa teks.
+- Poster selalu tampil utuh lewat `Poster`. Jangan dipotong, diberi filter, diwarnai ulang, atau ditimpa teks.
 - Logo hanya di atas area gelap, tanpa kotak atau bayangan.
 
 ## Struktur
@@ -22,16 +22,15 @@ Fakta produk ada di `PRODUCT.md`. Arah visual ada di `DESIGN.md`. Cara mengisi d
 - `src/lib/edition-schema.ts`: skema Zod, termasuk pemeriksaan kontras.
 - `src/lib/editions.ts`: `loadEditions()`, satu-satunya cara membaca edisi. Data yang salah melempar error, sehingga `next build` gagal.
 - `content/situs.json`, dibaca lewat `src/lib/situs.ts`: status acara, lokasi, dan kontak.
-- `src/lib/theme.ts`: `themeVars()` mengubah tema menjadi CSS variables, `TEMA_JAB` untuk halaman umum. `fontFaces()` kosong, sisa tampilan lama.
-- `src/components/senja/`: hero beranda. `gaya.ts` mengatur gerak tiap lapisan, `aula-barat.tsx` berisi gambar gedung.
-- `src/components/horizon.tsx`: `Horizon` dan `Sun`, tampilan lama. Jangan dipakai di halaman baru.
-- `src/components/layers.tsx`: pita edisi di bawah ufuk. `site-header.tsx` diletakkan di dalam `Horizon`.
+- `src/lib/theme.ts`: `themeVars()` mengubah tema menjadi CSS variables, `TEMA_JAB` untuk halaman umum, `saatEdisi()` untuk letak matahari tiap edisi.
+- `src/components/senja/pemandangan.tsx`: satu-satunya langit, matahari, dan Aula Barat. Jangan membuat versi lain. `gaya.ts` mengatur gerak, `panggung.tsx` menjalankannya mengikuti scroll, `aula-barat.tsx` berisi gambar, `nav-senja.tsx` navigasi semua halaman.
+- `src/components/deret-edisi.tsx`: beberapa poster di satu ufuk, untuk beranda dan filosofi.
 - `src/services/tiket/types.ts`: kontrak `TicketService` dan `AuthService`. UI hanya mengimpor file ini. `mock.ts` hanya dikenal oleh `src/app/tiket/prototipe.tsx`; ganti komponen itu saat backend siap.
 
 ## Saat mengubah kode
 
 - Jangan menulis kode khusus untuk satu edisi (`if (slug === ...)`). Tambahkan kolom ke skema kalau tema butuh hal baru.
-- Pakai token `malam`, `nila`, `lembayung`, `mawar`, `bara`, `ambar`, `surya`, `gading`, `cahaya` dan huruf `font-tajuk`, `font-sans`, bukan nilai warna langsung. `latar`, `teks`, `aksen`, `matahari`, `tanah`, dan `font-judul` hanya untuk halaman lama.
+- Pakai token `malam`, `nila`, `lembayung`, `mawar`, `bara`, `ambar`, `surya`, `gading`, `cahaya`, `galat` dan huruf `font-tajuk`, `font-sans`, bukan nilai warna langsung.
 - Alur tiket masih simulasi: label "Simulasi" harus terlihat, dan data pembeli hanya boleh ada di state React. Jangan menaruhnya di storage, URL, cookie, atau log.
 - Skema berubah berarti README dan tes ikut diperbarui.
 

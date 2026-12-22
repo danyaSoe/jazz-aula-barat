@@ -44,7 +44,7 @@ export default function Arsip() {
           {edisi.map((e, i) => (
             <li key={e.slug} className="relative row-span-2 row-start-1 grid snap-start grid-rows-subgrid" style={{ ...themeVars(e.theme), gridColumn: i + 1 }}>
               <Link href={`/arsip/${e.slug}`} className="group row-span-2 grid grid-rows-subgrid pr-[5%] pl-[37%] focus-visible:-outline-offset-8">
-                <div className="self-end pt-[19rem] transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none md:pt-[max(19rem,42svh)]">
+                <div className="self-end pt-[24rem] transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none md:pt-[max(23rem,48svh)]">
                   <Poster poster={e.poster} sizes="(min-width: 40rem) 20rem, 55vw" />
                 </div>
                 <div className="pt-6 pb-16">

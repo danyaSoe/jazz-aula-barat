@@ -36,6 +36,7 @@ export function Pemandangan({ p, sampai = p, gerak = "terbenam", gedung = true, 
 
   return (
     <div {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })} className={`pemandangan ${className}`}>
+      <link rel="preload" as="image" href="/senja/awan-jauh.webp" />
       <div className="langit" />
       <div data-lapisan="malam" className="langit-malam" style={malam} />
       <div data-lapisan="awan" className="absolute inset-0" style={g.awan}>
