@@ -28,3 +28,31 @@
   ::selection { background: var(--color-matahari); color: var(--color-tanah); }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 }
+
+/* Beranda: poster utuh di dalam matahari. Semua ukuran turunan dari tinggi poster. */
+.bingkai-matahari {
+  --poster: clamp(11rem, 36svh, 20rem);
+  width: calc(var(--poster) * 800 / 1130);
+  /* Ruang untuk matahari yang menonjol di atas poster, supaya tidak menutupi teks. */
+  margin-top: calc(var(--poster) * (var(--tinggi) - 0.25));
+}
+@media (min-width: 48rem) {
+  .bingkai-matahari {
+    --poster: clamp(18rem, min(56svh, 33vw), 31rem);
+    /* Matahari menonjol 0,4 kali tinggi poster di tiap sisi. */
+    margin-inline: calc(var(--poster) * 0.4) calc(var(--poster) * 0.3);
+  }
+}
+.bingkai-matahari .matahari {
+  --d: calc(var(--poster) * 1.5);
+  width: var(--d);
+  height: var(--d);
+  left: calc(50% - var(--d) / 2);
+  bottom: calc(var(--poster) * var(--tinggi) - var(--d) / 2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bingkai-matahari .matahari { animation: turun 1.6s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+@keyframes turun {
+  from { transform: translateY(-14%); }
+}
