@@ -1,30 +1,267 @@
 @import "tailwindcss" source("../");
 
-/* Tetap di semua halaman. */
-@theme {
-  --color-tanah: #141c4a;
-  --color-tanah-teks: #ffffff;
-  --color-tanah-isi: #232d66;
+/* Animasi scroll hanya untuk peramban dengan JavaScript dan tanpa permintaan mengurangi gerak. */
+@custom-variant gerak {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
 }
 
-/* Berganti per edisi. Nilainya dari themeVars(). */
+/* Satu malam: senja, petang, malam. Lihat DESIGN.md. */
+@theme {
+  --color-malam: #0e0b1f;
+  --color-nila: #232a5c;
+  --color-lembayung: #5b3a78;
+  --color-mawar: #b8506a;
+  --color-bara: #e8743b;
+  --color-ambar: #f6b25a;
+  --color-surya: #ffe3a8;
+  --color-gading: #f5f1ea;
+  /* Pesan galat di atas gelap. */
+  --color-galat: #ffb5a3;
+}
 @theme inline {
-  --color-latar: var(--tema-latar);
-  --color-teks: var(--tema-teks);
-  --color-aksen: var(--tema-aksen);
-  --color-matahari: var(--tema-matahari);
+  --color-cahaya: var(--tema-cahaya);
   --font-sans: var(--font-hanken), sans-serif;
-  --font-krona: var(--font-krona), sans-serif;
-  --font-judul: var(--tema-font-judul), sans-serif;
+  --font-tajuk: var(--font-truculenta), sans-serif;
 }
 
 @layer base {
   html {
-    background: var(--color-tanah);
-    color: var(--color-tanah-teks);
+    background: var(--color-malam);
+    color: var(--color-gading);
     font-synthesis: none;
   }
   h1, h2, h3 { text-wrap: balance; }
-  ::selection { background: var(--color-matahari); color: var(--color-tanah); }
-  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-ambar); color: var(--color-malam); }
+  /* Garis terang dengan alas gelap, supaya terlihat di atas langit, tombol amber, maupun bidang terang. */
+  :focus-visible { outline: 3px solid var(--color-gading); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-malam); }
+}
+
+/* ---------- Senja ---------- */
+
+.senja {
+  min-height: max(100svh, 35rem);
+}
+/*
+ * --u: panjang satu satuan gambar Aula Barat, dihitung dari kotak pemandangan. Semua lapisan
+ * memakainya, jadi matahari, atap, dan pepohonan selalu bertemu di titik yang sama.
+ * Batas 100cqw / 2290 menjaga pepohonan sampai ke kedua tepi kotak yang sangat lebar.
+ */
+.pemandangan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.pemandangan > * {
+  --u: max(100cqw / 2290, 42cqh / 300, min(100cqw / 1046, 54cqh / 300));
+}
+.langit,
+.langit-malam {
+  position: absolute;
+  /* Berhenti di balik tanah. Kalau sampai tepi, warnanya bocor 1px saat tinggi kotak bukan bilangan bulat. */
+  inset: 0 0 3px;
+}
+.langit {
+  background: linear-gradient(#0e0b1f, #232a5c 21%, #5b3a78 41%, #b8506a 57%, #e8743b 70%, #f6b25a 83%);
+  background: linear-gradient(in oklch, #0e0b1f, #232a5c 21%, #5b3a78 41%, #b8506a 57%, #e8743b 70%, #f6b25a 83%);
+}
+.langit-malam {
+  background: linear-gradient(#0e0b1f 12%, #191a42 44%, #3a2658 64%, #74365a 78%, #a85448 88%);
+  background: linear-gradient(in oklch, #0e0b1f 12%, #191a42 44%, #3a2658 64%, #74365a 78%, #a85448 88%);
+}
+/* Bintik halus mencegah pita warna pada gradien panjang. */
+.bintik {
+  position: absolute;
+  inset: 0;
+  background: url("/senja/bintik.png") 0 0 / 160px;
+  opacity: 0.6;
+}
+.awan {
+  position: absolute;
+  left: 50%;
+  /* Lebih lebar dari layar supaya tepinya tidak terlihat saat awan bergeser. */
+  width: max(108%, 62rem);
+  translate: -50% 0;
+  background-position: center;
+  background-size: 100% 100%;
+}
+/* Titik (292, 122) pada gambar: celah antara atap kiri dan atap tengah. */
+.di-matahari {
+  position: absolute;
+  left: calc(50% - 61 * var(--u));
+  bottom: calc(213 * var(--u));
+  width: 0;
+  height: 0;
+}
+.di-matahari > * {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.di-matahari > * > * {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.pendar-luas {
+  width: calc(960 * var(--u));
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--tema-cahaya) 62%, transparent),
+    color-mix(in oklab, var(--tema-cahaya) 40%, transparent) 16%,
+    color-mix(in oklab, var(--tema-cahaya) 14%, transparent) 32%,
+    color-mix(in oklab, var(--tema-cahaya) 3.5%, transparent) 54%,
+    color-mix(in oklab, var(--tema-cahaya) 1%, transparent) 78%,
+    transparent
+  );
+}
+.inti-surya {
+  width: calc(250 * var(--u));
+  background: radial-gradient(
+    closest-side,
+    #fff3d6,
+    #ffe9bd 34%,
+    rgb(255 227 168 / 0.94) 46%,
+    rgb(255 218 150 / 0.62) 56%,
+    rgb(255 206 132 / 0.3) 68%,
+    rgb(255 196 118 / 0.1) 84%,
+    transparent
+  );
+}
+.kabut {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: calc(250 * var(--u));
+  background: linear-gradient(to top, rgb(255 206 140 / 0.62) 22%, rgb(250 170 110 / 0.34) 46%, rgb(232 116 80 / 0.12) 74%, transparent);
+}
+.gambar-aula {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(1046 * var(--u));
+  height: calc(300 * var(--u));
+  max-width: none;
+  translate: -50% 0;
+  overflow: visible;
+}
+
+/* Hanya di panggung yang bergerak mengikuti scroll, supaya tiap frame cukup menggabungkan lapisan. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-panggung] [data-lapisan] {
+    will-change: transform, opacity;
+  }
+}
+
+/* Halaman tiket: matahari turun sedikit setiap kali langkahnya maju. */
+@media (prefers-reduced-motion: no-preference) {
+  .pelan [data-lapisan] {
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Poster selalu utuh. Cahayanya jatuh di belakang, tidak pernah di atas gambarnya. */
+.poster-terang {
+  position: relative;
+  isolation: isolate;
+}
+.poster-terang::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -22% -34%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--tema-cahaya) 34%, transparent) 40%,
+    color-mix(in oklab, var(--tema-cahaya) 12%, transparent) 62%,
+    color-mix(in oklab, var(--tema-cahaya) 3%, transparent) 82%,
+    transparent
+  );
+}
+.poster-terang > img {
+  box-shadow: 0 1.5rem 3rem -1rem rgb(14 11 31 / 0.75);
+}
+
+/* Nama penampil menggelinding masuk dari --arah (-1 kiri, 1 kanan) mengikuti scroll. Peramban tanpa animation-timeline menampilkannya diam. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gulung {
+      animation: gulung cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+@keyframes gulung {
+  from {
+    transform: translate3d(calc(var(--arah) * 100vw), 0, 0) rotate(calc(var(--arah) * 14deg));
+  }
+}
+
+/* ---------- Beranda ---------- */
+
+/* Semua gerak di bawah ini mengikuti scroll. Tanpa dukungan peramban, isinya tampil utuh dan diam. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Sejarah: isinya menempel di layar selama ruang scroll-nya dilewati. */
+    .baca {
+      height: calc(max(100svh, 35rem) + 110svh);
+      view-timeline: --baca;
+    }
+    .baca-isi {
+      position: sticky;
+      top: min(0px, 100svh - 35rem);
+      min-height: max(100svh, 35rem);
+    }
+    .terbit {
+      animation: terbit cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: --baca;
+      animation-range: entry calc(45% + var(--i) * 15%) entry calc(85% + var(--i) * 15%);
+    }
+    .kata {
+      animation: kata linear both;
+      animation-timeline: --baca;
+      animation-range: contain calc(var(--i) * 75%) contain calc(var(--i) * 75% + 12%);
+    }
+    /* Edisi: kartu datang dari kanan, satu per satu. */
+    .rel {
+      view-timeline: --rel;
+    }
+    .kartu-masuk {
+      animation: dari-kanan cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: --rel;
+      animation-range: entry calc(48% + var(--i) * 6%) entry calc(92% + var(--i) * 6%);
+    }
+    /* Tiket: karcisnya berputar naik. */
+    .karcis {
+      animation: karcis cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes terbit {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+@keyframes kata {
+  from {
+    opacity: 0.16;
+  }
+}
+@keyframes dari-kanan {
+  from {
+    transform: translate3d(100vw, 0, 0) rotate(8deg);
+  }
+}
+@keyframes karcis {
+  from {
+    transform: translate3d(0, 9rem, 0) rotate(-9deg) scale(0.82);
+    opacity: 0.2;
+  }
 }

@@ -1,0 +1,44 @@
+{
+  "slug": "jab-08",
+  "nama": "JAB #8",
+  "nomor": 8,
+  "tahun": "[PERLU DATA]",
+  "tanggal": "[PERLU DATA]",
+  "tema": "[PERLU DATA]",
+  "deskripsi": "[PERLU DATA]",
+  "lineup": [
+    {
+      "nama": "[PERLU DATA]"
+    }
+  ],
+  "poster": {
+    "src": "/placeholder/jab-08.webp",
+    "alt": "Poster contoh: tirai panggung merah muda yang disorot lampu"
+  },
+  "foto": [
+    {
+      "src": null,
+      "rasio": "3/2",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "suasana panggung dan penonton di Aula Barat, lanskap"
+    },
+    {
+      "src": null,
+      "rasio": "4/5",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "potret satu penampil di panggung, tegak"
+    }
+  ],
+  "video": [
+    {
+      "judul": "[PERLU DATA]",
+      "url": null
+    }
+  ],
+  "isPlaceholder": true,
+  "theme": {
+    "cahaya": "#FFA3B8"
+  }
+}

@@ -1,12 +1,13 @@
-import type { Edition } from "@/lib/edition-schema";
+import { type Edition, youtubeId } from "@/lib/edition-schema";
 import { formatTanggal } from "@/lib/format";
 import { themeVars } from "@/lib/theme";
-import { Horizon } from "./horizon";
-import { FotoEdisi, Poster, VideoEdisi } from "./media";
+import { FotoEdisi, Label, Poster } from "./media";
+import { Pemandangan } from "./senja/pemandangan";
+import { VideoYoutube } from "./video-youtube";
 
 const SIZES = "(min-width: 80rem) 25vw, (min-width: 48rem) 45vw, 85vw";
 
-/** Satu edisi: poster utuh berdiri di ufuk, informasinya di tanah. Induknya harus grid dua baris. */
+/** Satu edisi dengan seluruh datanya. Induknya harus grid dua baris. */
 export function EditionPanel({ edisi }: { edisi: Edition }) {
   const fakta = [
     ["Nomor", edisi.nomor],
@@ -17,21 +18,23 @@ export function EditionPanel({ edisi }: { edisi: Edition }) {
   ];
 
   return (
-    <article className="row-span-2 grid grid-rows-subgrid" style={themeVars(edisi.theme)}>
-      <Horizon sun={{ x: 19, terbenam: 0.3, ukuran: "8.5rem" }} className="px-6 pt-6">
-        {edisi.isPlaceholder && <p className="self-start bg-aksen px-2.5 py-1 text-sm font-bold text-latar">Placeholder</p>}
-        <h2
-          className="mt-3 mb-6 font-judul leading-none font-bold"
-          style={{ fontSize: "calc(1.75rem * var(--tema-skala-judul))" }}
-        >
-          {edisi.nama}
-        </h2>
-        <div className="mt-auto ml-auto w-[82%]">
+    <article className="row-span-2 grid grid-rows-subgrid bg-malam text-gading" style={themeVars(edisi.theme)}>
+      <div className="relative isolate flex flex-col px-6 pt-8">
+        <div className="absolute inset-0 -z-10">
+          <Pemandangan p={0} gedung={false} matahari={{ x: "22%", p: 0.2 }} />
+        </div>
+        <h2 className="mb-3 font-tajuk text-4xl leading-none font-semibold">{edisi.nama}</h2>
+        {edisi.isPlaceholder && (
+          <div>
+            <Label>Placeholder</Label>
+          </div>
+        )}
+        <div className="mt-auto ml-auto w-[72%] pt-10">
           <Poster poster={edisi.poster} sizes={SIZES} />
         </div>
-      </Horizon>
+      </div>
 
-      <div className="space-y-6 bg-tanah px-6 pt-6 pb-12 text-tanah-teks">
+      <div className="space-y-6 px-6 pt-6 pb-12">
         <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1">
           {fakta.map(([k, v]) => (
             <div key={k} className="contents">
@@ -40,12 +43,12 @@ export function EditionPanel({ edisi }: { edisi: Edition }) {
             </div>
           ))}
         </dl>
-        <p>{edisi.deskripsi}</p>
+        <p>{edisi.deskripsi.split("\n")[0]}</p>
         {edisi.foto.map((f, i) => (
           <FotoEdisi key={i} foto={f} sizes={SIZES} />
         ))}
         {edisi.video.map((v, i) => (
-          <VideoEdisi key={i} video={v} sizes={SIZES} />
+          <VideoYoutube key={i} judul={v.judul} id={v.url ? youtubeId(v.url) : null} />
         ))}
       </div>
     </article>

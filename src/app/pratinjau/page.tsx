@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { EditionPanel } from "@/components/edition-panel";
-import { Horizon } from "@/components/horizon";
 import { loadEditions } from "@/lib/editions";
-import { fontFaces } from "@/lib/theme";
 
 export const metadata: Metadata = { title: "Pratinjau edisi", robots: { index: false } };
 
@@ -10,14 +8,11 @@ export const metadata: Metadata = { title: "Pratinjau edisi", robots: { index: f
 export default function Pratinjau() {
   const edisi = loadEditions();
   return (
-    <main>
-      <style>{fontFaces(edisi.map((e) => e.theme))}</style>
-      <Horizon sun={{ x: 82, terbenam: 0.4, ukuran: "clamp(7rem, 16vw, 13rem)" }} className="px-6 pt-6 pb-10 md:px-10">
-        <p className="font-krona text-lg">JAB</p>
-        <h1 className="mt-10 max-w-[14ch] font-krona text-3xl leading-tight md:text-5xl">Edisi berdampingan</h1>
-        <p className="mt-4 max-w-[34ch] md:max-w-[52ch]">Garis ufuk, letak matahari, dan tanah tetap. Warna, huruf judul, dan poster mengikuti edisinya.</p>
-      </Horizon>
-      <div className="h-10 bg-tanah" />
+    <main className="bg-malam text-gading">
+      <div className="px-6 py-10 md:px-10">
+        <h1 className="font-tajuk text-5xl leading-none font-semibold md:text-6xl">Edisi berdampingan</h1>
+        <p className="mt-3 max-w-[52ch]">Langit, ufuk, dan huruf sama untuk semua edisi. Hanya poster dan warna pendarnya yang berganti.</p>
+      </div>
       <section
         aria-label="Semua edisi, geser ke samping"
         tabIndex={0}

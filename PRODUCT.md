@@ -35,9 +35,9 @@ Filosofinya mengikuti arah matahari. Matahari terbit di timur, yaitu Jazz Aula T
 
 ## Capabilities and Constraints
 
-**Halaman:** beranda, filosofi, arsip, detail edisi, tiket.
+**Halaman:** beranda, sejarah, arsip, detail edisi, tiket.
 
-**Cakupan:** situs ini hanya untuk JAB. JAT bukan bagian situs dan cukup disebut singkat di halaman filosofi.
+**Cakupan:** situs ini hanya untuk JAB. JAT bukan bagian situs dan cukup disebut singkat di halaman sejarah.
 
 **Bahasa:** Indonesia.
 
@@ -52,10 +52,12 @@ Filosofinya mengikuti arah matahari. Matahari terbit di timur, yaitu Jazz Aula T
 - *Edisi*: satu penyelenggaraan JAB pada satu tahun.
 - *GDV*: identitas visual khusus satu edisi.
 
+**Harga tiket:** VIP Rp250.000 (umum) dan Rp185.000 (mahasiswa). Reguler Rp150.000 (umum) dan Rp85.000 (mahasiswa).
+
 **Belum diputuskan:**
 - payment gateway dan akun merchant;
 - host;
-- jenis tiket, harga, kuota, dan periode penjualan;
+- fasilitas VIP dan Reguler, kuota, batas tiket per pesanan, dan periode penjualan;
 - cara pengiriman e-tiket dan kebijakan pengembalian dana;
 - pengelolaan data pribadi pembeli.
 
@@ -67,10 +69,9 @@ Filosofinya mengikuti arah matahari. Matahari terbit di timur, yaitu Jazz Aula T
 
 ## Evidence on Hand
 
-Belum ada aset atau data asli di repo. Edisi Contoh A-D hanya placeholder. Yang masih kosong:
+Yang sudah ada: logo JAB (`public/brand/jab-logo.png`) dan foto Aula Barat sebagai rujukan gambar saja, tidak untuk diterbitkan. JAB sudah berlangsung 10 kali, #1 sampai #10. Poster kesepuluhnya masih placeholder. Yang masih kosong:
 - poster dan materi GDV setiap edisi;
-- foto acara dan foto Aula Barat;
-- logo JAB;
+- foto acara dan foto Aula Barat yang boleh diterbitkan;
 - jumlah edisi, tahun, tanggal, tema, dan nama artis;
 - informasi tiket, kontak, dan akun media sosial.
 

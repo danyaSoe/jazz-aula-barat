@@ -1,0 +1,44 @@
+{
+  "slug": "jab-06",
+  "nama": "JAB #6",
+  "nomor": 6,
+  "tahun": "[PERLU DATA]",
+  "tanggal": "[PERLU DATA]",
+  "tema": "[PERLU DATA]",
+  "deskripsi": "[PERLU DATA]",
+  "lineup": [
+    {
+      "nama": "[PERLU DATA]"
+    }
+  ],
+  "poster": {
+    "src": "/placeholder/jab-06.webp",
+    "alt": "Poster contoh: punggungan gunung berkabut di bawah matahari keemasan"
+  },
+  "foto": [
+    {
+      "src": null,
+      "rasio": "3/2",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "suasana panggung dan penonton di Aula Barat, lanskap"
+    },
+    {
+      "src": null,
+      "rasio": "4/5",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "potret satu penampil di panggung, tegak"
+    }
+  ],
+  "video": [
+    {
+      "judul": "[PERLU DATA]",
+      "url": null
+    }
+  ],
+  "isPlaceholder": true,
+  "theme": {
+    "cahaya": "#FFD25A"
+  }
+}

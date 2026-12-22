@@ -1,18 +1,29 @@
 import Image from "next/image";
-import { type Edition, type Foto, type Video, youtubeId } from "@/lib/edition-schema";
+import type { ReactNode } from "react";
+import type { Edition, Foto } from "@/lib/edition-schema";
 
-export function Poster({ poster, sizes, className = "" }: { poster: Edition["poster"]; sizes: string; className?: string }) {
+export function Label({ children }: { children: string }) {
+  return <p className="inline-block bg-gading px-2.5 py-1 text-sm font-bold text-malam">{children}</p>;
+}
+
+/** Poster utuh dengan cahaya edisi di belakangnya. Warnanya mengikuti themeVars induknya. */
+export function Poster({ poster, sizes }: { poster: Edition["poster"]; sizes: string }) {
+  const [l, t] = (poster.rasio ?? "4/5").split("/").map(Number);
   return (
-    <Image
+    <div className="poster-terang">
+      <Image
       src={poster.src}
       alt={poster.alt}
       width={800}
-      height={1130}
+      height={Math.round((800 * t) / l)}
       sizes={sizes}
       // SVG tidak perlu dioptimalkan dan ditolak oleh pengoptimal gambar Next.
       unoptimized={poster.src.endsWith(".svg")}
-      className={`h-auto w-full ${className}`}
+      className="h-auto w-full"
+      // Sudut membulat sebanding dengan lebar poster, jadi sama rupanya di semua ukuran.
+      style={{ borderRadius: `5% / ${((5 * l) / t).toFixed(2)}%` }}
     />
+    </div>
   );
 }
 
@@ -34,27 +45,9 @@ export function FotoEdisi({ foto, sizes }: { foto: Foto; sizes: string }) {
   );
 }
 
-export function VideoEdisi({ video, sizes }: { video: Video; sizes: string }) {
-  if (!video.url) {
-    return (
-      <Kosong rasio="16 / 9" label="Placeholder video YouTube">
-        {video.judul}
-      </Kosong>
-    );
-  }
+export function Kosong({ rasio, label, children }: { rasio: string; label: string; children: ReactNode }) {
   return (
-    <a href={video.url} className="block underline underline-offset-4">
-      <span className="relative block aspect-video overflow-hidden">
-        <Image src={`https://i.ytimg.com/vi/${youtubeId(video.url)}/hqdefault.jpg`} alt="" fill sizes={sizes} unoptimized className="object-cover" />
-      </span>
-      <span className="mt-2 block">Tonton di YouTube: {video.judul}</span>
-    </a>
-  );
-}
-
-function Kosong({ rasio, label, children }: { rasio: string; label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col justify-end border-2 border-dashed border-tanah-teks/60 bg-tanah-isi p-4 text-sm leading-snug" style={{ aspectRatio: rasio }}>
+    <div className="flex flex-col justify-end border-2 border-dashed border-gading/45 bg-nila/40 p-4 text-sm leading-snug" style={{ aspectRatio: rasio }}>
       <strong>{label}</strong>
       <span>{children}</span>
     </div>

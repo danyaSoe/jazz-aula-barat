@@ -7,44 +7,26 @@ export const PLACEHOLDER_DIR = "/placeholder/";
 const teks = z.string().trim().min(1, `Tidak boleh kosong. Tulis "${PERLU_DATA}" kalau belum ada.`);
 const perluData = z.literal(PERLU_DATA);
 const warna = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Tulis warna sebagai #rrggbb, misalnya #141c4a.");
-const berkas = z.string().regex(/^\/[\w\-./]+$/, "Tulis path dari folder public, misalnya /editions/2026/poster.jpg.");
+const berkas = z.string().regex(/^\/[\w\-./]+$/, "Tulis path dari folder public, misalnya /editions/jab-01/poster.jpg.");
 
-export const themeSchema = z
-  .strictObject({
-    latar: warna,
-    teks: warna,
-    aksen: warna,
-    matahari: warna,
-    fontJudul: z
-      .strictObject({
-        nama: z.string().regex(/^[\w ]+$/, "Nama font hanya boleh huruf, angka, dan spasi."),
-        file: berkas.regex(/\.woff2$/, "Font judul harus berupa file .woff2."),
-        /** Menyamakan ukuran optik: font sempit perlu lebih dari 1. */
-        skala: z.number().min(0.5).max(2.5).default(1),
-      })
-      .optional(),
-  })
-  .superRefine((t, ctx) => {
-    // Aksen dipakai sebagai latar label dengan teks sewarna latar, jadi pasangannya sama.
-    for (const kunci of ["teks", "aksen"] as const) {
-      const rasio = contrast(t[kunci], t.latar);
-      if (rasio < AA) {
-        ctx.addIssue({
-          code: "custom",
-          path: [kunci],
-          // Dibulatkan ke bawah supaya 4,499 tidak tampil sebagai 4,50.
-          message: `Kontras ${t[kunci]} di atas latar ${t.latar} hanya ${(Math.floor(rasio * 100) / 100).toFixed(2)}:1. WCAG AA butuh minimal ${AA}:1.`,
-        });
-      }
-    }
-  });
+/** Warna langit paling gelap. Sama dengan --color-malam di globals.css. */
+export const MALAM = "#0E0B1F";
+
+/** Langit, ufuk, tata letak, dan huruf sama untuk semua edisi. Yang berganti hanya poster dan pendar matahari. */
+export const themeSchema = z.strictObject({
+  cahaya: warna.refine((c) => contrast(c, MALAM) >= AA, {
+    error: (i) => `Pendar ${i.input} terlalu gelap di atas langit malam ${MALAM}. Kontrasnya minimal ${AA}:1.`,
+  }),
+});
+
+const rasio = z.string().regex(/^[1-9]\d*\/[1-9]\d*$/, 'Tulis rasio seperti "3/2".');
 
 const fotoSchema = z
   .strictObject({
     /** null selama fotonya belum ada. */
     src: berkas.nullable(),
     /** Rasio lebar/tinggi, misalnya "3/2". */
-    rasio: z.string().regex(/^[1-9]\d*\/[1-9]\d*$/, 'Tulis rasio seperti "3/2".'),
+    rasio,
     alt: teks,
     kredit: teks,
     /** Isi foto yang dibutuhkan. Tampil di kotak kosong. */
@@ -55,7 +37,7 @@ const fotoSchema = z
     message: "Wajib diisi selama src masih null.",
   });
 
-const YOUTUBE = /^https:\/\/(?:www\.youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})(?:[?&].*)?$/;
+const YOUTUBE = /^https:\/\/(?:www\.youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([\w-]{11})(?:[?&].*)?$/;
 
 export const editionSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Hanya huruf kecil, angka, dan tanda hubung."),
@@ -65,8 +47,26 @@ export const editionSchema = z.strictObject({
   tanggal: z.union([z.iso.date(), perluData]),
   tema: teks,
   deskripsi: teks,
-  lineup: z.array(z.strictObject({ nama: teks, peran: teks.optional() })).min(1),
-  poster: z.strictObject({ src: berkas, alt: teks }),
+  /** Diisi kalau deskripsinya diambil dari tulisan pihak lain. */
+  sumber: z.strictObject({ nama: teks, url: z.url({ protocol: /^https$/ }) }).optional(),
+  lineup: z
+    .array(
+      z.strictObject({
+        nama: teks,
+        /** Catatan untuk pengelola. Hanya tampil di /pratinjau. */
+        peran: teks.optional(),
+        /** Menentukan besar nama di halaman edisi. Tanpa ini, namanya paling kecil. */
+        tingkat: z.enum(["utama", "pendamping", "penghargaan"]).optional(),
+      }),
+    )
+    .min(1),
+  /** Selalu tampil utuh, jadi tidak ada pilihan potongan. */
+  poster: z.strictObject({
+    src: berkas,
+    alt: teks,
+    /** Rasio lebar/tinggi, supaya halaman tidak bergeser saat poster dimuat. Tanpa ini dianggap 4:5. */
+    rasio: rasio.optional(),
+  }),
   foto: z.array(fotoSchema),
   video: z.array(
     z.strictObject({
