@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { TOMBOL } from "@/components/gaya-aksi";
 import { NavSenja } from "@/components/senja/nav-senja";
 import { Pemandangan } from "@/components/senja/pemandangan";
 import { SiteFooter } from "@/components/site-footer";
+import { TombolMagnet } from "@/components/tombol-magnet";
 import { loadEditions } from "@/lib/editions";
 import { situs } from "@/lib/situs";
 import { PrototipeTiket } from "./prototipe";
@@ -28,9 +27,9 @@ export default function Tiket() {
           </div>
           <h1 className="mx-auto max-w-[14ch] font-tajuk text-[clamp(3rem,7vw,5.5rem)] leading-[0.95] font-semibold">{judul}</h1>
           <p className="mx-auto mt-4 max-w-[42ch] text-lg">{isi}</p>
-          <Link href="/arsip" className={`mt-7 ${TOMBOL}`}>
+          <TombolMagnet href="/arsip" className="mt-7">
             Jelajahi arsip
-          </Link>
+          </TombolMagnet>
         </main>
         <SiteFooter />
       </>

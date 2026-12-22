@@ -10,3 +10,8 @@ next-env.d.ts
 
 # File mentah besar (poster sumber, foto asli, video). Versi siap pakai masuk ke public/editions/.
 /bahan/
+
+# Berkas asisten AI, hanya di komputer sendiri.
+/AGENTS.md
+/CLAUDE.md
+/.claude/

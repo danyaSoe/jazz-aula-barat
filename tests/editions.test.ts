@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { contrast } from "../src/lib/contrast";
 import { type Edition, youtubeId } from "../src/lib/edition-schema";
 import { loadEditions } from "../src/lib/editions";
+import { judulKartu } from "../src/lib/format";
 import { cariPlaceholder } from "../src/lib/placeholders";
 import { tataPenampil } from "../src/lib/tata-penampil";
 
@@ -121,4 +122,10 @@ test("tanpa kolom kiri, penerima penghargaan berpasangan", () => {
 test("edisi tanpa tingkat tetap menampilkan semua penampil", () => {
   const { atas, kiri, kanan, porsi } = tataPenampil([{ nama: "[PERLU DATA]" }]);
   assert.deepEqual([atas.length, kiri.length, kanan.length, porsi], [0, 1, 0, 1]);
+});
+
+test("judul kartu memakai nomor dan tema tanpa anak judul", () => {
+  assert.equal(judulKartu({ nama: "JAB #10", nomor: 10, tema: "Jazz Curiosity: The Sound of Inquiry" }), "10 Jazz Curiosity");
+  assert.equal(judulKartu({ nama: "JAB #9", nomor: 9, tema: "[PERLU DATA]" }), "9");
+  assert.equal(judulKartu({ nama: "JAB Khusus", nomor: "[PERLU DATA]", tema: "[PERLU DATA]" }), "JAB Khusus");
 });

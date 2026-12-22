@@ -11,7 +11,7 @@ export function ETiketContoh({ tiket, edisi, kategori, nama }: { tiket: ETiket; 
     <article aria-label={`E-ticket contoh ${tiket.kode}`} className="overflow-hidden bg-gading text-malam" style={themeVars(edisi.theme)}>
       <div className="relative isolate grid grid-cols-[1fr_auto] gap-4 px-5 pt-5 text-gading md:px-8 md:pt-7">
         <div className="absolute inset-0 -z-10">
-          <Pemandangan p={0.15} gedung={false} matahari={[{ x: "42%", p: 0.15 }]} />
+          <Pemandangan p={0.15} gedung={false} matahari={{ x: "42%", p: 0.15 }} />
         </div>
         <div className="pb-24">
           <Label>Simulasi</Label>

@@ -64,7 +64,7 @@ export const editionSchema = z.strictObject({
   poster: z.strictObject({
     src: berkas,
     alt: teks,
-    /** Rasio lebar/tinggi, supaya halaman tidak bergeser saat poster dimuat. Tanpa ini dianggap A4 tegak. */
+    /** Rasio lebar/tinggi, supaya halaman tidak bergeser saat poster dimuat. Tanpa ini dianggap 4:5. */
     rasio: rasio.optional(),
   }),
   foto: z.array(fotoSchema),

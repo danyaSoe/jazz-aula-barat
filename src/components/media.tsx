@@ -8,7 +8,7 @@ export function Label({ children }: { children: string }) {
 
 /** Poster utuh dengan cahaya edisi di belakangnya. Warnanya mengikuti themeVars induknya. */
 export function Poster({ poster, sizes }: { poster: Edition["poster"]; sizes: string }) {
-  const [l, t] = (poster.rasio ?? "80/113").split("/").map(Number);
+  const [l, t] = (poster.rasio ?? "4/5").split("/").map(Number);
   return (
     <div className="poster-terang">
       <Image
@@ -20,6 +20,8 @@ export function Poster({ poster, sizes }: { poster: Edition["poster"]; sizes: st
       // SVG tidak perlu dioptimalkan dan ditolak oleh pengoptimal gambar Next.
       unoptimized={poster.src.endsWith(".svg")}
       className="h-auto w-full"
+      // Sudut membulat sebanding dengan lebar poster, jadi sama rupanya di semua ukuran.
+      style={{ borderRadius: `5% / ${((5 * l) / t).toFixed(2)}%` }}
     />
     </div>
   );

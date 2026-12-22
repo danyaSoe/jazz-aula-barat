@@ -15,7 +15,7 @@ export const situs = z
     petunjukArah: teks,
     kontak: teks,
     instagram: teks,
+    /** Teks halaman sejarah. Paragraf dipisah baris kosong. */
+    sejarah: teks,
   })
   .parse(data);
-
-export const tautanPeta = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${situs.tempat}, ${situs.alamat}`)}`;
