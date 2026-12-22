@@ -3,15 +3,21 @@
  * Penolakan yang wajar dikembalikan sebagai { ok: false }; gangguan jaringan boleh melempar error.
  */
 
+/** Harga mahasiswa perlu verifikasi kampus. */
+export type Golongan = "umum" | "mahasiswa";
+
 export type Kategori = {
   id: string;
   nama: string;
   keterangan: string;
-  /** Rupiah per tiket. null selama belum ditentukan. */
-  harga: number | null;
-  khususMahasiswa: boolean;
+  /** Kursi dihitung per kategori, jadi habis berlaku untuk harga umum dan mahasiswa sekaligus. */
   tersedia: boolean;
-  maksimalPerPesanan: number;
+  pilihan: {
+    golongan: Golongan;
+    /** Rupiah per tiket. */
+    harga: number;
+    maksimalPerPesanan: number;
+  }[];
 };
 
 export type Pembeli = { nama: string; email: string };
@@ -20,8 +26,8 @@ export type StatusBayar = "tertunda" | "berhasil" | "gagal" | "kedaluwarsa";
 
 export type Pesanan = {
   id: string;
-  /** null selama harga belum ditentukan. */
-  total: number | null;
+  /** Rupiah, dihitung oleh server. */
+  total: number;
 };
 
 export type ETiket = { kode: string };
@@ -30,15 +36,16 @@ export type Hasil<T, Alasan extends string> = { ok: true; data: T } | { ok: fals
 
 export type PermintaanPesanan = {
   kategoriId: string;
+  golongan: Golongan;
   jumlah: number;
   pembeli: Pembeli;
-  /** Wajib untuk kategori khusus mahasiswa. Server harus memeriksanya lagi. */
+  /** Wajib untuk harga mahasiswa. Server harus memeriksanya lagi. */
   tokenMahasiswa: string | null;
 };
 
 export interface TicketService {
   daftarKategori(): Promise<Kategori[]>;
-  /** Sisa tiket mahasiswa yang masih boleh dibeli oleh pemilik token. */
+  /** Sisa tiket harga mahasiswa, dari semua kategori, yang masih boleh dibeli oleh pemilik token. */
   sisaKuotaMahasiswa(token: string): Promise<number>;
   buatPesanan(permintaan: PermintaanPesanan): Promise<Hasil<Pesanan, "habis" | "kuota-terpakai" | "verifikasi-tidak-berlaku">>;
   bayar(pesananId: string): Promise<StatusBayar>;
