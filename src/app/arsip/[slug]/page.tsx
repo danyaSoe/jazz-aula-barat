@@ -12,6 +12,7 @@ import { TombolMagnet } from "@/components/tombol-magnet";
 import { VideoYoutube } from "@/components/video-youtube";
 import { type Edition, youtubeId } from "@/lib/edition-schema";
 import { loadEditions } from "@/lib/editions";
+import { namaLengkap, pisahTema } from "@/lib/format";
 import { situs } from "@/lib/situs";
 import { saatEdisi, themeVars } from "@/lib/theme";
 
@@ -35,6 +36,7 @@ export default async function DetailEdisi({ params }: Props) {
   const i = semua.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const e = semua[i];
+  const tema = pisahTema(e.tema);
   const saat = saatEdisi(i, semua.length);
   const [lebihBaru, lebihLama] = [semua[i - 1], semua[i + 1]];
 
@@ -52,8 +54,13 @@ export default async function DetailEdisi({ params }: Props) {
             <Pemandangan p={saat} gedung={false} matahari={{ x: "var(--x)", p: saat }} />
           </div>
           <div className="mx-auto grid max-w-7xl px-5 pt-28 md:grid-cols-[1fr_auto] md:gap-12 md:px-10">
-            <div className="pb-10 md:pb-40">
-              <h1 className="font-tajuk text-[clamp(3.25rem,6.5vw,5.5rem)] leading-[0.92] font-bold break-words">{e.nama}</h1>
+            <div className="pb-10 md:min-h-[31rem] md:pb-40">
+              <h1 className="font-tajuk text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.95] font-bold text-balance break-words">{namaLengkap(e)}</h1>
+              {tema && (
+                <p className="mt-3 font-tajuk text-[clamp(2rem,3.6vw,3.25rem)] leading-none font-semibold break-words">
+                  {[tema.judul, tema.subjudul].filter(Boolean).join(": ")}
+                </p>
+              )}
               {e.isPlaceholder && (
                 <div className="mt-5">
                   <Label>Placeholder</Label>
@@ -74,8 +81,8 @@ export default async function DetailEdisi({ params }: Props) {
         </div>
 
         <section className="px-5 py-14 md:px-10 md:pt-20 md:pb-24">
-          <div className="mx-auto max-w-[62ch] text-lg md:text-xl">
-            <p className="whitespace-pre-line">{e.deskripsi}</p>
+          <div className="mx-auto max-w-[72ch] text-[1.1875rem] md:text-[1.375rem]">
+            <p className="text-justify hyphens-auto whitespace-pre-line">{e.deskripsi}</p>
             {e.sumber && (
               <p className="mt-4 text-lg">
                 <a href={e.sumber.url} className={TAUTAN}>
@@ -113,11 +120,12 @@ export default async function DetailEdisi({ params }: Props) {
             )}
             {video.length > 0 && (
               <section className={BAGIAN}>
-                <h2 className={JUDUL}>Video</h2>
-                <ul className="mt-6 grid gap-8 md:mt-8 md:grid-cols-[repeat(auto-fit,minmax(min(100%,30rem),1fr))]">
+                <h2 className={`${JUDUL} text-center`}>Video</h2>
+                <ul className="mt-6 flex flex-wrap justify-center gap-8 md:mt-8">
                   {video.map((v, n) => (
-                    <li key={n} className="max-w-5xl">
+                    <li key={n} className={`w-full max-w-5xl ${video.length > 1 ? "lg:w-[calc(50%-1rem)]" : ""}`}>
                       <VideoYoutube judul={v.judul} id={v.url ? youtubeId(v.url) : null} />
+                      {v.url && <p className="mt-4 text-center text-lg">{v.judul}</p>}
                     </li>
                   ))}
                 </ul>

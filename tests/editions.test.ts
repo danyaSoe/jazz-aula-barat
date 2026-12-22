@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { contrast } from "../src/lib/contrast";
 import { type Edition, youtubeId } from "../src/lib/edition-schema";
 import { loadEditions } from "../src/lib/editions";
-import { judulKartu } from "../src/lib/format";
+import { judulKartu, namaLengkap, pisahTema } from "../src/lib/format";
 import { cariPlaceholder } from "../src/lib/placeholders";
 import { tataPenampil } from "../src/lib/tata-penampil";
 
@@ -128,4 +128,11 @@ test("judul kartu memakai nomor dan tema tanpa anak judul", () => {
   assert.equal(judulKartu({ nama: "JAB #10", nomor: 10, tema: "Jazz Curiosity: The Sound of Inquiry" }), "10 Jazz Curiosity");
   assert.equal(judulKartu({ nama: "JAB #9", nomor: 9, tema: "[PERLU DATA]" }), "9");
   assert.equal(judulKartu({ nama: "JAB Khusus", nomor: "[PERLU DATA]", tema: "[PERLU DATA]" }), "JAB Khusus");
+});
+
+test("tema dipisah menjadi judul dan subjudul", () => {
+  assert.deepEqual(pisahTema("Jazz Curiosity: The Sound of Inquiry"), { judul: "Jazz Curiosity", subjudul: "The Sound of Inquiry" });
+  assert.deepEqual(pisahTema("Tanpa Subjudul"), { judul: "Tanpa Subjudul", subjudul: undefined });
+  assert.equal(pisahTema("[PERLU DATA]"), null);
+  assert.equal(namaLengkap({ nama: "JAB #10", nomor: 10 }), "Jazz Aula Barat #10");
 });
