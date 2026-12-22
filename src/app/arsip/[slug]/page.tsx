@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TAUTAN, TOMBOL } from "@/components/gaya-aksi";
 import { FotoEdisi, Label, Poster } from "@/components/media";
 import { NavSenja } from "@/components/senja/nav-senja";
 import { Pemandangan } from "@/components/senja/pemandangan";
@@ -9,6 +10,7 @@ import { VideoYoutube } from "@/components/video-youtube";
 import { type Edition, youtubeId } from "@/lib/edition-schema";
 import { loadEditions } from "@/lib/editions";
 import { formatTanggal } from "@/lib/format";
+import { situs } from "@/lib/situs";
 import { saatEdisi, themeVars } from "@/lib/theme";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,11 +50,16 @@ export default async function DetailEdisi({ params }: Props) {
           </div>
           <div className="mx-auto grid max-w-7xl px-5 pt-28 md:min-h-[max(94svh,42rem)] md:grid-cols-[1fr_auto] md:gap-12 md:px-10 md:pt-32">
             <div className="pb-14">
-              <h1 className="max-w-[9ch] font-tajuk text-[clamp(3.75rem,9vw,6rem)] leading-[0.9] font-bold break-words">{e.nama}</h1>
+              <h1 className="font-tajuk text-[clamp(3.25rem,6.5vw,5.5rem)] leading-[0.92] font-bold break-words">{e.nama}</h1>
               {e.isPlaceholder && (
                 <div className="mt-5">
                   <Label>Placeholder</Label>
                 </div>
+              )}
+              {i === 0 && situs.status === "dijual" && (
+                <Link href="/tiket" className={`mt-6 ${TOMBOL}`}>
+                  Beli tiket
+                </Link>
               )}
             </div>
             <div className="w-[min(68vw,20rem)] self-end justify-self-end md:mr-[4vw] md:w-[min(30vw,27rem,50svh)]">
@@ -82,9 +89,9 @@ export default async function DetailEdisi({ params }: Props) {
           <h2 className={JUDUL}>Penampil</h2>
           <ul className="mt-5 md:mt-7">
             {e.lineup.map((p, n) => (
-              <li key={n} className="py-1 font-tajuk text-[clamp(2.75rem,6.5vw,5rem)] leading-none font-bold break-words">
+              <li key={n} className="py-1 font-tajuk text-[clamp(2.25rem,6.5vw,5rem)] leading-none font-bold break-words">
                 {p.nama}
-                {p.peran && <span className="ml-4 font-sans text-lg font-normal md:text-xl">{p.peran}</span>}
+                {p.peran && <span className="mt-1 mb-3 block font-sans text-lg leading-snug font-normal md:text-xl">{p.peran}</span>}
               </li>
             ))}
           </ul>
@@ -155,7 +162,7 @@ function Ujung({ kanan = false, children }: { kanan?: boolean; children: string 
   return (
     <div className={`self-end ${kanan ? "text-right" : ""}`}>
       <p>{children}</p>
-      <Link href="/arsip" className="inline-block py-2.5 font-bold underline decoration-ambar decoration-2 underline-offset-[6px] hover:decoration-4">
+      <Link href="/arsip" className={TAUTAN}>
         Kembali ke arsip
       </Link>
     </div>

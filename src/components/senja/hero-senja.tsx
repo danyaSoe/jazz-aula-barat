@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TOMBOL } from "@/components/gaya-aksi";
 import { NavSenja } from "./nav-senja";
 import { Panggung } from "./panggung";
 import { Pemandangan } from "./pemandangan";
@@ -40,7 +41,7 @@ export function HeroSenja({ awal, tanggal, tempat, kabar, tombol }: Props) {
             {tempat}
           </p>
           {kabar && <p className="mt-2 max-w-[34ch] leading-snug">{kabar}</p>}
-          <Link href={tombol.href} className="mt-[clamp(0.75rem,2svh,1.25rem)] inline-block bg-ambar px-8 py-3.5 text-lg font-bold text-malam hover:bg-surya">
+          <Link href={tombol.href} className={`mt-[clamp(0.75rem,2svh,1.25rem)] ${TOMBOL}`}>
             {tombol.label}
           </Link>
         </div>

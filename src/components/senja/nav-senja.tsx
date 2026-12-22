@@ -36,7 +36,7 @@ export function NavSenja({ aktif, logoBesar = false, menempel = true }: Props) {
     <div ref={puncak} aria-hidden className="absolute top-0 h-6 w-px" />
     <header className={`inset-x-0 top-0 z-20 text-gading ${menempel ? "fixed [@media(scripting:none)]:absolute" : "absolute"}`}>
       <div aria-hidden className={`absolute inset-0 bg-malam transition-opacity duration-500 motion-reduce:transition-none ${lewat ? "" : "opacity-0"}`} />
-      <div className="relative flex items-center gap-4 px-5 py-1.5 md:px-10">
+      <div className="relative flex flex-wrap items-center justify-end gap-x-4 py-1.5 pr-3 pl-5 md:pr-8 md:pl-10">
         <Link
           href="/"
           aria-label="Jazz Aula Barat, beranda"
@@ -46,13 +46,13 @@ export function NavSenja({ aktif, logoBesar = false, menempel = true }: Props) {
           <Image src="/brand/jab-logo.png" alt="" width={1218} height={1402} sizes="48px" className="h-12 w-auto" />
         </Link>
         <nav aria-label="Utama">
-          <ul className="flex gap-3 sm:gap-8">
+          <ul className="flex flex-wrap justify-end sm:gap-5">
             {HALAMAN.map(([nama, href]) => (
               <li key={href}>
                 <Link
                   href={href}
                   aria-current={href === aktif ? "page" : undefined}
-                  className="block min-w-11 py-2.5 text-center decoration-ambar decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline"
+                  className="block px-2 py-2.5 decoration-ambar decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline"
                 >
                   {nama}
                 </Link>

@@ -33,6 +33,7 @@
     font-synthesis: none;
   }
   h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
   ::selection { background: var(--color-ambar); color: var(--color-malam); }
   /* Garis terang dengan alas gelap, supaya terlihat di atas langit, tombol amber, maupun bidang terang. */
   :focus-visible { outline: 3px solid var(--color-gading); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-malam); }
@@ -52,6 +53,8 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  /* Menutup garis langit 1px yang muncul saat tinggi kotak bukan bilangan bulat. */
+  clip-path: inset(0 0 1px);
   container-type: size;
 }
 .pemandangan > * {

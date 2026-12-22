@@ -146,20 +146,21 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
 
   return (
     <main className="bg-malam text-gading">
-      <div className="relative isolate h-[clamp(23rem,58svh,34rem)]">
+      <div className="relative isolate min-h-[17.5rem] pb-32 md:min-h-[clamp(23rem,58svh,34rem)] md:pb-52">
         <div className="pelan absolute inset-0 -z-10">
           <Pemandangan p={maju} />
         </div>
         <NavSenja aktif="/tiket" menempel={false} />
-        <div className="mx-auto max-w-5xl px-5 pt-20 md:px-10 md:pt-24">
+        <div className="mx-auto max-w-5xl px-5 pt-[4.75rem] md:px-10 md:pt-24">
           <h1 className="font-tajuk text-[clamp(3rem,7vw,5rem)] leading-[0.9] font-semibold">Beli tiket</h1>
-          <p className="mt-2 text-lg">
-            {edisi.nama}, {formatTanggal(edisi.tanggal)}
-          </p>
         </div>
       </div>
 
-      <div className="mx-auto min-h-[34rem] max-w-5xl px-5 pt-8 pb-16 md:px-10">
+      <div className="mx-auto min-h-[34rem] max-w-5xl px-5 pt-5 pb-16 md:pt-8 md:px-10">
+        {/* Di area gelap, bukan di langit, supaya nama edisi sepanjang apa pun tetap terbaca. */}
+        <p className="mb-3 text-lg md:mb-6">
+          {edisi.nama}, {formatTanggal(edisi.tanggal)}
+        </p>
         <nav aria-label="Langkah pembelian">
           <p className="font-bold md:hidden">
             Langkah {ke + 1} dari {urutan.length}
@@ -178,7 +179,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
           </ol>
         </nav>
 
-        <div className="mt-8 max-w-3xl md:mt-12">
+        <div className="mt-4 max-w-3xl md:mt-12">
           <h2 ref={judul} tabIndex={-1} className="font-tajuk text-4xl leading-none font-semibold outline-none md:text-5xl">
             {LANGKAH[langkah]}
           </h2>
@@ -203,7 +204,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
                     {kategori.map((k) => (
                       <label
                         key={k.id}
-                        className="grid cursor-pointer grid-cols-[auto_1fr] items-baseline gap-x-4 border-2 border-gading/55 p-5 hover:border-gading has-checked:border-ambar has-checked:bg-nila has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:hover:border-gading/55 sm:grid-cols-[auto_1fr_auto]"
+                        className="grid min-w-0 cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 border-2 border-gading/55 p-5 hover:border-gading has-checked:border-ambar has-checked:bg-nila has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:hover:border-gading/55 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
                       >
                         <input
                           type="radio"
@@ -297,7 +298,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
 
           {langkah === "ringkasan" && pilihan && (
             <>
-              <dl className="mt-6 grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2 text-lg">
+              <dl className="mt-6 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 text-lg">
                 {[
                   ["Acara", edisi.nama],
                   ["Tanggal", formatTanggal(edisi.tanggal)],

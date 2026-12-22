@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
+import { TAUTAN, TOMBOL } from "@/components/gaya-aksi";
 
 type TombolProps = ButtonHTMLAttributes<HTMLButtonElement> & { sibuk?: boolean };
 
@@ -9,7 +10,7 @@ export function Tombol({ sibuk = false, onClick, children, type = "button", ...s
       // aria-disabled, bukan disabled, supaya fokus keyboard tidak hilang saat menunggu.
       aria-disabled={sibuk}
       onClick={sibuk ? undefined : onClick}
-      className="cursor-pointer bg-ambar px-8 py-3.5 text-lg font-bold text-malam hover:bg-surya aria-disabled:cursor-progress aria-disabled:opacity-75"
+      className={`${TOMBOL} aria-disabled:cursor-progress aria-disabled:opacity-75`}
       {...sisa}
     >
       {sibuk ? "Memproses…" : children}
@@ -19,7 +20,7 @@ export function Tombol({ sibuk = false, onClick, children, type = "button", ...s
 
 export function TombolTeks({ children, ...sisa }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button type="button" className="cursor-pointer py-2.5 font-bold underline decoration-ambar decoration-2 underline-offset-[6px] hover:decoration-4" {...sisa}>
+    <button type="button" className={TAUTAN} {...sisa}>
       {children}
     </button>
   );
