@@ -18,13 +18,14 @@ Fakta produk ada di `PRODUCT.md`. Arah visual ada di `DESIGN.md`. Cara mengisi d
 
 ## Struktur
 
-- `content/editions/*.json`: satu file per edisi.
+- `content/editions/jab-NN.json`: satu file per edisi. Aset siap pakainya di `public/editions/jab-NN/`, fotonya di subfolder `foto/`.
 - `src/lib/edition-schema.ts`: skema Zod, termasuk pemeriksaan kontras.
 - `src/lib/editions.ts`: `loadEditions()`, satu-satunya cara membaca edisi. Data yang salah melempar error, sehingga `next build` gagal.
 - `content/situs.json`, dibaca lewat `src/lib/situs.ts`: status acara, lokasi, dan kontak.
 - `src/lib/theme.ts`: `themeVars()` mengubah tema menjadi CSS variables, `TEMA_JAB` untuk halaman umum, `saatEdisi()` untuk letak matahari tiap edisi.
 - `src/components/senja/pemandangan.tsx`: satu-satunya langit, matahari, dan Aula Barat. Jangan membuat versi lain. `gaya.ts` mengatur gerak, `panggung.tsx` menjalankannya mengikuti scroll, `aula-barat.tsx` berisi gambar, `nav-senja.tsx` navigasi semua halaman.
 - `src/components/deret-edisi.tsx`: beberapa poster di satu ufuk, untuk beranda dan filosofi.
+- `src/components/deret-penampil.tsx`: nama penampil di detail edisi, disusun oleh `src/lib/tata-penampil.ts` menurut `tingkat`.
 - `src/services/tiket/types.ts`: kontrak `TicketService` dan `AuthService`. UI hanya mengimpor file ini. `mock.ts` hanya dikenal oleh `src/app/tiket/prototipe.tsx`; ganti komponen itu saat backend siap.
 
 ## Saat mengubah kode

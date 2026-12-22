@@ -47,7 +47,7 @@ Lapisan dari belakang: langit, awan jauh, pendar, matahari, awan dekat, kabut, p
 | Beranda | Hero dari senja ke malam. Sesudahnya tetap malam sampai lokasi, dengan lampu aula menyala |
 | Filosofi | Matahari terbit di timur, lewat di atas atap, lalu terbenam di belakang Aula Barat |
 | Arsip | Satu ufuk menyambung. Tiap edisi punya mataharinya sendiri, makin lama makin malam |
-| Detail edisi | Matahari edisi itu, pada saat yang sama dengan di arsip |
+| Detail edisi | Matahari edisi itu, pada saat yang sama dengan di arsip. Langitnya pendek, dan poster menggantung melewati ufuk |
 | Tiket | Matahari turun setiap kali langkah maju |
 
 ## Poster
@@ -59,6 +59,12 @@ Selalu utuh, tanpa filter dan tanpa teks di atasnya. `Poster` memberi cahaya lem
 - `src/components/senja/gaya.ts` menentukan semua lapisan: `terbenam` untuk senja ke malam, `perjalanan` untuk halaman filosofi. `Panggung` menjalankannya mengikuti scroll. Hanya `transform` dan `opacity`.
 - `prefers-reduced-motion` dan peramban tanpa JavaScript mendapat gambar diam yang utuh, tanpa ruang scroll tambahan.
 - Status acara menentukan titik awal: `segera` dan `dijual` mulai saat senja, `selesai` mulai saat petang.
+
+- Nama penampil di detail edisi menggelinding masuk dari kiri dan kanan mengikuti scroll, lewat `.gulung` di `globals.css`. Peramban tanpa `animation-timeline` menampilkannya diam.
+
+## Penampil
+
+Disusun seperti poster festival, dengan huruf saja: tanpa kotak dan tanpa keterangan peran. Tiap baris mengisi lebarnya, jadi huruf besar dan kecil saling mengunci. Penampil utama paling besar dan berwarna `ambar`, lalu pendamping, penerima penghargaan (`surya`), dan penampil lain. Aturannya di `src/lib/tata-penampil.ts`, sama untuk semua edisi.
 
 ## Logo
 

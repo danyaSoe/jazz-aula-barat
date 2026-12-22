@@ -1,7 +1,7 @@
 {
-  "slug": "edisi-contoh-a",
-  "nama": "Edisi Contoh A",
-  "nomor": "[PERLU DATA]",
+  "slug": "jab-08",
+  "nama": "JAB #8",
+  "nomor": 8,
   "tahun": "[PERLU DATA]",
   "tanggal": "[PERLU DATA]",
   "tema": "[PERLU DATA]",
@@ -12,8 +12,8 @@
     }
   ],
   "poster": {
-    "src": "/placeholder/edisi-contoh-a.webp",
-    "alt": "Poster contoh: punggungan gunung berkabut di bawah matahari keemasan"
+    "src": "/placeholder/jab-08.webp",
+    "alt": "Poster contoh: tirai panggung merah muda yang disorot lampu"
   },
   "foto": [
     {
@@ -39,6 +39,6 @@
   ],
   "isPlaceholder": true,
   "theme": {
-    "cahaya": "#FFD25A"
+    "cahaya": "#FFA3B8"
   }
 }

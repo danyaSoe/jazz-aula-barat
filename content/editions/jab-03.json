@@ -1,7 +1,7 @@
 {
-  "slug": "edisi-contoh-d",
-  "nama": "Edisi Contoh D",
-  "nomor": "[PERLU DATA]",
+  "slug": "jab-03",
+  "nama": "JAB #3",
+  "nomor": 3,
   "tahun": "[PERLU DATA]",
   "tanggal": "[PERLU DATA]",
   "tema": "[PERLU DATA]",
@@ -12,7 +12,7 @@
     }
   ],
   "poster": {
-    "src": "/placeholder/edisi-contoh-d.webp",
+    "src": "/placeholder/jab-03.webp",
     "alt": "Poster contoh: jejak bintang melingkar di atas bukit, ungu tua"
   },
   "foto": [

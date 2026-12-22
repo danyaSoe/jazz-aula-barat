@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { DeretEdisi } from "@/components/deret-edisi";
 import { TAUTAN, TOMBOL } from "@/components/gaya-aksi";
-import { Label, Poster } from "@/components/media";
 import { HeroSenja } from "@/components/senja/hero-senja";
 import { Pemandangan } from "@/components/senja/pemandangan";
 import { SiteFooter } from "@/components/site-footer";
@@ -11,14 +10,14 @@ import { type Status, situs, tautanPeta } from "@/lib/situs";
 import { themeVars } from "@/lib/theme";
 
 /** `awal`: seberapa jauh senja sudah berjalan sebelum scroll. */
-const ISI: Record<Status, { awal: number; kabar: string; tombol: [string, string]; penampil: string }> = {
-  segera: { awal: 0, kabar: "Segera hadir. Tiket belum dijual.", tombol: ["Jelajahi arsip", "/arsip"], penampil: "Yang akan tampil" },
-  dijual: { awal: 0.08, kabar: "", tombol: ["Beli tiket", "/tiket"], penampil: "Yang akan tampil" },
-  selesai: { awal: 0.62, kabar: "Acara sudah selesai. Terima kasih sudah datang.", tombol: ["Lihat edisi ini", ""], penampil: "Yang telah tampil" },
+const ISI: Record<Status, { awal: number; kabar: string; tombol: [string, string] }> = {
+  segera: { awal: 0, kabar: "Segera hadir. Tiket belum dijual.", tombol: ["Jelajahi arsip", "/arsip"] },
+  dijual: { awal: 0.08, kabar: "", tombol: ["Beli tiket", "/tiket"] },
+  selesai: { awal: 0.62, kabar: "Acara sudah selesai. Terima kasih sudah datang.", tombol: ["Lihat edisi ini", ""] },
 };
 
 export function Beranda({ edisi, status }: { edisi: Edition[]; status: Status }) {
-  const [terbaru, ...lama] = edisi;
+  const terbaru = edisi[0];
   const isi = ISI[status];
   const [labelTombol, tujuan] = isi.tombol;
 
@@ -35,38 +34,7 @@ export function Beranda({ edisi, status }: { edisi: Edition[]; status: Status })
       </div>
 
       <main className="overflow-x-clip bg-malam text-gading">
-        <section
-          className="mx-auto grid max-w-7xl items-center gap-x-[8%] gap-y-14 px-5 py-20 md:grid-cols-[1fr_minmax(0,22rem)] md:px-10 md:py-32"
-          style={themeVars(terbaru.theme)}
-        >
-          <div>
-            <h2 className="font-tajuk text-4xl leading-none font-semibold md:text-5xl">{isi.penampil}</h2>
-            <ul className="mt-6 md:mt-8">
-              {terbaru.lineup.map((p, i) => (
-                <li key={i} className="py-1 font-tajuk text-[clamp(2.5rem,8vw,6rem)] leading-none font-bold break-words">
-                  {p.nama}
-                  {p.peran && <span className="mt-1 mb-3 block font-sans text-lg leading-snug font-normal md:text-xl">{p.peran}</span>}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 max-w-[58ch] text-lg">
-              <p>
-                <strong>{terbaru.nama}.</strong> Tema: {terbaru.tema}
-              </p>
-              <p className="mt-2">{terbaru.deskripsi}</p>
-            </div>
-          </div>
-          <figure className="mx-auto w-[min(70%,18rem)] md:w-full">
-            <Poster poster={terbaru.poster} sizes="(min-width: 48rem) 22rem, 70vw" />
-            {terbaru.isPlaceholder && (
-              <figcaption className="mt-5">
-                <Label>Placeholder</Label>
-              </figcaption>
-            )}
-          </figure>
-        </section>
-
-        <section className="px-5 pt-12 pb-20 text-center md:px-10 md:pt-20 md:pb-28">
+        <section className="px-5 py-20 text-center md:px-10 md:py-28">
           <h2 className="mx-auto max-w-[14ch] font-tajuk text-[clamp(3rem,7.5vw,6rem)] leading-[0.95] font-semibold">Matahari terbenam di barat</h2>
           <p className="mx-auto mt-6 max-w-[46ch] text-lg md:text-xl">
             Jazz Aula Barat adalah <i lang="en">legacy concert</i>: panggung bagi musisi jazz mapan, dan penghormatan pada karya serta tokoh jazz terdahulu.
@@ -78,12 +46,12 @@ export function Beranda({ edisi, status }: { edisi: Edition[]; status: Status })
 
         <section className="overflow-hidden">
           <div className="relative z-10 px-5 text-center">
-            <h2 className="font-tajuk text-4xl leading-none font-semibold md:text-5xl">Edisi sebelumnya</h2>
+            <h2 className="font-tajuk text-4xl leading-none font-semibold md:text-5xl">Edisi Jazz Aula Barat</h2>
             <Link href="/arsip" className={`mt-3 ${TAUTAN}`}>
               Buka seluruh arsip
             </Link>
           </div>
-          {lama.length > 0 ? <DeretEdisi edisi={lama.slice(0, 3)} /> : <p className="mt-4 px-5 text-center">Ini edisi pertama di arsip.</p>}
+          <DeretEdisi edisi={edisi.slice(0, 3)} />
         </section>
 
         <section className="relative isolate mt-24 min-h-[max(92svh,40rem)] px-5 pt-16 text-center md:mt-32 md:px-10 md:pt-24">
