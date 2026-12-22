@@ -69,7 +69,7 @@ Contoh poster dan foto yang sudah terisi:
 | `nama` | Judul yang tampil |
 | `nomor`, `tahun` | Angka tanpa tanda kutip, atau `"[PERLU DATA]"` |
 | `tanggal` | `"TTTT-BB-HH"`, atau `"[PERLU DATA]"`. Tampil di alur tiket dan `/pratinjau` |
-| `tema` | Teks. Bagian sebelum titik dua tampil di kartu edisi, misalnya "10 Jazz Curiosity" |
+| `tema` | `"Judul: Subjudul"`, misalnya `"Jazz Curiosity: The Sound of Inquiry"`. Subjudul boleh tidak ada. Halaman edisi menampilkan keduanya, kartu edisi hanya judulnya |
 | `deskripsi` | Teks. Pisahkan paragraf dengan `\n\n` |
 | `sumber` | Boleh dihapus. Diisi `{ "nama": "...", "url": "https://..." }` kalau `deskripsi` diambil dari tulisan pihak lain |
 | `lineup` | Daftar `{ "nama": "...", "tingkat": "...", "peran": "..." }`. `tingkat` menentukan besar nama: `utama` (paling besar), `pendamping`, atau `penghargaan` (penerima Jazz Aula Barat Award). Tanpa `tingkat`, namanya paling kecil. `peran` boleh dihapus dan hanya tampil di `/pratinjau` |
@@ -121,6 +121,6 @@ Jalankan `npm run check:placeholder` untuk melihat yang tersisa dan letaknya.
 - **Foto:** isi `src`, `alt`, dan `kredit`. `kebutuhan` boleh dihapus setelah `src` terisi. Sesuaikan `rasio` dengan foto supaya tidak terpotong.
 - **Video:** ganti `"url": null` dengan tautan YouTube, lalu isi `judul`.
 
-  Video baru dimuat dari YouTube setelah pengunjung mengkliknya.
+  Thumbnail muncul sendiri dari tautannya. Videonya baru dimuat dari YouTube setelah pengunjung mengkliknya.
 - **Belum ada foto atau video:** tulis `"foto": []` dan `"video": []`. Halaman edisi menampilkan keterangan singkat. Kotak "Dibutuhkan" hanya tampil di edisi dengan `isPlaceholder: true`.
 - **Poster contoh:** setelah semua edisi memakai poster asli, hapus folder `public/placeholder/`.
