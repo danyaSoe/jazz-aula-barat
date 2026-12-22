@@ -25,12 +25,13 @@ export default function Arsip() {
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 px-5 pt-24 md:px-10 md:pt-28">
           <h1 className="font-tajuk text-[clamp(3.5rem,8vw,6rem)] leading-[0.9] font-semibold">Arsip</h1>
           <p className="mt-3 max-w-[40ch] text-lg">Satu ufuk, dan satu senja untuk setiap edisi. Makin lama edisinya, makin malam langitnya.</p>
+          {n > 1 && <p className="mt-1 text-lg font-semibold sm:hidden">Geser untuk melihat {n} edisi.</p>}
         </div>
 
         {/* Satu langit membentang di belakang semua edisi, jadi ufuknya tidak pernah terputus saat digeser. */}
         <ol
           aria-label="Semua edisi, dari yang terbaru"
-          className="grid snap-x snap-proximity grid-cols-[repeat(var(--n),74%)] grid-rows-[auto_auto] overflow-x-auto sm:grid-cols-[repeat(var(--n),minmax(17.5rem,1fr))]"
+          className="grid snap-x snap-proximity grid-cols-[repeat(var(--n),68%)] grid-rows-[auto_auto] overflow-x-auto sm:grid-cols-[repeat(var(--n),minmax(17.5rem,1fr))]"
           style={{ "--n": n } as CSSProperties}
         >
           <li aria-hidden className="pointer-events-none relative col-span-full row-start-1">
@@ -38,14 +39,14 @@ export default function Arsip() {
               p={0}
               sampai={saatEdisi(n - 1, n)}
               gedung={false}
-              matahari={edisi.map((e, i) => ({ x: `${((i + 0.23) / n) * 100}%`, p: saatEdisi(i, n), cahaya: e.theme.cahaya }))}
+              matahari={edisi.map((e, i) => ({ x: `${((i + 0.2) / n) * 100}%`, p: saatEdisi(i, n), cahaya: e.theme.cahaya }))}
             />
           </li>
           {edisi.map((e, i) => (
             <li key={e.slug} className="relative row-span-2 row-start-1 grid snap-start grid-rows-subgrid" style={{ ...themeVars(e.theme), gridColumn: i + 1 }}>
-              <Link href={`/arsip/${e.slug}`} className="group row-span-2 grid grid-rows-subgrid pr-[5%] pl-[37%] focus-visible:-outline-offset-8">
-                <div className="self-end pt-[24rem] transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none md:pt-[max(23rem,48svh)]">
-                  <Poster poster={e.poster} sizes="(min-width: 40rem) 20rem, 55vw" />
+              <Link href={`/arsip/${e.slug}`} className="group row-span-2 grid grid-rows-subgrid pr-[2%] pl-[24%] sm:pr-[5%] sm:pl-[37%] focus-visible:-outline-offset-8">
+                <div className="self-end pt-[25rem] transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none md:pt-[max(23rem,48svh)]">
+                  <Poster poster={e.poster} sizes="(min-width: 40rem) 20rem, 50vw" />
                 </div>
                 <div className="pt-6 pb-16">
                   <h2 className="font-tajuk text-3xl leading-none font-semibold decoration-ambar decoration-2 underline-offset-4 group-hover:underline md:text-4xl">{e.nama}</h2>

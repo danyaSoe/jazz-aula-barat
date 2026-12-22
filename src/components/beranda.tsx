@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DeretEdisi } from "@/components/deret-edisi";
+import { TAUTAN, TOMBOL } from "@/components/gaya-aksi";
 import { Label, Poster } from "@/components/media";
 import { HeroSenja } from "@/components/senja/hero-senja";
 import { Pemandangan } from "@/components/senja/pemandangan";
@@ -8,8 +9,6 @@ import type { Edition } from "@/lib/edition-schema";
 import { formatTanggal } from "@/lib/format";
 import { type Status, situs, tautanPeta } from "@/lib/situs";
 import { themeVars } from "@/lib/theme";
-
-const TAUTAN = "inline-block py-2.5 font-bold underline decoration-ambar decoration-2 underline-offset-[6px] hover:decoration-4";
 
 /** `awal`: seberapa jauh senja sudah berjalan sebelum scroll. */
 const ISI: Record<Status, { awal: number; kabar: string; tombol: [string, string]; penampil: string }> = {
@@ -44,9 +43,9 @@ export function Beranda({ edisi, status }: { edisi: Edition[]; status: Status })
             <h2 className="font-tajuk text-4xl leading-none font-semibold md:text-5xl">{isi.penampil}</h2>
             <ul className="mt-6 md:mt-8">
               {terbaru.lineup.map((p, i) => (
-                <li key={i} className="py-1 font-tajuk text-[clamp(3rem,8vw,6rem)] leading-none font-bold break-words">
+                <li key={i} className="py-1 font-tajuk text-[clamp(2.5rem,8vw,6rem)] leading-none font-bold break-words">
                   {p.nama}
-                  {p.peran && <span className="ml-4 font-sans text-lg font-normal md:text-xl">{p.peran}</span>}
+                  {p.peran && <span className="mt-1 mb-3 block font-sans text-lg leading-snug font-normal md:text-xl">{p.peran}</span>}
                 </li>
               ))}
             </ul>
@@ -98,9 +97,21 @@ export function Beranda({ edisi, status }: { edisi: Edition[]; status: Status })
             {situs.alamat}
           </address>
           <p className="mx-auto mt-3 max-w-[46ch]">Petunjuk arah: {situs.petunjukArah}</p>
-          <a href={tautanPeta} className="mt-6 inline-block bg-ambar px-8 py-3.5 text-lg font-bold text-malam hover:bg-surya">
-            Buka di Google Maps
-          </a>
+          {/* Selama tiket dijual, ajakan utama di akhir halaman tetap membeli tiket. */}
+          {status === "dijual" ? (
+            <div className="mt-5 flex flex-col items-center gap-2">
+              <Link href="/tiket" className={TOMBOL}>
+                Beli tiket
+              </Link>
+              <a href={tautanPeta} className={TAUTAN}>
+                Buka di Google Maps
+              </a>
+            </div>
+          ) : (
+            <a href={tautanPeta} className={`mt-6 ${TOMBOL}`}>
+              Buka di Google Maps
+            </a>
+          )}
         </section>
       </main>
       <SiteFooter />

@@ -22,7 +22,7 @@ export function ETiketContoh({ tiket, edisi, kategori, nama }: { tiket: ETiket; 
         </div>
       </div>
       <div className="grid gap-6 p-5 sm:grid-cols-[1fr_auto] md:p-8">
-        <dl className="grid grid-cols-[5.5rem_1fr] content-start gap-x-3 gap-y-1">
+        <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] content-start gap-x-3 gap-y-1">
           {[
             ["Nama", nama],
             ["Kategori", kategori],

@@ -71,6 +71,13 @@ Selalu utuh, tanpa filter dan tanpa teks di atasnya. `Poster` memberi cahaya lem
 - Truculenta punya karakter kuat seperti huruf logo. Jangan menulis ulang nama acara dengannya di dekat logo.
 - File Truculenta sudah dipangkas: lebar 80, ukuran optik 72, tebal 400-700.
 
+## Aksi dan layar kecil
+
+- Tombol dan tautan memakai `TOMBOL` dan `TAUTAN` dari `src/components/gaya-aksi.ts`. Satu tombol amber per bagian; aksi lain berupa tautan.
+- Selama tiket dijual, "Beli tiket" ada di hero, di akhir beranda, dan di detail edisi terbaru.
+- Di arsip, poster edisi berikutnya harus mengintip di tepi kanan layar 360 px.
+- Semua halaman harus tetap terbaca pada lebar 320 px dan teks 200%.
+
 ## Hindari
 
 Lingkaran datar, bentuk Bauhaus, blok warna keras, saksofon, not balok, neon, kaca buram, deretan kartu, dan matahari dengan sinar memancar.

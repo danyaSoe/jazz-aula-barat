@@ -19,7 +19,7 @@ export function PrototipeTiket({ edisi }: { edisi: Edition }) {
         <p className="max-w-[60ch] leading-snug">
           <strong>Simulasi.</strong> Tidak ada pembayaran sungguhan. Data yang diisi tidak disimpan dan tidak dikirim.
         </p>
-        <label className="flex max-w-full items-center gap-3 whitespace-nowrap">
+        <label className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-1">
           Coba keadaan
           <select
             value={skenario}
@@ -27,7 +27,7 @@ export function PrototipeTiket({ edisi }: { edisi: Edition }) {
               setSkenario(e.target.value as Skenario);
               ulang();
             }}
-            className="min-w-0 border-2 border-malam bg-gading px-2 py-2.5"
+            className="max-w-full min-w-0 flex-[1_1_9rem] border-2 border-malam bg-gading px-2 py-2.5"
           >
             {Object.entries(SKENARIO).map(([id, nama]) => (
               <option key={id} value={id}>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TOMBOL } from "@/components/gaya-aksi";
 import type { ReactNode } from "react";
 import { DeretEdisi } from "@/components/deret-edisi";
 import { NavSenja } from "@/components/senja/nav-senja";
@@ -84,7 +85,7 @@ export default function Filosofi() {
         <section className="pt-20 pb-20 text-center md:pt-28">
           <div className="relative z-10 px-5">
             <h2 className={JUDUL}>Setiap edisi punya senjanya sendiri</h2>
-            <Link href="/arsip" className="mt-8 inline-block bg-ambar px-8 py-3.5 text-lg font-bold text-malam hover:bg-surya">
+            <Link href="/arsip" className={`mt-8 ${TOMBOL}`}>
               Jelajahi arsip
             </Link>
           </div>
