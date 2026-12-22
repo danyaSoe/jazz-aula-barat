@@ -1,8 +1,9 @@
-import type { Edition } from "@/lib/edition-schema";
+import { type Edition, youtubeId } from "@/lib/edition-schema";
 import { formatTanggal } from "@/lib/format";
 import { themeVars } from "@/lib/theme";
 import { Horizon } from "./horizon";
-import { FotoEdisi, Poster, VideoEdisi } from "./media";
+import { FotoEdisi, Poster } from "./media";
+import { VideoYoutube } from "./video-youtube";
 
 const SIZES = "(min-width: 80rem) 25vw, (min-width: 48rem) 45vw, 85vw";
 
@@ -45,7 +46,7 @@ export function EditionPanel({ edisi }: { edisi: Edition }) {
           <FotoEdisi key={i} foto={f} sizes={SIZES} />
         ))}
         {edisi.video.map((v, i) => (
-          <VideoEdisi key={i} video={v} sizes={SIZES} />
+          <VideoYoutube key={i} judul={v.judul} id={v.url ? youtubeId(v.url) : null} />
         ))}
       </div>
     </article>
