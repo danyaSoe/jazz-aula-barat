@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { GambarSenja } from "@/components/senja/aula-barat";
 import { TEMA_JAB, themeVars } from "@/lib/theme";
 import "./globals.css";
 
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="id" className={`${krona.variable} ${truculenta.variable} ${hanken.variable}`}>
       <body className="font-sans text-base leading-relaxed" style={themeVars(TEMA_JAB)}>
+        <GambarSenja />
         {children}
       </body>
     </html>

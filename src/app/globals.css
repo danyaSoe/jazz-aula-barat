@@ -63,13 +63,22 @@
 
 /* ---------- Senja ---------- */
 
-/*
- * --u: panjang satu satuan gambar Aula Barat. Semua lapisan memakainya, jadi matahari,
- * atap, dan pepohonan selalu bertemu di titik yang sama di layar mana pun.
- */
 .senja {
-  --u: max(42svh / 300, min(100vw / 1046, 54svh / 300));
-  height: max(100svh, 35rem);
+  min-height: max(100svh, 35rem);
+}
+/*
+ * --u: panjang satu satuan gambar Aula Barat, dihitung dari kotak pemandangan. Semua lapisan
+ * memakainya, jadi matahari, atap, dan pepohonan selalu bertemu di titik yang sama.
+ * Batas 100cqw / 2290 menjaga pepohonan sampai ke kedua tepi kotak yang sangat lebar.
+ */
+.pemandangan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.pemandangan > * {
+  --u: max(100cqw / 2290, 42cqh / 300, min(100cqw / 1046, 54cqh / 300));
 }
 .langit,
 .langit-malam {
@@ -110,6 +119,11 @@
 }
 .di-matahari > * {
   position: absolute;
+  width: 0;
+  height: 0;
+}
+.di-matahari > * > * {
+  position: absolute;
   aspect-ratio: 1;
   border-radius: 50%;
   translate: -50% -50%;
@@ -118,11 +132,11 @@
   width: calc(960 * var(--u));
   background: radial-gradient(
     closest-side,
-    color-mix(in oklab, var(--color-cahaya) 62%, transparent),
-    color-mix(in oklab, var(--color-cahaya) 40%, transparent) 16%,
-    color-mix(in oklab, var(--color-cahaya) 21%, transparent) 34%,
-    color-mix(in oklab, var(--color-cahaya) 8%, transparent) 58%,
-    color-mix(in oklab, var(--color-cahaya) 2%, transparent) 80%,
+    color-mix(in oklab, var(--tema-cahaya) 62%, transparent),
+    color-mix(in oklab, var(--tema-cahaya) 40%, transparent) 16%,
+    color-mix(in oklab, var(--tema-cahaya) 21%, transparent) 34%,
+    color-mix(in oklab, var(--tema-cahaya) 8%, transparent) 58%,
+    color-mix(in oklab, var(--tema-cahaya) 2%, transparent) 80%,
     transparent
   );
 }
@@ -155,4 +169,25 @@
   max-width: none;
   translate: -50% 0;
   overflow: visible;
+}
+
+/* Poster selalu utuh. Cahayanya jatuh di belakang, tidak pernah di atas gambarnya. */
+.poster-terang {
+  position: relative;
+  isolation: isolate;
+}
+.poster-terang::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -22% -34%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--tema-cahaya) 42%, transparent),
+    color-mix(in oklab, var(--tema-cahaya) 16%, transparent) 55%,
+    transparent
+  );
+}
+.poster-terang > img {
+  box-shadow: 0 1.5rem 3rem -1rem rgb(14 11 31 / 0.75);
 }

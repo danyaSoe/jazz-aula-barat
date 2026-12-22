@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const HALAMAN = [
   ["Filosofi", "/filosofi"],
@@ -10,27 +10,38 @@ const HALAMAN = [
   ["Tiket", "/tiket"],
 ] as const;
 
-/** Logo kecil baru muncul setelah logo besar (#logo-jab) keluar dari layar. */
-export function NavSenja() {
+type Props = {
+  aktif?: (typeof HALAMAN)[number][1];
+  /** Halaman punya logo besar (#logo-jab): logo kecil baru muncul setelah logo itu keluar dari layar. */
+  logoBesar?: boolean;
+  /** false: ikut bergulir bersama induknya, tidak menempel di atas layar. */
+  menempel?: boolean;
+};
+
+export function NavSenja({ aktif, logoBesar = false, menempel = true }: Props) {
   const [lewat, setLewat] = useState(false);
+  const puncak = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const besar = document.getElementById("logo-jab");
-    if (!besar) return;
+    if (!menempel) return;
+    const sasaran = (logoBesar && document.getElementById("logo-jab")) || puncak.current!;
     const pengamat = new IntersectionObserver(([e]) => setLewat(!e.isIntersecting));
-    pengamat.observe(besar);
+    pengamat.observe(sasaran);
     return () => pengamat.disconnect();
-  }, []);
+  }, [logoBesar, menempel]);
 
+  const logo = lewat || !logoBesar;
   return (
-    <header className="fixed inset-x-0 top-0 z-20 text-gading">
+    <>
+    <div ref={puncak} aria-hidden className="absolute top-0 h-6 w-px" />
+    <header className={`inset-x-0 top-0 z-20 text-gading ${menempel ? "fixed [@media(scripting:none)]:absolute" : "absolute"}`}>
       <div aria-hidden className={`absolute inset-0 bg-malam transition-opacity duration-500 motion-reduce:transition-none ${lewat ? "" : "opacity-0"}`} />
       <div className="relative flex items-center gap-4 px-5 py-1.5 md:px-10">
         <Link
           href="/"
           aria-label="Jazz Aula Barat, beranda"
-          inert={!lewat}
-          className={`mr-auto py-1 transition-opacity duration-500 motion-reduce:transition-none ${lewat ? "" : "opacity-0"}`}
+          inert={!logo}
+          className={`mr-auto py-1 transition-opacity duration-500 motion-reduce:transition-none ${logo ? "" : "opacity-0"}`}
         >
           <Image src="/brand/jab-logo.png" alt="" width={1218} height={1402} sizes="48px" className="h-12 w-auto" />
         </Link>
@@ -38,7 +49,11 @@ export function NavSenja() {
           <ul className="flex gap-5 sm:gap-9">
             {HALAMAN.map(([nama, href]) => (
               <li key={href}>
-                <Link href={href} className="block py-2.5 decoration-ambar decoration-2 underline-offset-[6px] hover:underline">
+                <Link
+                  href={href}
+                  aria-current={href === aktif ? "page" : undefined}
+                  className="block py-2.5 decoration-ambar decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline"
+                >
                   {nama}
                 </Link>
               </li>
@@ -47,5 +62,6 @@ export function NavSenja() {
         </nav>
       </div>
     </header>
+    </>
   );
 }

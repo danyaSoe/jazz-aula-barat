@@ -1,18 +1,10 @@
-import type { ReactNode, SVGProps } from "react";
-import { type Lapisan, gaya } from "./gaya";
-
 /**
  * Aula Barat ITB, dijiplak dari foto tampak serong. Koordinat mengikuti foto rujukan;
  * serambi kiri dan ujung kanan dilanjutkan di luar tepi foto.
  * Titik penting: ujung atap kiri (200,92), tengah (353,41), kanan (496,101), tanah y=322.
+ *
+ * Semua gambar didefinisikan sekali di <GambarSenja>, lalu dipakai berkali-kali lewat <use>.
  */
-function Gambar({ lapisan, p, children, ...sisa }: { lapisan?: Lapisan; p?: number; children: ReactNode } & SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="-170 35 1046 300" className="gambar-aula" data-lapisan={lapisan} style={lapisan && gaya(p!)[lapisan]} {...sisa}>
-      {children}
-    </svg>
-  );
-}
 
 /** Pembangkit acak berbenih: hasil server dan peramban selalu sama. */
 function acak(benih: number) {
@@ -49,27 +41,20 @@ const POHON_JAUH: [number, number, number, number][] = [
   [664, 214, 50, 34], [742, 192, 66, 62], [836, 176, 74, 84], [940, 196, 82, 64], [1050, 182, 90, 80], [1180, 200, 100, 62], [1310, 190, 100, 74],
 ];
 
-export function Pepohonan({ p }: { p: number }) {
+function Pepohonan() {
   return (
     <>
-    <Gambar fill="url(#pohon)" style={{ filter: "blur(0.6px)" }}>
-      <defs>
-        <linearGradient id="pohon" gradientUnits="userSpaceOnUse" x1="0" y1="95" x2="0" y2="320">
-          <stop stopColor="#5a2f55" />
-          <stop offset=".6" stopColor="#6a3350" />
-          <stop offset="1" stopColor="#2c1735" />
-        </linearGradient>
-      </defs>
-      <g id="tajuk">
+      <linearGradient id="pohon" gradientUnits="userSpaceOnUse" x1="0" y1="95" x2="0" y2="320">
+        <stop stopColor="#5a2f55" />
+        <stop offset=".6" stopColor="#6a3350" />
+        <stop offset="1" stopColor="#2c1735" />
+      </linearGradient>
+      <g id="g-pohon">
         <path d="M-900 214C-600 200 -300 216 0 204S500 210 760 212S1200 202 1500 212V335H-900Z" />
         {POHON_JAUH.map(([x, y, rx, ry], i) => (
           <path key={x} d={rimbun(x, y, rx, ry, i * 97 + 11, Math.round((rx + ry) * 0.72))} />
         ))}
       </g>
-    </Gambar>
-    <Gambar lapisan="malam" p={p} fill="#1d1233">
-      <use href="#tajuk" opacity=".84" />
-    </Gambar>
     </>
   );
 }
@@ -115,9 +100,9 @@ const RAMBAT: [number, number, number][] = [
 /** Tepi bawah tritisan pada x: tempat tiang bertemu atap. */
 const bibir = (x: number) => (x < 100 ? 250 + (100 - x) * 0.067 : x < 236 ? 250 - (x - 100) * 0.092 : x < 386 ? 237.5 + (x - 236) * 0.13 : x < 590 ? 257 - (x - 386) * 0.057 : 245.5 + (x - 590) * 0.13);
 
-export function AulaBarat() {
+function AulaBarat() {
   return (
-    <Gambar role="img" aria-label="Siluet Aula Barat ITB saat matahari terbenam">
+    <g id="g-aula">
       <defs>
         <linearGradient id="muka" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="260">
           <stop stopColor="#1f1636" />
@@ -176,15 +161,15 @@ export function AulaBarat() {
         <path d="M403 71C414 86 428 106 442 125" />
         <path d="M562 142C572 154 584 166 598 178" />
       </g>
-    </Gambar>
+    </g>
   );
 }
 
 /** Cahaya aula: jendela atas, celah serambi, dan pantulannya di rumput. */
-export function Lampu({ p }: { p: number }) {
+function Lampu() {
   const celah = TIANG.slice(0, -1).map(([x, l], i) => [x + l / 2, TIANG[i + 1][0] - TIANG[i + 1][1] / 2] as const);
   return (
-    <Gambar lapisan="lampu" p={p} aria-hidden>
+    <g id="g-lampu">
       <defs>
         <linearGradient id="dalam" gradientUnits="userSpaceOnUse" x1="0" y1="256" x2="0" y2="322">
           <stop stopColor="#c8502a" stopOpacity=".15" />
@@ -211,13 +196,13 @@ export function Lampu({ p }: { p: number }) {
         ))}
       </g>
       <path fill="url(#rumput)" d="M-160 321H752L800 335H-210Z" />
-    </Gambar>
+    </g>
   );
 }
 
-export function RimAtap({ p }: { p: number }) {
+function RimAtap() {
   return (
-    <Gambar lapisan="rim" p={p} aria-hidden>
+    <g id="g-rim">
       <defs>
         {/* Terang di dekat matahari, hilang perlahan ke ujung bangunan. */}
         <radialGradient id="tepi" gradientUnits="userSpaceOnUse" cx="292" cy="122" r="430">
@@ -239,12 +224,12 @@ export function RimAtap({ p }: { p: number }) {
           ))}
         </g>
       </g>
-    </Gambar>
+    </g>
   );
 }
 
 /** Tiang, tanaman rambat, rumput, dan semak: di depan cahaya aula. */
-export function LatarDepan() {
+function LatarDepan() {
   const r = acak(41);
   const rumput = Array.from({ length: 260 }, (_, i) => {
     const x = -900 + i * 9.2 + r() * 6;
@@ -252,14 +237,12 @@ export function LatarDepan() {
     return `M${x.toFixed(1)} 327l${(r() * 3 - 1.5).toFixed(1)} -${t.toFixed(1)}l1.300 ${t.toFixed(1)}`;
   }).join("");
   return (
-    <Gambar aria-hidden>
-      <defs>
+    <>
         <linearGradient id="depan" gradientUnits="userSpaceOnUse" x1="0" y1="322" x2="0" y2="336">
           <stop stopColor="#120d22" />
           <stop offset="1" stopColor="#0e0b1f" />
         </linearGradient>
-      </defs>
-      <g fill="#0b0817">
+      <g id="g-tiang" fill="#0b0817">
         {TIANG.map(([x, l]) => (
           <path key={x} d={`M${x - l * 0.42} ${bibir(x)}H${x + l * 0.42}L${x + l * 0.52} 323H${x - l * 0.52}Z`} />
         ))}
@@ -268,13 +251,30 @@ export function LatarDepan() {
         ))}
         <path d="M-165 319H757V324H-165Z" />
       </g>
+      <g id="g-rumput">
       <path fill="url(#depan)" d="M-900 324C-500 319 -300 320 -160 321H752C900 319 1100 318 1500 324V420H-900Z" />
       <path fill="#0c091a" d={rumput} />
-      <g fill="#0c091a">
+      </g>
+      <g id="g-semak" fill="#0c091a">
         {[[-250, 306, 60, 26], [-196, 312, 34, 18], [800, 304, 58, 30], [862, 312, 44, 20], [392, 311, 26, 15], [628, 314, 20, 11]].map(([x, y, rx, ry], i) => (
           <path key={x} d={rimbun(x, y, rx, ry, i * 71 + 3, 30)} />
         ))}
       </g>
-    </Gambar>
+    </>
+  );
+}
+
+/** Diletakkan sekali di layout. */
+export function GambarSenja() {
+  return (
+    <svg width="0" height="0" aria-hidden className="absolute">
+      <defs>
+        <Pepohonan />
+        <AulaBarat />
+        <Lampu />
+        <RimAtap />
+        <LatarDepan />
+      </defs>
+    </svg>
   );
 }
