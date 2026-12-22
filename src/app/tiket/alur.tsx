@@ -1,8 +1,8 @@
 "use client";
 
 import { type FormEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { Horizon } from "@/components/horizon";
-import { SiteHeader } from "@/components/site-header";
+import { NavSenja } from "@/components/senja/nav-senja";
+import { Pemandangan } from "@/components/senja/pemandangan";
 import { type Edition, PERLU_DATA } from "@/lib/edition-schema";
 import { formatTanggal } from "@/lib/format";
 import type { AuthService, ETiket, Kategori, Pembeli, StatusBayar, TicketService } from "@/services/tiket/types";
@@ -146,17 +146,21 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
 
   return (
     <>
-      <Horizon sun={{ x: 86 - maju * 66, terbenam: 0.12 + maju * 0.6, ukuran: "clamp(6.5rem, 13vw, 11rem)" }} className="[&_.bg-matahari]:transition-[left,transform] [&_.bg-matahari]:duration-1000 [&_.bg-matahari]:ease-out motion-reduce:[&_.bg-matahari]:transition-none">
-        <SiteHeader aktif="/tiket" />
-        <div className="px-6 pt-4 pb-28 md:px-10 md:pt-8 md:pb-32">
-          <h1 className="font-krona text-[clamp(2rem,5vw,4rem)] leading-tight tracking-[-0.03em]">Beli tiket</h1>
+      <div className="relative isolate h-[clamp(23rem,58svh,34rem)] text-gading">
+        <div className="pelan absolute inset-0 -z-10">
+          <Pemandangan p={maju} />
+        </div>
+        <NavSenja aktif="/tiket" menempel={false} />
+        <div className="mx-auto max-w-5xl px-5 pt-20 md:px-10 md:pt-24">
+          <h1 className="font-tajuk text-[clamp(3rem,7vw,5rem)] leading-[0.9] font-semibold">Beli tiket</h1>
           <p className="mt-2 text-lg">
             {edisi.nama}, {formatTanggal(edisi.tanggal)}
           </p>
         </div>
-      </Horizon>
+      </div>
 
-      <main className="min-h-[34rem] bg-tanah px-6 pt-6 pb-16 text-tanah-teks md:px-10">
+      <main className="min-h-[34rem] bg-malam text-gading">
+        <div className="mx-auto max-w-5xl px-5 pt-8 pb-16 md:px-10">
         <nav aria-label="Langkah pembelian">
           <p className="font-bold md:hidden">
             Langkah {ke + 1} dari {urutan.length}
@@ -166,7 +170,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
               <li
                 key={l}
                 aria-current={l === langkah ? "step" : undefined}
-                className="border-b-2 border-transparent pb-1 aria-[current=step]:border-current aria-[current=step]:font-bold"
+                className="border-b-2 border-transparent pb-1 aria-[current=step]:border-ambar aria-[current=step]:font-bold"
               >
                 {LANGKAH[l]}
                 {i < ke && <span className="sr-only"> (selesai)</span>}
@@ -176,7 +180,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
         </nav>
 
         <div className="mt-8 max-w-3xl md:mt-12">
-          <h2 ref={judul} tabIndex={-1} className="font-krona text-2xl outline-none md:text-4xl">
+          <h2 ref={judul} tabIndex={-1} className="font-tajuk text-4xl leading-none font-semibold outline-none md:text-5xl">
             {LANGKAH[langkah]}
           </h2>
 
@@ -200,7 +204,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
                     {kategori.map((k) => (
                       <label
                         key={k.id}
-                        className="grid cursor-pointer grid-cols-[auto_1fr] items-baseline gap-x-4 border-2 border-tanah-teks/60 p-5 has-checked:border-tanah-teks has-checked:bg-tanah-teks has-checked:text-tanah has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-disabled:cursor-not-allowed has-disabled:border-dashed sm:grid-cols-[auto_1fr_auto]"
+                        className="grid cursor-pointer grid-cols-[auto_1fr] items-baseline gap-x-4 border-2 border-gading/55 p-5 hover:border-gading has-checked:border-ambar has-checked:bg-nila has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:hover:border-gading/55 sm:grid-cols-[auto_1fr_auto]"
                       >
                         <input
                           type="radio"
@@ -213,7 +217,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
                             setPilihanId(k.id);
                             setJumlah(1);
                           }}
-                          className="size-4 accent-tanah outline-none"
+                          className="size-4 accent-ambar outline-none"
                         />
                         <span>
                           <strong className="block text-xl">{k.nama}</strong>
@@ -226,7 +230,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
                   {pilihan?.tersedia && pilihan.maksimalPerPesanan > 1 && (
                     <label className="mt-6 flex items-center gap-4 font-bold">
                       Jumlah tiket
-                      <select value={jumlah} onChange={(e) => setJumlah(Number(e.target.value))} className="bg-tanah-teks px-4 py-3 font-normal text-tanah">
+                      <select value={jumlah} onChange={(e) => setJumlah(Number(e.target.value))} className="bg-gading px-4 py-3 font-normal text-malam">
                         {Array.from({ length: pilihan.maksimalPerPesanan }, (_, i) => (
                           <option key={i + 1}>{i + 1}</option>
                         ))}
@@ -376,6 +380,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
               </Aksi>
             </>
           )}
+        </div>
         </div>
       </main>
     </>

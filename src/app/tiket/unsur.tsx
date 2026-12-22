@@ -9,7 +9,7 @@ export function Tombol({ sibuk = false, onClick, children, type = "button", ...s
       // aria-disabled, bukan disabled, supaya fokus keyboard tidak hilang saat menunggu.
       aria-disabled={sibuk}
       onClick={sibuk ? undefined : onClick}
-      className="cursor-pointer bg-tanah-teks px-7 py-4 text-lg font-bold text-tanah hover:underline aria-disabled:cursor-progress aria-disabled:opacity-75"
+      className="cursor-pointer bg-ambar px-8 py-3.5 text-lg font-bold text-malam hover:bg-surya aria-disabled:cursor-progress aria-disabled:opacity-75"
       {...sisa}
     >
       {sibuk ? "Memproses…" : children}
@@ -19,7 +19,7 @@ export function Tombol({ sibuk = false, onClick, children, type = "button", ...s
 
 export function TombolTeks({ children, ...sisa }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button type="button" className="cursor-pointer py-2.5 font-bold underline decoration-2 underline-offset-[6px]" {...sisa}>
+    <button type="button" className="cursor-pointer py-2.5 font-bold underline decoration-ambar decoration-2 underline-offset-[6px] hover:decoration-4" {...sisa}>
       {children}
     </button>
   );
@@ -27,8 +27,8 @@ export function TombolTeks({ children, ...sisa }: ButtonHTMLAttributes<HTMLButto
 
 export function Pesan({ judul, children }: { judul: string; children: ReactNode }) {
   return (
-    <div role="alert" className="mt-8 max-w-[60ch] bg-[#ffd9cf] p-5 text-[#3d0f08]">
-      <strong className="block text-lg">{judul}</strong>
+    <div role="alert" className="mt-8 max-w-[60ch] border-2 border-galat p-5">
+      <strong className="block text-lg text-galat">{judul}</strong>
       {children}
     </div>
   );
@@ -56,11 +56,11 @@ export function Kolom({ label, name, petunjuk, salah, onUbah, ...sisa }: KolomPr
         aria-invalid={salah ? true : undefined}
         aria-describedby={ket || undefined}
         onChange={(e) => onUbah(e.target.value)}
-        className="mt-2 w-full border-4 border-tanah-teks bg-tanah-teks px-3 py-2.5 text-lg text-tanah aria-invalid:border-[#ff9d85]"
+        className="mt-2 w-full border-4 border-gading bg-gading px-3 py-2.5 text-lg text-malam aria-invalid:border-galat"
         {...sisa}
       />
       {salah && (
-        <p id={`${name}-salah`} className="mt-2 font-bold text-[#ffb5a3]">
+        <p id={`${name}-salah`} className="mt-2 font-bold text-galat">
           {salah}
         </p>
       )}
