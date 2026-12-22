@@ -4,19 +4,36 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { contrast } from "../src/lib/contrast";
-import type { Edition } from "../src/lib/edition-schema";
+import { type Edition, youtubeId } from "../src/lib/edition-schema";
 import { loadEditions } from "../src/lib/editions";
 import { cariPlaceholder } from "../src/lib/placeholders";
+import { tataPenampil } from "../src/lib/tata-penampil";
 
-const contoh = (): Edition => JSON.parse(fs.readFileSync("content/editions/edisi-contoh-a.json", "utf8"));
+/** Bahan uji sendiri, supaya mengisi data edisi asli tidak pernah merusak tes. */
+const contoh = (): Edition => ({
+  slug: "uji",
+  nama: "Uji",
+  nomor: 1,
+  tahun: 2000,
+  tanggal: "2000-01-01",
+  tema: "x",
+  deskripsi: "x",
+  lineup: [{ nama: "x" }],
+  poster: { src: "/editions/uji/poster.jpg", alt: "x" },
+  foto: [],
+  video: [],
+  isPlaceholder: false,
+  theme: { cahaya: "#FFD25A" },
+});
 
-/** Membuat proyek sementara berisi satu edisi. */
+/** Membuat proyek sementara berisi satu edisi beserta posternya. */
 function proyek(e: Edition) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "jab-"));
-  fs.cpSync("public", path.join(root, "public"), { recursive: true });
-  fs.mkdirSync(path.join(root, "src"));
+  fs.mkdirSync(path.join(root, "public/editions/uji/foto"), { recursive: true });
+  fs.writeFileSync(path.join(root, "public/editions/uji/poster.jpg"), "poster");
+  fs.writeFileSync(path.join(root, "public/editions/uji/foto/.gitkeep"), "");
   fs.mkdirSync(path.join(root, "content/editions"), { recursive: true });
-  fs.writeFileSync(path.join(root, "content/editions/edisi-contoh-a.json"), JSON.stringify(e));
+  fs.writeFileSync(path.join(root, "content/editions/uji.json"), JSON.stringify(e));
   return root;
 }
 
@@ -40,13 +57,68 @@ test("slug yang berbeda dan aset yang hilang ditolak sekaligus", () => {
 });
 
 test("edisi asli yang lengkap tidak menyisakan placeholder", () => {
+  assert.deepEqual(cariPlaceholder(proyek(contoh())), []);
+});
+
+test("foto yang disimpan tetapi belum ditulis di file edisi dilaporkan", () => {
+  const root = proyek(contoh());
+  fs.writeFileSync(path.join(root, "public/editions/uji/foto/panggung.jpg"), "foto");
+  assert.deepEqual(cariPlaceholder(root), [
+    { file: "content/editions/uji.json", letak: "aset", isi: "belum dipakai: /editions/uji/foto/panggung.jpg" },
+  ]);
+});
+
+test("JAB #1 sampai #10 terbaca berurutan dari yang terbaru", () => {
+  const nomor = loadEditions().map((e) => e.nomor);
+  assert.deepEqual(nomor.slice(-10), [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+});
+
+test("tautan siaran langsung YouTube diterima", () => {
   const e = contoh();
-  Object.assign(e, { nomor: 1, tahun: 2000, tanggal: "2000-01-01", tema: "x", deskripsi: "x", lineup: [{ nama: "x" }], foto: [], video: [], isPlaceholder: false });
-  const root = proyek(e);
-  fs.renameSync(path.join(root, "public/placeholder/edisi-contoh-a.webp"), path.join(root, "public/poster.webp"));
-  fs.rmSync(path.join(root, "public/placeholder"), { recursive: true });
-  fs.writeFileSync(path.join(root, "public/poster.webp"), "poster");
-  e.poster.src = "/poster.webp";
-  fs.writeFileSync(path.join(root, "content/editions/edisi-contoh-a.json"), JSON.stringify(e));
-  assert.deepEqual(cariPlaceholder(root), []);
+  e.video = [{ judul: "x", url: "https://www.youtube.com/live/abcdefghijk?si=x" }];
+  assert.equal(youtubeId(loadEditions(proyek(e))[0].video[0].url!), "abcdefghijk");
+});
+
+test("sumber deskripsi harus tautan https", () => {
+  const e = contoh();
+  e.sumber = { nama: "x", url: "javascript:alert(1)" };
+  assert.throws(() => loadEditions(proyek(e)), /sumber\.url/);
+});
+
+test("tingkat penampil yang tidak dikenal ditolak", () => {
+  const e = contoh();
+  e.lineup = [{ nama: "x", tingkat: "bintang" as "utama" }];
+  assert.throws(() => loadEditions(proyek(e)), /lineup\.0\.tingkat/);
+});
+
+test("susunan penampil memuat semua nama dan kedua kolomnya sama tinggi", () => {
+  const { atas, kiri, kanan, porsi } = tataPenampil([
+    { nama: "Satu & Dua", tingkat: "utama" },
+    { nama: "Tiga", tingkat: "pendamping" },
+    { nama: "Empat", tingkat: "pendamping" },
+    { nama: "Lima", tingkat: "pendamping" },
+    { nama: "Enam", tingkat: "penghargaan" },
+    { nama: "Tujuh Delapan Sembilan Sepuluh" },
+  ]);
+  const teks = (b: typeof atas) => b.map((x) => x.teks);
+  assert.deepEqual(teks(atas), [["Satu"], ["& Dua"], ["Tiga", "Empat"]]);
+  assert.deepEqual(teks(kiri), [["Lima"], ["Tujuh Delapan Sembilan Sepuluh"]]);
+  assert.deepEqual(teks(kanan), [["Enam"]]);
+  const tinggi = (b: typeof atas, lebar: number) => b.reduce((n, x) => n + lebar / x.em, 0);
+  assert.ok(Math.abs(tinggi(kiri, porsi) - tinggi(kanan, 1 - porsi)) < 1e-9);
+});
+
+test("satu nama pendek di tingkat terkecil tidak menyempitkan kolom pendamping", () => {
+  const { porsi } = tataPenampil([{ nama: "Imelda Rosalin", tingkat: "pendamping" }, { nama: "Budi Santoso", tingkat: "penghargaan" }, { nama: "Ani Lestari", tingkat: "penghargaan" }, { nama: "Trio" }]);
+  assert.ok(porsi > 0.5);
+});
+
+test("tanpa kolom kiri, penerima penghargaan berpasangan", () => {
+  const { kiri, kanan, porsi } = tataPenampil([{ nama: "Satu", tingkat: "penghargaan" }, { nama: "Dua", tingkat: "penghargaan" }]);
+  assert.deepEqual([kiri.length, kanan.map((b) => b.teks), porsi], [0, [["Satu", "Dua"]], 0]);
+});
+
+test("edisi tanpa tingkat tetap menampilkan semua penampil", () => {
+  const { atas, kiri, kanan, porsi } = tataPenampil([{ nama: "[PERLU DATA]" }]);
+  assert.deepEqual([atas.length, kiri.length, kanan.length, porsi], [0, 1, 0, 1]);
 });

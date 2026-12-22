@@ -1,7 +1,7 @@
 {
-  "slug": "edisi-contoh-c",
-  "nama": "Edisi Contoh C",
-  "nomor": "[PERLU DATA]",
+  "slug": "jab-01",
+  "nama": "JAB #1",
+  "nomor": 1,
   "tahun": "[PERLU DATA]",
   "tanggal": "[PERLU DATA]",
   "tema": "[PERLU DATA]",
@@ -12,8 +12,8 @@
     }
   ],
   "poster": {
-    "src": "/placeholder/edisi-contoh-c.webp",
-    "alt": "Poster contoh: tirai panggung merah muda yang disorot lampu"
+    "src": "/placeholder/jab-01.webp",
+    "alt": "Poster contoh: bulan di atas laut tenang, nyaris tanpa warna"
   },
   "foto": [
     {
@@ -39,6 +39,6 @@
   ],
   "isPlaceholder": true,
   "theme": {
-    "cahaya": "#FFA3B8"
+    "cahaya": "#F5E6D0"
   }
 }

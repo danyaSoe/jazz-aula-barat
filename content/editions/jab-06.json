@@ -1,7 +1,7 @@
 {
-  "slug": "edisi-contoh-b",
-  "nama": "Edisi Contoh B",
-  "nomor": "[PERLU DATA]",
+  "slug": "jab-06",
+  "nama": "JAB #6",
+  "nomor": 6,
   "tahun": "[PERLU DATA]",
   "tanggal": "[PERLU DATA]",
   "tema": "[PERLU DATA]",
@@ -12,8 +12,8 @@
     }
   ],
   "poster": {
-    "src": "/placeholder/edisi-contoh-b.webp",
-    "alt": "Poster contoh: bulan di atas laut tenang, nyaris tanpa warna"
+    "src": "/placeholder/jab-06.webp",
+    "alt": "Poster contoh: punggungan gunung berkabut di bawah matahari keemasan"
   },
   "foto": [
     {
@@ -39,6 +39,6 @@
   ],
   "isPlaceholder": true,
   "theme": {
-    "cahaya": "#F5E6D0"
+    "cahaya": "#FFD25A"
   }
 }

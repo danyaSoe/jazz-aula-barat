@@ -43,7 +43,7 @@ export function EditionPanel({ edisi }: { edisi: Edition }) {
             </div>
           ))}
         </dl>
-        <p>{edisi.deskripsi}</p>
+        <p>{edisi.deskripsi.split("\n")[0]}</p>
         {edisi.foto.map((f, i) => (
           <FotoEdisi key={i} foto={f} sizes={SIZES} />
         ))}

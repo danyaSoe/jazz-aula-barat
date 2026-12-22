@@ -24,6 +24,9 @@ export function cariPlaceholder(root = process.cwd()): Temuan[] {
       if (!v.url) catat(`video.${i}.url`, "video belum ada");
     });
     jelajahi(e, "", catat);
+    // Aset yang sudah disimpan tetapi lupa ditulis di file edisi tidak akan tampil di situs.
+    const dipakai = new Set([e.poster.src, ...e.foto.map((f) => f.src)]);
+    for (const src of asetEdisi(root, e.slug)) if (!dipakai.has(src)) catat("aset", `belum dipakai: ${src}`);
   }
 
   // Teks yang ditulis langsung di halaman dan aset SVG.
@@ -42,6 +45,17 @@ export function cariPlaceholder(root = process.cwd()): Temuan[] {
     }
   }
   return temuan;
+}
+
+/** Semua file di public/editions/<slug>/, ditulis seperti kolom `src`. */
+function asetEdisi(root: string, slug: string): string[] {
+  const dir = path.join(root, "public/editions", slug);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .filter((f) => !path.basename(f).startsWith(".") && fs.statSync(path.join(dir, f)).isFile())
+    .map((f) => `/editions/${slug}/${f.replaceAll("\\", "/")}`)
+    .sort();
 }
 
 function jelajahi(nilai: unknown, letak: string, catat: (letak: string, isi: string) => void): void {

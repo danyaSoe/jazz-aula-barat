@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DeretPenampil } from "@/components/deret-penampil";
 import { TAUTAN, TOMBOL } from "@/components/gaya-aksi";
 import { FotoEdisi, Label, Poster } from "@/components/media";
 import { NavSenja } from "@/components/senja/nav-senja";
@@ -21,7 +22,7 @@ export const generateStaticParams = () => loadEditions().map(({ slug }) => ({ sl
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const e = loadEditions().find((x) => x.slug === slug);
-  return e ? { title: e.nama, description: e.isPlaceholder ? undefined : e.deskripsi, robots: { index: !e.isPlaceholder } } : {};
+  return e ? { title: e.nama, description: e.isPlaceholder ? undefined : e.deskripsi.split("\n")[0], robots: { index: !e.isPlaceholder } } : {};
 }
 
 const JUDUL = "font-tajuk text-4xl leading-none font-semibold md:text-5xl";
@@ -45,11 +46,12 @@ export default async function DetailEdisi({ params }: Props) {
       <NavSenja aktif="/arsip" />
       <main className="overflow-x-clip bg-malam text-gading">
         <div className="relative isolate">
-          <div className="absolute inset-0 -z-10 [--x:15%] md:[--x:51%]">
+          {/* Langit berhenti sebelum tepi bawah poster, jadi posternya menggantung melewati ufuk. */}
+          <div className="absolute inset-x-0 top-0 bottom-40 -z-10 [--x:15%] md:bottom-36 md:[--x:51%]">
             <Pemandangan p={saat} gedung={false} matahari={[{ x: "var(--x)", p: saat }]} />
           </div>
-          <div className="mx-auto grid max-w-7xl px-5 pt-28 md:min-h-[max(94svh,42rem)] md:grid-cols-[1fr_auto] md:gap-12 md:px-10 md:pt-32">
-            <div className="pb-14">
+          <div className="mx-auto grid max-w-7xl px-5 pt-28 md:grid-cols-[1fr_auto] md:gap-12 md:px-10">
+            <div className="pb-10 md:pb-40">
               <h1 className="font-tajuk text-[clamp(3.25rem,6.5vw,5.5rem)] leading-[0.92] font-bold break-words">{e.nama}</h1>
               {e.isPlaceholder && (
                 <div className="mt-5">
@@ -68,8 +70,8 @@ export default async function DetailEdisi({ params }: Props) {
           </div>
         </div>
 
-        <section className="mx-auto grid max-w-7xl gap-x-16 gap-y-8 px-5 py-16 md:grid-cols-[1fr_2fr] md:px-10 md:py-24">
-          <dl className="grid grid-cols-[5.5rem_1fr] content-start gap-x-3 gap-y-1.5">
+        <section className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8 px-5 py-14 md:grid-cols-[1fr_2fr] md:px-10 md:pt-16 md:pb-24">
+          <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] content-start gap-x-3 gap-y-1.5">
             {[
               ["Tanggal", formatTanggal(e.tanggal)],
               ["Tahun", e.tahun],
@@ -78,23 +80,25 @@ export default async function DetailEdisi({ params }: Props) {
             ].map(([k, v]) => (
               <div key={k} className="contents">
                 <dt>{k}</dt>
-                <dd className="font-bold">{v}</dd>
+                <dd className="font-bold [overflow-wrap:anywhere]">{v}</dd>
               </div>
             ))}
           </dl>
-          <p className="max-w-[62ch] text-lg whitespace-pre-line md:text-xl">{e.deskripsi}</p>
+          <div className="max-w-[62ch] text-lg md:text-xl">
+            <p className="whitespace-pre-line">{e.deskripsi}</p>
+            {e.sumber && (
+              <p className="mt-4 text-lg">
+                <a href={e.sumber.url} className={TAUTAN}>
+                  Sumber teks: {e.sumber.nama}
+                </a>
+              </p>
+            )}
+          </div>
         </section>
 
         <section className={BAGIAN}>
           <h2 className={JUDUL}>Penampil</h2>
-          <ul className="mt-5 md:mt-7">
-            {e.lineup.map((p, n) => (
-              <li key={n} className="py-1 font-tajuk text-[clamp(2.25rem,6.5vw,5rem)] leading-none font-bold break-words">
-                {p.nama}
-                {p.peran && <span className="mt-1 mb-3 block font-sans text-lg leading-snug font-normal md:text-xl">{p.peran}</span>}
-              </li>
-            ))}
-          </ul>
+          <DeretPenampil lineup={e.lineup} />
         </section>
 
         {foto.length + video.length === 0 ? (

@@ -53,8 +53,6 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  /* Menutup garis langit 1px yang muncul saat tinggi kotak bukan bilangan bulat. */
-  clip-path: inset(0 0 1px);
   container-type: size;
 }
 .pemandangan > * {
@@ -63,7 +61,8 @@
 .langit,
 .langit-malam {
   position: absolute;
-  inset: 0;
+  /* Berhenti di balik tanah. Kalau sampai tepi, warnanya bocor 1px saat tinggi kotak bukan bilangan bulat. */
+  inset: 0 0 3px;
 }
 .langit {
   background: linear-gradient(#0e0b1f, #232a5c 21%, #5b3a78 41%, #b8506a 57%, #e8743b 70%, #f6b25a 83%);
@@ -185,4 +184,20 @@
 }
 .poster-terang > img {
   box-shadow: 0 1.5rem 3rem -1rem rgb(14 11 31 / 0.75);
+}
+
+/* Nama penampil menggelinding masuk dari --arah (-1 kiri, 1 kanan) mengikuti scroll. Peramban tanpa animation-timeline menampilkannya diam. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gulung {
+      animation: gulung cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+@keyframes gulung {
+  from {
+    transform: translate3d(calc(var(--arah) * 100vw), 0, 0) rotate(calc(var(--arah) * 14deg));
+  }
 }

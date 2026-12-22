@@ -30,16 +30,36 @@ Buka http://localhost:3000.
 | `npm test` | Menguji aturan validasi |
 | `npm run build` | Membuat versi produksi. Gagal kalau ada data edisi yang salah |
 
-## Menambah edisi baru
+## Mengisi data edisi
 
-1. Salin salah satu file di `content/editions/`, misalnya menjadi `content/editions/jab-contoh.json`.
-2. Ubah `slug` supaya sama dengan nama file tanpa `.json`.
-3. Simpan poster dan foto di `public/editions/<slug>/`.
-4. Isi datanya sesuai tabel di bawah. Yang belum diketahui ditulis `"[PERLU DATA]"`, jangan dikira-kira.
-5. Ubah `isPlaceholder` menjadi `false`.
-6. Jalankan `npm run check:edisi`, lalu lihat hasilnya di `/pratinjau`.
+JAB #1 sampai #10 sudah punya tempatnya masing-masing. Tidak ada kode yang perlu diubah.
 
-Tidak ada kode yang perlu diubah.
+```
+content/editions/jab-01.json      teks: tanggal, tema, deskripsi, penampil, tautan video
+public/editions/jab-01/           poster, misalnya poster.jpg
+public/editions/jab-01/foto/      foto, misalnya panggung.jpg
+bahan/                            file mentah besar, tidak ikut commit
+```
+
+Untuk tiap edisi:
+
+1. Simpan poster dan foto siap pakai di foldernya. Nama file memakai huruf kecil tanpa spasi. Sisi terpanjang 2000 px sudah cukup.
+2. Buka file JSON-nya. Ganti `[PERLU DATA]`, lalu tulis path poster dan foto di `src`. Yang belum diketahui biarkan `[PERLU DATA]`, jangan dikira-kira.
+3. Ambil warna terang dari poster untuk `theme.cahaya`. Warna yang ada sekarang hanya contoh.
+4. Ubah `isPlaceholder` menjadi `false` setelah poster asli masuk.
+5. Jalankan `npm run check:edisi`, lalu `npm run check:placeholder`. Perintah kedua juga menyebut foto yang sudah disimpan tetapi belum ditulis di JSON.
+6. Lihat hasilnya di `/pratinjau`.
+
+Contoh poster dan foto yang sudah terisi:
+
+```json
+"poster": { "src": "/editions/jab-01/poster.jpg", "alt": "..." },
+"foto": [
+  { "src": "/editions/jab-01/foto/panggung.jpg", "rasio": "3/2", "alt": "...", "kredit": "..." }
+]
+```
+
+**Edisi berikutnya (#11 dan seterusnya):** salin `content/editions/jab-10.json` menjadi `jab-11.json`, ubah `slug`, `nama`, dan `nomor`, ganti isi lainnya, lalu buat folder `public/editions/jab-11/foto/`.
 
 ### Isi file edisi
 
@@ -49,9 +69,10 @@ Tidak ada kode yang perlu diubah.
 | `nama` | Judul yang tampil |
 | `nomor`, `tahun` | Angka tanpa tanda kutip, atau `"[PERLU DATA]"` |
 | `tanggal` | `"TTTT-BB-HH"`, atau `"[PERLU DATA]"` |
-| `tema`, `deskripsi` | Teks |
-| `lineup` | Daftar `{ "nama": "...", "peran": "..." }`. `peran` boleh dihapus |
-| `poster` | `src` (path dari folder `public`) dan `alt` (gambaran isi poster). Poster selalu tampil utuh |
+| `tema`, `deskripsi` | Teks. Pisahkan paragraf dengan `\n\n` |
+| `sumber` | Boleh dihapus. Diisi `{ "nama": "...", "url": "https://..." }` kalau `deskripsi` diambil dari tulisan pihak lain |
+| `lineup` | Daftar `{ "nama": "...", "tingkat": "...", "peran": "..." }`. `tingkat` menentukan besar nama: `utama` (paling besar), `pendamping`, atau `penghargaan` (penerima Jazz Aula Barat Award). Tanpa `tingkat`, namanya paling kecil. `peran` boleh dihapus dan hanya tampil di `/pratinjau` |
+| `poster` | `src` (path dari folder `public`), `alt` (gambaran isi poster), dan `rasio` lebar/tinggi seperti `"4/5"`. `rasio` boleh dihapus kalau posternya A4 tegak. Poster selalu tampil utuh |
 | `foto` | Daftar foto, boleh kosong: `[]` |
 | `video` | Daftar `{ "judul": "...", "url": "https://youtu.be/..." }`, boleh kosong: `[]` |
 | `isPlaceholder` | `true` menampilkan label "Placeholder" |
@@ -86,15 +107,10 @@ Status tidak berubah sendiri mengikuti tanggal. File yang sama juga berisi alama
 Jalankan `npm run check:placeholder` untuk melihat yang tersisa dan letaknya.
 
 - **Teks:** ganti `[PERLU DATA]` di file edisinya.
-- **Poster:** simpan file asli, lalu ubah `poster.src` dan `poster.alt`. Ukuran poster yang diharapkan mendekati rasio A4 tegak.
+- **Poster:** simpan file asli, lalu ubah `poster.src` dan `poster.alt`. Isi `poster.rasio` kalau posternya bukan A4 tegak.
 - **Foto:** isi `src`, `alt`, dan `kredit`. `kebutuhan` boleh dihapus setelah `src` terisi. Sesuaikan `rasio` dengan foto supaya tidak terpotong.
-
-  ```json
-  { "src": "/editions/jab-contoh/panggung.jpg", "rasio": "3/2", "alt": "...", "kredit": "..." }
-  ```
-
 - **Video:** ganti `"url": null` dengan tautan YouTube, lalu isi `judul`.
 
   Video baru dimuat dari YouTube setelah pengunjung mengkliknya.
 - **Belum ada foto atau video:** tulis `"foto": []` dan `"video": []`. Halaman edisi menampilkan keterangan singkat. Kotak "Dibutuhkan" hanya tampil di edisi dengan `isPlaceholder: true`.
-- **Edisi contoh:** setelah ada edisi asli, hapus `content/editions/edisi-contoh-*.json` dan folder `public/placeholder/`. Tes memakai `edisi-contoh-a` sebagai bahan uji, jadi arahkan `contoh()` di `tests/editions.test.ts` ke edisi lain.
+- **Poster contoh:** setelah semua edisi memakai poster asli, hapus folder `public/placeholder/`.
