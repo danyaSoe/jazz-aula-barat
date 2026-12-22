@@ -34,7 +34,8 @@
   }
   h1, h2, h3 { text-wrap: balance; }
   ::selection { background: var(--color-ambar); color: var(--color-malam); }
-  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  /* Garis terang dengan alas gelap, supaya terlihat di atas langit, tombol amber, maupun bidang terang. */
+  :focus-visible { outline: 3px solid var(--color-gading); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-malam); }
 }
 
 /* ---------- Senja ---------- */
@@ -110,9 +111,9 @@
     closest-side,
     color-mix(in oklab, var(--tema-cahaya) 62%, transparent),
     color-mix(in oklab, var(--tema-cahaya) 40%, transparent) 16%,
-    color-mix(in oklab, var(--tema-cahaya) 21%, transparent) 34%,
-    color-mix(in oklab, var(--tema-cahaya) 8%, transparent) 58%,
-    color-mix(in oklab, var(--tema-cahaya) 2%, transparent) 80%,
+    color-mix(in oklab, var(--tema-cahaya) 14%, transparent) 32%,
+    color-mix(in oklab, var(--tema-cahaya) 3.5%, transparent) 54%,
+    color-mix(in oklab, var(--tema-cahaya) 1%, transparent) 78%,
     transparent
   );
 }
@@ -145,6 +146,13 @@
   max-width: none;
   translate: -50% 0;
   overflow: visible;
+}
+
+/* Hanya di panggung yang bergerak mengikuti scroll, supaya tiap frame cukup menggabungkan lapisan. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-panggung] [data-lapisan] {
+    will-change: transform, opacity;
+  }
 }
 
 /* Halaman tiket: matahari turun sedikit setiap kali langkahnya maju. */

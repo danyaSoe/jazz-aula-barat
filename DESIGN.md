@@ -2,8 +2,6 @@
 
 Matahari terbenam di barat, dan JAB adalah konser di Aula Barat. Situs ini satu malam yang utuh: scroll bergerak dari senja, ke petang, ke malam.
 
-**Status:** token dan hero beranda sudah memakai arah ini. Bagian beranda di bawah hero dan semua halaman lain masih bertampilan lama, menunggu persetujuan.
-
 ## Warna
 
 | Token | Nilai | Pemakaian |
@@ -16,9 +14,11 @@ Matahari terbenam di barat, dan JAB adalah konser di Aula Barat. Situs ini satu 
 | `ambar` | `#F6B25A` | Ufuk, tombol utama |
 | `surya` | `#FFE3A8` | Inti matahari, tombol saat disorot |
 | `gading` | `#F5F1EA` | Teks di atas gelap |
-| `cahaya` | dari edisi | Pendar di sekeliling matahari |
+| `cahaya` | dari edisi | Pendar di sekeliling matahari dan di belakang poster |
+| `galat` | `#FFB5A3` | Pesan galat di atas gelap |
 
 - Langit selalu berurutan dari `malam` ke `ambar`, diinterpolasi di OKLCH. Versi sRGB ada sebagai cadangan.
+- Di CSS biasa, baca warna edisi lewat `var(--tema-cahaya)`, bukan `var(--color-cahaya)`: yang kedua dihitung di akar halaman dan kosong.
 - Teks `gading` hanya di atas `malam` sampai `lembayung`. Jangan menaruh teks di atas `mawar`, `bara`, atau matahari.
 - Tombol utama: latar `ambar`, teks `malam`, sudut siku.
 - Hijau dan biru kehijauan pada logo tidak dipakai di luar logo.
@@ -27,18 +27,36 @@ Matahari terbenam di barat, dan JAB adalah konser di Aula Barat. Situs ini satu 
 
 Hanya poster dan `theme.cahaya`. Langit, ufuk, tata letak, dan huruf sama untuk semua edisi.
 
-## Hero
+## Pemandangan
 
-Lapisan dari belakang: langit, awan jauh, pendar, matahari, awan dekat, kabut, pepohonan, Aula Barat, cahaya aula, cahaya tepi atap, tiang dan semak, bintik halus.
+`Pemandangan` (`src/components/senja/pemandangan.tsx`) adalah satu-satunya langit, matahari, dan Aula Barat. Jangan membuat versi lain; atur lewat prop.
 
-- Semua ukuran adegan memakai `--u`, satu satuan gambar gedung. Karena itu matahari selalu berada di celah antara atap kiri dan atap tengah.
+Lapisan dari belakang: langit, awan jauh, pendar, matahari, awan dekat, kabut, pepohonan, Aula Barat, cahaya aula, cahaya tepi atap, tiang, rumput, semak, bintik halus.
+
+- Mengisi induknya. Semua ukuran memakai `--u`, satu satuan gambar gedung yang dihitung dari kotak itu.
+- `p` adalah saat senja, `sampai` membuat langit makin malam ke kanan, `gedung={false}` menyisakan ufuk dan pepohonan, `matahari` memberi beberapa matahari.
 - Gedung dijiplak dari foto rujukan: tiga atap curam dengan yang tengah tertinggi, bubungan berujung lancip ke atas, bidang cekung, tritisan berlapis, dan serambi panjang bertiang. Jangan diganti dengan gambar atap generik.
+- Gambarnya didefinisikan sekali di layout (`GambarSenja`), lalu dipakai lewat `<use>`.
 - Di layar sempit gedung terpotong di kiri dan kanan, dan atap tengah tetap di tengah layar.
 - Foto rujukan di `/bahan` tidak boleh diterbitkan.
 
+## Halaman
+
+| Halaman | Senja |
+|---|---|
+| Beranda | Hero dari senja ke malam. Sesudahnya tetap malam sampai lokasi, dengan lampu aula menyala |
+| Filosofi | Matahari terbit di timur, lewat di atas atap, lalu terbenam di belakang Aula Barat |
+| Arsip | Satu ufuk menyambung. Tiap edisi punya mataharinya sendiri, makin lama makin malam |
+| Detail edisi | Matahari edisi itu, pada saat yang sama dengan di arsip |
+| Tiket | Matahari turun setiap kali langkah maju |
+
+## Poster
+
+Selalu utuh, tanpa filter dan tanpa teks di atasnya. `Poster` memberi cahaya lembut warna edisi di belakangnya.
+
 ## Gerak
 
-- `gaya(p)` di `src/components/senja/gaya.ts` menentukan semua lapisan, dari `p = 0` (senja) sampai `p = 1` (malam). Hanya `transform` dan `opacity`.
+- `src/components/senja/gaya.ts` menentukan semua lapisan: `terbenam` untuk senja ke malam, `perjalanan` untuk halaman filosofi. `Panggung` menjalankannya mengikuti scroll. Hanya `transform` dan `opacity`.
 - `prefers-reduced-motion` dan peramban tanpa JavaScript mendapat gambar diam yang utuh, tanpa ruang scroll tambahan.
 - Status acara menentukan titik awal: `segera` dan `dijual` mulai saat senja, `selesai` mulai saat petang.
 
@@ -52,7 +70,6 @@ Lapisan dari belakang: langit, awan jauh, pendar, matahari, awan dekat, kabut, p
 - **Isi:** Hanken Grotesk (`font-sans`). Untuk paragraf, tombol, nav, formulir, dan label.
 - Truculenta punya karakter kuat seperti huruf logo. Jangan menulis ulang nama acara dengannya di dekat logo.
 - File Truculenta sudah dipangkas: lebar 80, ukuran optik 72, tebal 400-700.
-- Krona One (`font-judul`) hanya tersisa di tampilan lama.
 
 ## Hindari
 

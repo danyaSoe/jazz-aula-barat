@@ -41,18 +41,18 @@ export function NavSenja({ aktif, logoBesar = false, menempel = true }: Props) {
           href="/"
           aria-label="Jazz Aula Barat, beranda"
           inert={!logo}
-          className={`mr-auto py-1 transition-opacity duration-500 motion-reduce:transition-none ${logo ? "" : "opacity-0"}`}
+          className={`mr-auto grid min-w-11 py-1 transition-opacity duration-500 motion-reduce:transition-none ${logo ? "" : "opacity-0"}`}
         >
           <Image src="/brand/jab-logo.png" alt="" width={1218} height={1402} sizes="48px" className="h-12 w-auto" />
         </Link>
         <nav aria-label="Utama">
-          <ul className="flex gap-5 sm:gap-9">
+          <ul className="flex gap-3 sm:gap-8">
             {HALAMAN.map(([nama, href]) => (
               <li key={href}>
                 <Link
                   href={href}
                   aria-current={href === aktif ? "page" : undefined}
-                  className="block py-2.5 decoration-ambar decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline"
+                  className="block min-w-11 py-2.5 text-center decoration-ambar decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline"
                 >
                   {nama}
                 </Link>

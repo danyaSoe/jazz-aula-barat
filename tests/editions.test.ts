@@ -43,10 +43,10 @@ test("edisi asli yang lengkap tidak menyisakan placeholder", () => {
   const e = contoh();
   Object.assign(e, { nomor: 1, tahun: 2000, tanggal: "2000-01-01", tema: "x", deskripsi: "x", lineup: [{ nama: "x" }], foto: [], video: [], isPlaceholder: false });
   const root = proyek(e);
-  fs.renameSync(path.join(root, "public/placeholder/edisi-contoh-a.svg"), path.join(root, "public/poster.svg"));
+  fs.renameSync(path.join(root, "public/placeholder/edisi-contoh-a.webp"), path.join(root, "public/poster.webp"));
   fs.rmSync(path.join(root, "public/placeholder"), { recursive: true });
-  fs.writeFileSync(path.join(root, "public/poster.svg"), "<svg/>");
-  e.poster.src = "/poster.svg";
+  fs.writeFileSync(path.join(root, "public/poster.webp"), "poster");
+  e.poster.src = "/poster.webp";
   fs.writeFileSync(path.join(root, "content/editions/edisi-contoh-a.json"), JSON.stringify(e));
   assert.deepEqual(cariPlaceholder(root), []);
 });

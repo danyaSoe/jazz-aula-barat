@@ -27,7 +27,7 @@ export function PrototipeTiket({ edisi }: { edisi: Edition }) {
               setSkenario(e.target.value as Skenario);
               ulang();
             }}
-            className="min-w-0 border-2 border-malam bg-gading px-2 py-2"
+            className="min-w-0 border-2 border-malam bg-gading px-2 py-2.5"
           >
             {Object.entries(SKENARIO).map(([id, nama]) => (
               <option key={id} value={id}>
