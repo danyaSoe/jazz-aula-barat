@@ -21,7 +21,6 @@ export function Layers({ edisi }: { edisi: Edition[] }) {
                 sizes="100vw"
                 unoptimized={e.poster.src.endsWith(".svg")}
                 className="object-cover"
-                style={{ objectPosition: e.poster.fokus }}
               />
             </span>
           </Link>
