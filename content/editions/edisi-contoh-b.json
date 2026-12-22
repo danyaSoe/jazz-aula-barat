@@ -40,9 +40,6 @@
   ],
   "isPlaceholder": true,
   "theme": {
-    "latar": "#d9dadb",
-    "teks": "#111111",
-    "aksen": "#3d3d3d",
-    "matahari": "#ffffff"
+    "cahaya": "#F5E6D0"
   }
 }

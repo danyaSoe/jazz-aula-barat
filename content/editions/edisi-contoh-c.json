@@ -40,14 +40,6 @@
   ],
   "isPlaceholder": true,
   "theme": {
-    "latar": "#ff8fc0",
-    "teks": "#1b1430",
-    "aksen": "#4a1fa8",
-    "matahari": "#ffc21a",
-    "fontJudul": {
-      "nama": "Caveat Brush",
-      "file": "/fonts/caveat-brush-400-latin.woff2",
-      "skala": 1.4
-    }
+    "cahaya": "#FFA3B8"
   }
 }

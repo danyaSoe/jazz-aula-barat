@@ -26,10 +26,10 @@ test("rasio kontras sesuai rumus WCAG", () => {
   assert.ok(contrast("#767676", "#ffffff") >= 4.5);
 });
 
-test("tema dengan kontras rendah ditolak", () => {
+test("pendar yang terlalu gelap ditolak", () => {
   const e = contoh();
-  e.theme.teks = "#ffffff";
-  assert.throws(() => loadEditions(proyek(e)), /theme\.teks: Kontras .* WCAG AA/);
+  e.theme.cahaya = "#3a2455";
+  assert.throws(() => loadEditions(proyek(e)), /theme\.cahaya: Pendar .* terlalu gelap/);
 });
 
 test("slug yang berbeda dan aset yang hilang ditolak sekaligus", () => {

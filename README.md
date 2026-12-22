@@ -55,26 +55,19 @@ Tidak ada kode yang perlu diubah.
 | `foto` | Daftar foto, boleh kosong: `[]` |
 | `video` | Daftar `{ "judul": "...", "url": "https://youtu.be/..." }`, boleh kosong: `[]` |
 | `isPlaceholder` | `true` menampilkan label "Placeholder" |
-| `theme` | Warna dan huruf judul edisi |
+| `theme` | Warna pendar matahari edisi |
 
 Edisi diurutkan dari `nomor` terbesar. Edisi tanpa nomor berada di akhir.
 
 ### Tema
 
 ```json
-"theme": {
-  "latar": "#ffd000",
-  "teks": "#111111",
-  "aksen": "#a3130c",
-  "matahari": "#0057d9",
-  "fontJudul": { "nama": "Jost", "file": "/fonts/jost-latin.woff2", "skala": 1.15 }
-}
+"theme": { "cahaya": "#ffd25a" }
 ```
 
-- Ambil warnanya dari GDV edisi itu.
-- `teks` dan `aksen` harus punya kontras minimal 4,5:1 terhadap `latar` (WCAG AA). Kalau kurang, build gagal dan pesannya menyebut file, warna, serta rasionya.
-- `matahari` hanya hiasan, jadi tidak diperiksa. Pilih yang jelas berbeda dari `latar`.
-- `fontJudul` boleh dihapus. Judul lalu memakai huruf JAB. Kalau dipakai, simpan file `.woff2` di `public/fonts/` dan pastikan lisensinya mengizinkan pemakaian web. `skala` (0,5 sampai 2,5) menyesuaikan ukuran font yang terlalu sempit atau lebar.
+- `cahaya` adalah warna pendar di sekeliling matahari. Ambil dari poster edisi itu, dan pilih yang terang.
+- Kontrasnya minimal 4,5:1 terhadap langit malam `#0E0B1F`. Kalau kurang, build gagal dan pesannya menyebut file serta warnanya.
+- Langit, tata letak, dan huruf sama untuk semua edisi. Lihat `DESIGN.md`.
 
 ## Mengubah status acara
 

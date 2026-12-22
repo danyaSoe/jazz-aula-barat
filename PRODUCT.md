@@ -67,10 +67,9 @@ Filosofinya mengikuti arah matahari. Matahari terbit di timur, yaitu Jazz Aula T
 
 ## Evidence on Hand
 
-Belum ada aset atau data asli di repo. Edisi Contoh A-D hanya placeholder. Yang masih kosong:
+Yang sudah ada: logo JAB (`public/brand/jab-logo.png`) dan foto Aula Barat sebagai rujukan gambar saja, tidak untuk diterbitkan. Edisi Contoh A-D hanya placeholder. Yang masih kosong:
 - poster dan materi GDV setiap edisi;
-- foto acara dan foto Aula Barat;
-- logo JAB;
+- foto acara dan foto Aula Barat yang boleh diterbitkan;
 - jumlah edisi, tahun, tanggal, tema, dan nama artis;
 - informasi tiket, kontak, dan akun media sosial.
 
