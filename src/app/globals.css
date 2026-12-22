@@ -1,5 +1,12 @@
 @import "tailwindcss" source("../");
 
+/* Animasi scroll hanya untuk peramban dengan JavaScript dan tanpa permintaan mengurangi gerak. */
+@custom-variant gerak {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
 /* Tetap di semua halaman. */
 @theme {
   --color-tanah: #141c4a;
