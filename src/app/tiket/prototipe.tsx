@@ -15,7 +15,7 @@ export function PrototipeTiket({ edisi }: { edisi: Edition }) {
 
   return (
     <>
-      <aside aria-label="Simulasi" className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 bg-[#ffe14a] px-6 py-3 text-tanah md:px-10">
+      <aside aria-label="Simulasi" className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 bg-surya px-5 py-3 text-malam md:px-10">
         <p className="max-w-[60ch] leading-snug">
           <strong>Simulasi.</strong> Tidak ada pembayaran sungguhan. Data yang diisi tidak disimpan dan tidak dikirim.
         </p>
@@ -27,7 +27,7 @@ export function PrototipeTiket({ edisi }: { edisi: Edition }) {
               setSkenario(e.target.value as Skenario);
               ulang();
             }}
-            className="min-w-0 border-2 border-tanah bg-white px-2 py-2"
+            className="min-w-0 border-2 border-malam bg-gading px-2 py-2"
           >
             {Object.entries(SKENARIO).map(([id, nama]) => (
               <option key={id} value={id}>

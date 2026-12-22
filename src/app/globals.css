@@ -17,6 +17,8 @@
   --color-ambar: #f6b25a;
   --color-surya: #ffe3a8;
   --color-gading: #f5f1ea;
+  /* Pesan galat di atas gelap. */
+  --color-galat: #ffb5a3;
 }
 @theme inline {
   --color-cahaya: var(--tema-cahaya);
@@ -24,36 +26,10 @@
   --font-tajuk: var(--font-truculenta), sans-serif;
 }
 
-/*
- * Tampilan lama, dipakai halaman yang belum dirancang ulang.
- * Jangan dipakai di halaman baru; hapus setelah semua halaman pindah.
- */
-:root {
-  --tema-latar: #bccdf0;
-  --tema-teks: #141c4a;
-  --tema-aksen: #141c4a;
-  --tema-matahari: #ffe14a;
-  --tema-font-judul: var(--font-krona);
-  --tema-skala-judul: 1;
-}
-@theme {
-  --color-tanah: #141c4a;
-  --color-tanah-teks: #ffffff;
-  --color-tanah-isi: #232d66;
-}
-@theme inline {
-  --color-latar: var(--tema-latar);
-  --color-teks: var(--tema-teks);
-  --color-aksen: var(--tema-aksen);
-  --color-matahari: var(--tema-matahari);
-  --font-krona: var(--font-krona), sans-serif;
-  --font-judul: var(--tema-font-judul), sans-serif;
-}
-
 @layer base {
   html {
-    background: var(--color-tanah);
-    color: var(--color-tanah-teks);
+    background: var(--color-malam);
+    color: var(--color-gading);
     font-synthesis: none;
   }
   h1, h2, h3 { text-wrap: balance; }
@@ -171,6 +147,13 @@
   overflow: visible;
 }
 
+/* Halaman tiket: matahari turun sedikit setiap kali langkahnya maju. */
+@media (prefers-reduced-motion: no-preference) {
+  .pelan [data-lapisan] {
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 /* Poster selalu utuh. Cahayanya jatuh di belakang, tidak pernah di atas gambarnya. */
 .poster-terang {
   position: relative;
@@ -183,8 +166,9 @@
   inset: -22% -34%;
   background: radial-gradient(
     closest-side,
-    color-mix(in oklab, var(--tema-cahaya) 42%, transparent),
-    color-mix(in oklab, var(--tema-cahaya) 16%, transparent) 55%,
+    color-mix(in oklab, var(--tema-cahaya) 34%, transparent) 40%,
+    color-mix(in oklab, var(--tema-cahaya) 12%, transparent) 62%,
+    color-mix(in oklab, var(--tema-cahaya) 3%, transparent) 82%,
     transparent
   );
 }
