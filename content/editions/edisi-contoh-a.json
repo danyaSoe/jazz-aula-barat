@@ -40,14 +40,6 @@
   ],
   "isPlaceholder": true,
   "theme": {
-    "latar": "#ffd000",
-    "teks": "#111111",
-    "aksen": "#a3130c",
-    "matahari": "#0057d9",
-    "fontJudul": {
-      "nama": "Jost",
-      "file": "/fonts/jost-latin.woff2",
-      "skala": 1.15
-    }
+    "cahaya": "#FFD25A"
   }
 }

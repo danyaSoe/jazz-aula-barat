@@ -9,35 +9,15 @@ const perluData = z.literal(PERLU_DATA);
 const warna = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Tulis warna sebagai #rrggbb, misalnya #141c4a.");
 const berkas = z.string().regex(/^\/[\w\-./]+$/, "Tulis path dari folder public, misalnya /editions/2026/poster.jpg.");
 
-export const themeSchema = z
-  .strictObject({
-    latar: warna,
-    teks: warna,
-    aksen: warna,
-    matahari: warna,
-    fontJudul: z
-      .strictObject({
-        nama: z.string().regex(/^[\w ]+$/, "Nama font hanya boleh huruf, angka, dan spasi."),
-        file: berkas.regex(/\.woff2$/, "Font judul harus berupa file .woff2."),
-        /** Menyamakan ukuran optik: font sempit perlu lebih dari 1. */
-        skala: z.number().min(0.5).max(2.5).default(1),
-      })
-      .optional(),
-  })
-  .superRefine((t, ctx) => {
-    // Aksen dipakai sebagai latar label dengan teks sewarna latar, jadi pasangannya sama.
-    for (const kunci of ["teks", "aksen"] as const) {
-      const rasio = contrast(t[kunci], t.latar);
-      if (rasio < AA) {
-        ctx.addIssue({
-          code: "custom",
-          path: [kunci],
-          // Dibulatkan ke bawah supaya 4,499 tidak tampil sebagai 4,50.
-          message: `Kontras ${t[kunci]} di atas latar ${t.latar} hanya ${(Math.floor(rasio * 100) / 100).toFixed(2)}:1. WCAG AA butuh minimal ${AA}:1.`,
-        });
-      }
-    }
-  });
+/** Warna langit paling gelap. Sama dengan --color-malam di globals.css. */
+export const MALAM = "#0E0B1F";
+
+/** Langit, ufuk, tata letak, dan huruf sama untuk semua edisi. Yang berganti hanya poster dan pendar matahari. */
+export const themeSchema = z.strictObject({
+  cahaya: warna.refine((c) => contrast(c, MALAM) >= AA, {
+    error: (i) => `Pendar ${i.input} terlalu gelap di atas langit malam ${MALAM}. Kontrasnya minimal ${AA}:1.`,
+  }),
+});
 
 const fotoSchema = z
   .strictObject({

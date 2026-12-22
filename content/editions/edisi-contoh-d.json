@@ -40,14 +40,6 @@
   ],
   "isPlaceholder": true,
   "theme": {
-    "latar": "#120f1c",
-    "teks": "#cfc4ff",
-    "aksen": "#cfc4ff",
-    "matahari": "#cfc4ff",
-    "fontJudul": {
-      "nama": "Six Caps",
-      "file": "/fonts/six-caps-400-latin.woff2",
-      "skala": 2.4
-    }
+    "cahaya": "#D9C8FF"
   }
 }

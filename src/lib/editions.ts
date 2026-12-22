@@ -30,7 +30,7 @@ export function loadEditions(root = process.cwd()): Edition[] {
 
     const e = hasil.data;
     if (`${e.slug}.json` !== file) catat(`slug: "${e.slug}" harus sama dengan nama file.`);
-    const aset = [e.poster.src, e.theme.fontJudul?.file, ...e.foto.map((f) => f.src)];
+    const aset = [e.poster.src, ...e.foto.map((f) => f.src)];
     for (const src of aset) {
       if (src && !fs.existsSync(path.join(root, "public", src))) catat(`file public${src} tidak ditemukan.`);
     }
