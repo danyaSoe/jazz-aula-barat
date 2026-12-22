@@ -12,24 +12,28 @@ export const SKENARIO = {
 } as const;
 export type Skenario = keyof typeof SKENARIO;
 
+const MAKSIMAL_UMUM = 4; // [PERLU DATA: batas tiket per pesanan]
+
 const KATEGORI: Kategori[] = [
   {
-    id: "mahasiswa",
-    nama: "Mahasiswa ITB",
-    keterangan: "Satu tiket per mahasiswa, perlu verifikasi.",
-    harga: null, // [PERLU DATA: harga tiket mahasiswa]
-    khususMahasiswa: true,
+    id: "vip",
+    nama: "VIP",
+    keterangan: "Fasilitas: [PERLU DATA]",
     tersedia: true,
-    maksimalPerPesanan: 1,
+    pilihan: [
+      { golongan: "umum", harga: 250_000, maksimalPerPesanan: MAKSIMAL_UMUM },
+      { golongan: "mahasiswa", harga: 185_000, maksimalPerPesanan: 1 },
+    ],
   },
   {
-    id: "umum",
-    nama: "Umum",
-    keterangan: "Untuk alumni dan penikmat jazz umum.",
-    harga: null, // [PERLU DATA: harga tiket umum]
-    khususMahasiswa: false,
+    id: "reguler",
+    nama: "Reguler",
+    keterangan: "Fasilitas: [PERLU DATA]",
     tersedia: true,
-    maksimalPerPesanan: 4, // [PERLU DATA: batas tiket per pesanan]
+    pilihan: [
+      { golongan: "umum", harga: 150_000, maksimalPerPesanan: MAKSIMAL_UMUM },
+      { golongan: "mahasiswa", harga: 85_000, maksimalPerPesanan: 1 },
+    ],
   },
 ];
 
@@ -39,7 +43,7 @@ const KATEGORI: Kategori[] = [
  */
 export function buatLayananMock(skenario: Skenario, jedaMs = 700): { tiket: TicketService; auth: AuthService } {
   const jeda = () => new Promise((r) => setTimeout(r, jedaMs));
-  const pesanan = new Map<string, { jumlah: number; kategori: Kategori; status: StatusBayar | null; dicek: number }>();
+  const pesanan = new Map<string, { jumlah: number; status: StatusBayar | null; dicek: number }>();
   let sudahBermasalah = false;
 
   const cari = (id: string) => {
@@ -64,17 +68,18 @@ export function buatLayananMock(skenario: Skenario, jedaMs = 700): { tiket: Tick
         await jeda();
         return skenario === "kuota-terpakai" ? 0 : 1;
       },
-      async buatPesanan({ kategoriId, jumlah, tokenMahasiswa }) {
+      async buatPesanan({ kategoriId, golongan, jumlah, tokenMahasiswa }) {
         await jeda();
         const kategori = KATEGORI.find((k) => k.id === kategoriId);
-        if (!kategori || skenario === "habis" || skenario === "habis-saat-memesan") return { ok: false, alasan: "habis" };
-        if (kategori.khususMahasiswa) {
+        const pilihan = kategori?.pilihan.find((p) => p.golongan === golongan);
+        if (!pilihan || skenario === "habis" || skenario === "habis-saat-memesan") return { ok: false, alasan: "habis" };
+        if (golongan === "mahasiswa") {
           if (!tokenMahasiswa) return { ok: false, alasan: "verifikasi-tidak-berlaku" };
           if (skenario === "kuota-terpakai") return { ok: false, alasan: "kuota-terpakai" };
         }
         const id = `SIMULASI-${pesanan.size + 1}`;
-        pesanan.set(id, { jumlah, kategori, status: null, dicek: 0 });
-        return { ok: true, data: { id, total: kategori.harga === null ? null : kategori.harga * jumlah } };
+        pesanan.set(id, { jumlah, status: null, dicek: 0 });
+        return { ok: true, data: { id, total: pilihan.harga * jumlah } };
       },
       async bayar(id) {
         await jeda();

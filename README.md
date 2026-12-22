@@ -102,6 +102,15 @@ Ubah `status` di `content/situs.json`:
 
 Status tidak berubah sendiri mengikuti tanggal. File yang sama juga berisi alamat, petunjuk arah, dan kontak.
 
+## Mengubah harga tiket
+
+Kategori dan harga simulasi ada di `KATEGORI`, file `src/services/tiket/mock.ts`. Setiap kategori punya harga umum dan harga mahasiswa. Setelah backend siap, daftar ini datang dari server.
+
+| Kategori | Umum | Mahasiswa ITB |
+|---|---|---|
+| VIP | Rp250.000 | Rp185.000 |
+| Reguler | Rp150.000 | Rp85.000 |
+
 ## Mengganti placeholder
 
 Jalankan `npm run check:placeholder` untuk melihat yang tersisa dan letaknya.

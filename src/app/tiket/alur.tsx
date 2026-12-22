@@ -3,14 +3,14 @@
 import { type FormEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { NavSenja } from "@/components/senja/nav-senja";
 import { Pemandangan } from "@/components/senja/pemandangan";
-import { type Edition, PERLU_DATA } from "@/lib/edition-schema";
+import type { Edition } from "@/lib/edition-schema";
 import { formatTanggal } from "@/lib/format";
-import type { AuthService, ETiket, Kategori, Pembeli, StatusBayar, TicketService } from "@/services/tiket/types";
+import type { AuthService, ETiket, Golongan, Kategori, Pembeli, StatusBayar, TicketService } from "@/services/tiket/types";
 import { ETiketContoh } from "./e-tiket";
 import { Kolom, Pesan, Tombol, TombolTeks } from "./unsur";
 
 const LANGKAH = {
-  kategori: "Pilih kategori",
+  kategori: "Pilih tiket",
   verifikasi: "Verifikasi mahasiswa",
   data: "Data pembeli",
   ringkasan: "Ringkasan",
@@ -21,7 +21,7 @@ type Langkah = keyof typeof LANGKAH;
 type Masalah = "habis" | "ditolak" | "kuota-terpakai" | "verifikasi-tidak-berlaku" | "gangguan";
 
 const rupiah = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
-const harga = (n: number | null) => (n === null ? PERLU_DATA : rupiah.format(n));
+const GOLONGAN: Record<Golongan, string> = { umum: "Umum", mahasiswa: "Mahasiswa ITB" };
 
 type Props = { tiket: TicketService; auth: AuthService; edisi: Edition; onUlang: () => void };
 
@@ -29,7 +29,7 @@ type Props = { tiket: TicketService; auth: AuthService; edisi: Edition; onUlang:
 export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
   const [langkah, setLangkah] = useState<Langkah>("kategori");
   const [kategori, setKategori] = useState<Kategori[] | null>(null);
-  const [pilihanId, setPilihanId] = useState<string | null>(null);
+  const [dipilih, setDipilih] = useState<{ kategoriId: string; golongan: Golongan } | null>(null);
   const [jumlah, setJumlah] = useState(1);
   const [token, setToken] = useState<string | null>(null);
   const [pembeli, setPembeli] = useState<Pembeli>({ nama: "", email: "" });
@@ -67,17 +67,21 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
     void muatKategori();
   }, [muatKategori]);
 
-  const pilihan = kategori?.find((k) => k.id === pilihanId) ?? null;
-  const urutan = (Object.keys(LANGKAH) as Langkah[]).filter((l) => l !== "verifikasi" || pilihan?.khususMahasiswa);
+  const kategoriDipilih = kategori?.find((k) => k.id === dipilih?.kategoriId);
+  const hargaDipilih = kategoriDipilih?.pilihan.find((h) => h.golongan === dipilih?.golongan);
+  const pilihan =
+    kategoriDipilih && hargaDipilih
+      ? { ...hargaDipilih, kategori: kategoriDipilih, nama: `${kategoriDipilih.nama} ${GOLONGAN[hargaDipilih.golongan]}`, mahasiswa: hargaDipilih.golongan === "mahasiswa" }
+      : null;
+  const urutan = (Object.keys(LANGKAH) as Langkah[]).filter((l) => l !== "verifikasi" || pilihan?.mahasiswa);
   const ke = urutan.indexOf(langkah);
   const pindah = (l: Langkah) => {
     setMasalah(null);
     setLangkah(l);
   };
-  const umum = kategori?.find((k) => !k.khususMahasiswa && k.tersedia);
+  /** Tetap di kategori yang sama, hanya harganya yang berganti. */
   const pindahKeUmum = () => {
-    if (!umum) return;
-    setPilihanId(umum.id);
+    setDipilih((d) => d && { ...d, golongan: "umum" });
     pindah("kategori");
   };
 
@@ -104,13 +108,14 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
       let id = pesananId;
       if (!id) {
         const hasil = await tiket.buatPesanan({
-          kategoriId: pilihan.id,
+          kategoriId: pilihan.kategori.id,
+          golongan: pilihan.golongan,
           jumlah,
           pembeli,
-          tokenMahasiswa: pilihan.khususMahasiswa ? token : null,
+          tokenMahasiswa: pilihan.mahasiswa ? token : null,
         });
         if (!hasil.ok) {
-          if (hasil.alasan === "habis") setKategori((s) => s?.map((k) => (k.id === pilihan.id ? { ...k, tersedia: false } : k)) ?? s);
+          if (hasil.alasan === "habis") setKategori((s) => s?.map((k) => (k.id === pilihan.kategori.id ? { ...k, tersedia: false } : k)) ?? s);
           if (hasil.alasan === "verifikasi-tidak-berlaku") setToken(null);
           return setMasalah(hasil.alasan);
         }
@@ -140,7 +145,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
     pindah(l);
   };
 
-  const total = pilihan?.harga == null ? null : pilihan.harga * jumlah;
+  const total = rupiah.format((pilihan?.harga ?? 0) * jumlah);
   const semuaHabis = kategori !== null && kategori.every((k) => !k.tersedia);
   const maju = ke / (urutan.length - 1);
 
@@ -186,7 +191,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
 
           {langkah === "kategori" && (
             <>
-              {kategori === null && !masalah && <p className="mt-6">Memuat kategori tiket…</p>}
+              {kategori === null && !masalah && <p className="mt-6">Memuat pilihan tiket…</p>}
               {semuaHabis && (
                 <Pesan judul="Tiket sudah habis">
                   <p>Semua kategori sudah terjual. Informasi tiket tambahan, kalau ada, diumumkan lewat kanal JAB.</p>
@@ -196,46 +201,54 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (pilihan?.tersedia) ubah(pilihan.khususMahasiswa ? "verifikasi" : "data");
+                    if (pilihan?.kategori.tersedia) ubah(pilihan.mahasiswa ? "verifikasi" : "data");
                   }}
                 >
-                  <fieldset className="mt-6 grid gap-3">
-                    <legend className="sr-only">Kategori tiket</legend>
+                  <div className="mt-6 grid gap-5">
                     {kategori.map((k) => (
-                      <label
-                        key={k.id}
-                        className="grid min-w-0 cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 border-2 border-gading/55 p-5 hover:border-gading has-checked:border-ambar has-checked:bg-nila has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:hover:border-gading/55 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
-                      >
-                        <input
-                          type="radio"
-                          name="kategori"
-                          value={k.id}
-                          required
-                          disabled={!k.tersedia}
-                          checked={pilihanId === k.id && k.tersedia}
-                          onChange={() => {
-                            setPilihanId(k.id);
-                            setJumlah(1);
-                          }}
-                          className="size-4 accent-ambar outline-none"
-                        />
-                        <span>
-                          <strong className="block text-xl">{k.nama}</strong>
-                          {k.keterangan}
-                        </span>
-                        <span className="col-start-2 mt-1 font-bold sm:col-start-3 sm:mt-0">{k.tersedia ? `Harga: ${harga(k.harga)}` : "Habis"}</span>
-                      </label>
-                    ))}
-                  </fieldset>
-                  {pilihan?.tersedia && pilihan.maksimalPerPesanan > 1 && (
-                    <label className="mt-6 flex items-center gap-4 font-bold">
-                      Jumlah tiket
-                      <select value={jumlah} onChange={(e) => setJumlah(Number(e.target.value))} className="bg-gading px-4 py-3 font-normal text-malam">
-                        {Array.from({ length: pilihan.maksimalPerPesanan }, (_, i) => (
-                          <option key={i + 1}>{i + 1}</option>
+                      <fieldset key={k.id} disabled={!k.tersedia} aria-describedby={`ket-${k.id}`} className="min-w-0 border-2 border-gading/55 px-5 pb-2 disabled:border-dashed">
+                        <legend className="-ml-2 px-2 font-tajuk text-3xl leading-none font-semibold">{k.nama}</legend>
+                        <p id={`ket-${k.id}`} className="pt-2 pb-3">
+                          {k.tersedia ? k.keterangan : "Habis"}
+                        </p>
+                        {k.pilihan.map((h) => (
+                          <label
+                            key={h.golongan}
+                            className={`-mx-5 grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-4 border-t border-gading/35 px-5 py-4 last:-mb-2 has-checked:bg-nila has-focus-visible:outline-3 has-focus-visible:-outline-offset-4 ${k.tersedia ? "cursor-pointer hover:bg-nila/60" : "cursor-not-allowed"}`}
+                          >
+                            <input
+                              type="radio"
+                              name="tiket"
+                              required
+                              checked={k.tersedia && dipilih?.kategoriId === k.id && dipilih.golongan === h.golongan}
+                              onChange={() => {
+                                setDipilih({ kategoriId: k.id, golongan: h.golongan });
+                                setJumlah(1);
+                              }}
+                              className="size-4 accent-ambar outline-none"
+                            />
+                            <strong className="text-lg">{GOLONGAN[h.golongan]}</strong>
+                            <strong className="text-lg">{rupiah.format(h.harga)}</strong>
+                            {h.golongan === "mahasiswa" && <span className="col-span-2 col-start-2">Satu tiket per mahasiswa, perlu verifikasi.</span>}
+                          </label>
                         ))}
-                      </select>
-                    </label>
+                      </fieldset>
+                    ))}
+                  </div>
+                  {pilihan?.kategori.tersedia && pilihan.maksimalPerPesanan > 1 && (
+                    <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+                      <label className="flex items-center gap-4 font-bold">
+                        Jumlah tiket
+                        <select value={jumlah} onChange={(e) => setJumlah(Number(e.target.value))} className="bg-gading px-4 py-3 font-normal text-malam">
+                          {Array.from({ length: pilihan.maksimalPerPesanan }, (_, i) => (
+                            <option key={i + 1}>{i + 1}</option>
+                          ))}
+                        </select>
+                      </label>
+                      <p aria-live="polite">
+                        Total: <strong>{total}</strong>
+                      </p>
+                    </div>
                   )}
                   {!semuaHabis && (
                     <Aksi>
@@ -246,7 +259,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
               )}
               {masalah === "gangguan" && (
                 <Gangguan>
-                  <TombolTeks onClick={muatKategori}>Muat ulang kategori</TombolTeks>
+                  <TombolTeks onClick={muatKategori}>Muat ulang pilihan tiket</TombolTeks>
                 </Gangguan>
               )}
             </>
@@ -255,12 +268,12 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
           {langkah === "verifikasi" && (
             <>
               <p className="mt-6 max-w-[56ch]">
-                Tiket ini khusus mahasiswa ITB. Pada situs jadi, langkah ini membuka halaman verifikasi kampus. Dalam simulasi, tidak ada akun atau NIM yang diminta.
+                Harga ini khusus mahasiswa ITB, satu tiket per mahasiswa. Pada situs jadi, langkah ini membuka halaman verifikasi kampus. Dalam simulasi, tidak ada akun atau NIM yang diminta.
               </p>
               {token && !masalah && <p className="mt-4 font-bold">Status mahasiswa sudah terverifikasi.</p>}
               {masalah === "ditolak" && (
                 <Pesan judul="Verifikasi gagal">
-                  <p>Kami tidak bisa memastikan status mahasiswamu. Coba lagi, atau beli tiket umum.</p>
+                  <p>Kami tidak bisa memastikan status mahasiswamu. Coba lagi, atau beli dengan harga umum.</p>
                 </Pesan>
               )}
               {masalah === "kuota-terpakai" && <KuotaTerpakai />}
@@ -275,8 +288,8 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
                     </Tombol>
                   )
                 )}
-                {masalah === "kuota-terpakai" && umum && <Tombol onClick={pindahKeUmum}>Pilih tiket umum</Tombol>}
-                {masalah === "ditolak" && umum && <TombolTeks onClick={pindahKeUmum}>Pilih tiket umum</TombolTeks>}
+                {masalah === "kuota-terpakai" && <Tombol onClick={pindahKeUmum}>Pilih harga umum</Tombol>}
+                {masalah === "ditolak" && <TombolTeks onClick={pindahKeUmum}>Pilih harga umum</TombolTeks>}
                 <TombolTeks onClick={() => pindah("kategori")}>Kembali</TombolTeks>
               </Aksi>
             </>
@@ -287,7 +300,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
               awal={pembeli}
               onKembali={(p) => {
                 setPembeli(p);
-                pindah(pilihan?.khususMahasiswa ? "verifikasi" : "kategori");
+                pindah(pilihan?.mahasiswa ? "verifikasi" : "kategori");
               }}
               onKirim={(p) => {
                 setPembeli(p);
@@ -305,7 +318,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
                   ["Tiket", `${pilihan.nama}, ${jumlah} tiket`],
                   ["Nama", pembeli.nama],
                   ["Email", pembeli.email],
-                  ["Total", harga(total)],
+                  ["Total", total],
                 ].map(([k, v]) => (
                   <div key={k} className="contents">
                     <dt>{k}</dt>
@@ -333,7 +346,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
               )}
               {masalah === "habis" && (
                 <Pesan judul="Tiket baru saja habis">
-                  <p>Tiket {pilihan.nama} terjual habis sebelum pesananmu dibuat. Kamu belum membayar apa pun.</p>
+                  <p>Tiket {pilihan.kategori.nama} terjual habis sebelum pesananmu dibuat. Kamu belum membayar apa pun.</p>
                 </Pesan>
               )}
               {masalah === "kuota-terpakai" && <KuotaTerpakai />}
@@ -346,7 +359,7 @@ export function AlurTiket({ tiket, auth, edisi, onUlang }: Props) {
 
               <Aksi>
                 {masalah === "habis" || masalah === "kuota-terpakai" ? (
-                  <Tombol onClick={() => ubah("kategori")}>Pilih kategori lain</Tombol>
+                  <Tombol onClick={() => ubah("kategori")}>Pilih tiket lain</Tombol>
                 ) : masalah === "verifikasi-tidak-berlaku" ? (
                   <Tombol onClick={() => ubah("verifikasi")}>Ulangi verifikasi</Tombol>
                 ) : bayar === "tertunda" ? (
@@ -393,7 +406,7 @@ function Aksi({ children }: { children: ReactNode }) {
 function KuotaTerpakai() {
   return (
     <Pesan judul="Kuota mahasiswa sudah terpakai">
-      <p>Akun ini sudah membeli tiket mahasiswa untuk edisi ini. Kamu masih bisa membeli tiket umum.</p>
+      <p>Akun ini sudah membeli tiket harga mahasiswa untuk edisi ini. Kamu masih bisa membeli dengan harga umum.</p>
     </Pesan>
   );
 }

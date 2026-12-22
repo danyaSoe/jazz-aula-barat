@@ -6,7 +6,7 @@ const pembeli = { nama: "Nama Contoh", email: "nama@contoh.com" };
 
 async function pesan(skenario: Skenario) {
   const { tiket } = buatLayananMock(skenario, 0);
-  const hasil = await tiket.buatPesanan({ kategoriId: "umum", jumlah: 2, pembeli, tokenMahasiswa: null });
+  const hasil = await tiket.buatPesanan({ kategoriId: "reguler", golongan: "umum", jumlah: 2, pembeli, tokenMahasiswa: null });
   assert.ok(hasil.ok);
   return { tiket, id: hasil.data.id };
 }
@@ -18,9 +18,21 @@ test("alur lancar menghasilkan satu e-ticket per tiket", async () => {
   assert.equal((await tiket.ambilTiket(id)).length, 2);
 });
 
+test("harga tiap kategori dan golongan", async () => {
+  const { tiket } = buatLayananMock("lancar", 0);
+  const total: Record<string, number> = {};
+  for (const k of await tiket.daftarKategori())
+    for (const { golongan } of k.pilihan) {
+      const hasil = await tiket.buatPesanan({ kategoriId: k.id, golongan, jumlah: 1, pembeli, tokenMahasiswa: "t" });
+      assert.ok(hasil.ok);
+      total[`${k.id} ${golongan}`] = hasil.data.total;
+    }
+  assert.deepEqual(total, { "vip umum": 250_000, "vip mahasiswa": 185_000, "reguler umum": 150_000, "reguler mahasiswa": 85_000 });
+});
+
 test("tiket mahasiswa ditolak tanpa verifikasi", async () => {
   const { tiket } = buatLayananMock("lancar", 0);
-  assert.deepEqual(await tiket.buatPesanan({ kategoriId: "mahasiswa", jumlah: 1, pembeli, tokenMahasiswa: null }), {
+  assert.deepEqual(await tiket.buatPesanan({ kategoriId: "vip", golongan: "mahasiswa", jumlah: 1, pembeli, tokenMahasiswa: null }), {
     ok: false,
     alasan: "verifikasi-tidak-berlaku",
   });
