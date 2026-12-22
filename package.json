@@ -6,7 +6,7 @@
     "dev": "next dev",
     "check:edisi": "tsx scripts/check-edisi.ts",
     "check:placeholder": "tsx scripts/check-placeholder.ts",
-    "test": "tsx --test tests/editions.test.ts",
+    "test": "tsx --test tests/editions.test.ts tests/tiket.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "prebuild": "npm run check:edisi",
     "build": "next build",

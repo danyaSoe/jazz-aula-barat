@@ -25,6 +25,7 @@ Fakta produk ada di `PRODUCT.md`. Cara mengisi data edisi ada di `README.md`.
 - `src/lib/theme.ts`: `themeVars()` mengubah tema menjadi CSS variables, `fontFaces()` memuat huruf judul, `TEMA_JAB` untuk halaman umum.
 - `src/components/horizon.tsx`: `Horizon` dan `Sun`. Semua halaman memakainya.
 - `src/components/layers.tsx`: pita edisi di bawah ufuk. `site-header.tsx` diletakkan di dalam `Horizon`.
+- `src/services/tiket/types.ts`: kontrak `TicketService` dan `AuthService`. UI hanya mengimpor file ini. `mock.ts` hanya dikenal oleh `src/app/tiket/prototipe.tsx`; ganti komponen itu saat backend siap.
 
 ## Saat mengubah kode
 
@@ -33,6 +34,7 @@ Fakta produk ada di `PRODUCT.md`. Cara mengisi data edisi ada di `README.md`.
 - `teks` dan `aksen` hanya diperiksa terhadap `latar`. Jangan memakainya di atas `tanah`; di sana pakai `tanah-teks`.
 - `Horizon` untuk bagian langit, lalu isi berlatar `bg-tanah` sesudahnya.
 - Halaman yang menampilkan judul edisi harus merender `<style>{fontFaces(...)}</style>`.
+- Alur tiket masih simulasi: label "Simulasi" harus terlihat, dan data pembeli hanya boleh ada di state React. Jangan menaruhnya di storage, URL, cookie, atau log.
 - Skema berubah berarti README dan tes ikut diperbarui.
 
 Sebelum selesai, jalankan `npm test`, `npm run typecheck`, dan `npm run build`.
