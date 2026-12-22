@@ -27,11 +27,13 @@ export function cariPlaceholder(root = process.cwd()): Temuan[] {
   }
 
   // Teks yang ditulis langsung di halaman dan aset SVG.
-  for (const dir of ["src", "public"]) {
+  for (const dir of ["src", "public", "content"]) {
+    if (!fs.existsSync(path.join(root, dir))) continue;
     const isiDir = fs.readdirSync(path.join(root, dir), { recursive: true, encoding: "utf8" });
     for (const nama of isiDir.sort()) {
       const file = path.posix.join(dir, nama.replaceAll("\\", "/"));
       if (!/\.(tsx?|css|svg|json|md)$/.test(file) || DIABAIKAN.includes(file)) continue;
+      if (file.startsWith("content/editions/")) continue; // Sudah diperiksa per kolom di atas.
       fs.readFileSync(path.join(root, file), "utf8")
         .split("\n")
         .forEach((baris, i) => {

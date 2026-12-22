@@ -44,7 +44,7 @@ Tidak ada kode yang perlu diubah.
 | `tanggal` | `"TTTT-BB-HH"`, atau `"[PERLU DATA]"` |
 | `tema`, `deskripsi` | Teks |
 | `lineup` | Daftar `{ "nama": "...", "peran": "..." }`. `peran` boleh dihapus |
-| `poster` | `src` (path dari folder `public`) dan `alt` (gambaran isi poster) |
+| `poster` | `src` (path dari folder `public`), `alt` (gambaran isi poster), dan `fokus` (bagian yang terlihat saat poster menjadi pita, misalnya `"50% 30%"`; boleh dihapus) |
 | `foto` | Daftar foto, boleh kosong: `[]` |
 | `video` | Daftar `{ "judul": "...", "url": "https://youtu.be/..." }`, boleh kosong: `[]` |
 | `isPlaceholder` | `true` menampilkan label "Placeholder" |
@@ -68,6 +68,18 @@ Edisi diurutkan dari `nomor` terbesar. Edisi tanpa nomor berada di akhir.
 - `teks` dan `aksen` harus punya kontras minimal 4,5:1 terhadap `latar` (WCAG AA). Kalau kurang, build gagal dan pesannya menyebut file, warna, serta rasionya.
 - `matahari` hanya hiasan, jadi tidak diperiksa. Pilih yang jelas berbeda dari `latar`.
 - `fontJudul` boleh dihapus. Judul lalu memakai huruf JAB. Kalau dipakai, simpan file `.woff2` di `public/fonts/` dan pastikan lisensinya mengizinkan pemakaian web. `skala` (0,5 sampai 2,5) menyesuaikan ukuran font yang terlalu sempit atau lebar.
+
+## Mengubah status acara
+
+Ubah `status` di `content/situs.json`:
+
+| Nilai | Beranda | Halaman tiket |
+|---|---|---|
+| `segera` | Segera hadir, tanpa tombol beli | Belum dijual |
+| `dijual` | Tombol "Beli tiket" | Alur pembelian |
+| `selesai` | Acara sudah selesai, mengarah ke arsip | Penjualan ditutup |
+
+Status tidak berubah sendiri mengikuti tanggal. File yang sama juga berisi alamat, petunjuk arah, dan kontak.
 
 ## Mengganti placeholder
 
