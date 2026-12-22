@@ -1,0 +1,30 @@
+@import "tailwindcss" source("../");
+
+/* Tetap di semua halaman. */
+@theme {
+  --color-tanah: #141c4a;
+  --color-tanah-teks: #ffffff;
+  --color-tanah-isi: #232d66;
+}
+
+/* Berganti per edisi. Nilainya dari themeVars(). */
+@theme inline {
+  --color-latar: var(--tema-latar);
+  --color-teks: var(--tema-teks);
+  --color-aksen: var(--tema-aksen);
+  --color-matahari: var(--tema-matahari);
+  --font-sans: var(--font-hanken), sans-serif;
+  --font-krona: var(--font-krona), sans-serif;
+  --font-judul: var(--tema-font-judul), sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-tanah);
+    color: var(--color-tanah-teks);
+    font-synthesis: none;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { background: var(--color-matahari); color: var(--color-tanah); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+}

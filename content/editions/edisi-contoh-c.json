@@ -1,0 +1,52 @@
+{
+  "slug": "edisi-contoh-c",
+  "nama": "Edisi Contoh C",
+  "nomor": "[PERLU DATA]",
+  "tahun": "[PERLU DATA]",
+  "tanggal": "[PERLU DATA]",
+  "tema": "[PERLU DATA]",
+  "deskripsi": "[PERLU DATA]",
+  "lineup": [
+    {
+      "nama": "[PERLU DATA]"
+    }
+  ],
+  "poster": {
+    "src": "/placeholder/edisi-contoh-c.svg",
+    "alt": "Poster contoh berupa ilustrasi tangan yang ramai dan berwarna-warni"
+  },
+  "foto": [
+    {
+      "src": null,
+      "rasio": "3/2",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "suasana panggung dan penonton di Aula Barat, lanskap"
+    },
+    {
+      "src": null,
+      "rasio": "4/5",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "potret satu penampil di panggung, tegak"
+    }
+  ],
+  "video": [
+    {
+      "judul": "[PERLU DATA]",
+      "url": null
+    }
+  ],
+  "isPlaceholder": true,
+  "theme": {
+    "latar": "#ff8fc0",
+    "teks": "#1b1430",
+    "aksen": "#4a1fa8",
+    "matahari": "#ffc21a",
+    "fontJudul": {
+      "nama": "Caveat Brush",
+      "file": "/fonts/caveat-brush-400-latin.woff2",
+      "skala": 1.4
+    }
+  }
+}

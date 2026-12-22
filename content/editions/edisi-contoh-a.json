@@ -1,0 +1,52 @@
+{
+  "slug": "edisi-contoh-a",
+  "nama": "Edisi Contoh A",
+  "nomor": "[PERLU DATA]",
+  "tahun": "[PERLU DATA]",
+  "tanggal": "[PERLU DATA]",
+  "tema": "[PERLU DATA]",
+  "deskripsi": "[PERLU DATA]",
+  "lineup": [
+    {
+      "nama": "[PERLU DATA]"
+    }
+  ],
+  "poster": {
+    "src": "/placeholder/edisi-contoh-a.svg",
+    "alt": "Poster contoh geometris dengan warna primer datar"
+  },
+  "foto": [
+    {
+      "src": null,
+      "rasio": "3/2",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "suasana panggung dan penonton di Aula Barat, lanskap"
+    },
+    {
+      "src": null,
+      "rasio": "4/5",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "potret satu penampil di panggung, tegak"
+    }
+  ],
+  "video": [
+    {
+      "judul": "[PERLU DATA]",
+      "url": null
+    }
+  ],
+  "isPlaceholder": true,
+  "theme": {
+    "latar": "#ffd000",
+    "teks": "#111111",
+    "aksen": "#a3130c",
+    "matahari": "#0057d9",
+    "fontJudul": {
+      "nama": "Jost",
+      "file": "/fonts/jost-latin.woff2",
+      "skala": 1.15
+    }
+  }
+}

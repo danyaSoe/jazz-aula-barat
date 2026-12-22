@@ -1,0 +1,31 @@
+{
+  "name": "jazz-aula-barat",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "check:edisi": "tsx scripts/check-edisi.ts",
+    "check:placeholder": "tsx scripts/check-placeholder.ts",
+    "test": "tsx --test tests/editions.test.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "prebuild": "npm run check:edisi",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

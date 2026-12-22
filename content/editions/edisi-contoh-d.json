@@ -1,0 +1,52 @@
+{
+  "slug": "edisi-contoh-d",
+  "nama": "Edisi Contoh D",
+  "nomor": "[PERLU DATA]",
+  "tahun": "[PERLU DATA]",
+  "tanggal": "[PERLU DATA]",
+  "tema": "[PERLU DATA]",
+  "deskripsi": "[PERLU DATA]",
+  "lineup": [
+    {
+      "nama": "[PERLU DATA]"
+    }
+  ],
+  "poster": {
+    "src": "/placeholder/edisi-contoh-d.svg",
+    "alt": "Poster contoh gelap yang hampir seluruhnya tipografi"
+  },
+  "foto": [
+    {
+      "src": null,
+      "rasio": "3/2",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "suasana panggung dan penonton di Aula Barat, lanskap"
+    },
+    {
+      "src": null,
+      "rasio": "4/5",
+      "alt": "[PERLU DATA]",
+      "kredit": "[PERLU DATA]",
+      "kebutuhan": "potret satu penampil di panggung, tegak"
+    }
+  ],
+  "video": [
+    {
+      "judul": "[PERLU DATA]",
+      "url": null
+    }
+  ],
+  "isPlaceholder": true,
+  "theme": {
+    "latar": "#120f1c",
+    "teks": "#cfc4ff",
+    "aksen": "#cfc4ff",
+    "matahari": "#cfc4ff",
+    "fontJudul": {
+      "nama": "Six Caps",
+      "file": "/fonts/six-caps-400-latin.woff2",
+      "skala": 2.4
+    }
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.DS_Store
+.impeccable/config.local.json
+.impeccable/mocks/arah/papan.png
+
+# File mentah besar (poster sumber, foto asli, video). Versi siap pakai masuk ke public/editions/.
+/bahan/

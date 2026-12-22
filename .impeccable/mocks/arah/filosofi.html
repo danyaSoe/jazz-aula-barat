@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filosofi, sketsa animasi Arah 1</title><link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#141c4a;color:#fff;font:400 18px/1.55 'Hanken Grotesk'}
+h1,h2,.logo{font-family:'Krona One';font-weight:400;text-wrap:balance}
+a{color:inherit;text-underline-offset:5px}a:focus-visible{outline:3px solid #ffe14a;outline-offset:4px}::selection{background:#ffe14a;color:#141c4a}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;--h:58%}
+.sky{position:absolute;inset:0 0 auto;height:var(--h);overflow:hidden}
+.sun{position:absolute;left:0;top:0;width:clamp(112px,15vw,190px);aspect-ratio:1;border-radius:50%;will-change:transform}
+nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;gap:28px;padding:18px clamp(24px,5vw,72px);align-items:center}.logo{font-size:21px;margin-right:auto}nav a{text-decoration:none;padding:10px 0}nav a[aria-current]{text-decoration:underline}
+.ground{position:absolute;inset:var(--h) 0 0;padding:14px clamp(24px,5vw,72px)}
+.dir{display:flex;justify-content:space-between;font-weight:700}
+.steps{position:relative;margin-top:clamp(14px,3vh,34px)}
+.step h1,.step h2{font-size:clamp(25px,3.7vw,50px);line-height:1.16;letter-spacing:-.02em;max-width:21ch;margin-bottom:12px}.step p{max-width:46ch}
+.layers{padding:72px 0 0}.layers header{padding:0 clamp(24px,5vw,72px) 32px}.layers h2{font-size:clamp(25px,3.7vw,50px);line-height:1.16;margin-bottom:12px}
+.lbl{display:flex;justify-content:space-between;padding:5px clamp(24px,5vw,72px)}.band{height:clamp(110px,16vw,190px);overflow:hidden}.band img{display:block;width:100%;height:100%;object-fit:cover}
+.end{padding:40px clamp(24px,5vw,72px) 80px}.btn{display:inline-block;background:#ffe14a;color:#141c4a;font-weight:700;padding:14px 24px;text-decoration:none}
+.note{font-size:16px;margin-top:24px}
+/* bergerak hanya jika JS aktif dan pengunjung tidak meminta gerak dikurangi */
+.gerak .track{height:520vh}.gerak .stage{position:sticky;top:0}.gerak .step{position:absolute;inset:0 0 auto;opacity:0}
+html:not(.gerak) .stage{height:auto;overflow:visible}html:not(.gerak) .sky{position:relative;height:58vh}html:not(.gerak) .ground{position:static;padding-bottom:24px}html:not(.gerak) .step+.step{margin-top:56px}
+@media(max-width:600px){nav{gap:18px}}
+</style>
+<div class="track"><div class="stage">
+<nav><a class="logo" href="#">JAB</a><a href="#" aria-current="page">Filosofi</a><a href="#arsip">Arsip</a><a href="#">Tiket</a></nav>
+<div class="sky" aria-hidden="true"><div class="sun"></div></div>
+<div class="ground"><div class="dir" aria-hidden="true"><span>Barat</span><span>Timur</span></div>
+<div class="steps">
+<div class="step"><h1>Matahari terbit di timur dan terbenam di barat.</h1><p>Filosofi Jazz Aula Barat mengikuti arah itu.</p></div>
+<div class="step"><h2>Terbit di timur</h2><p>Jazz Aula Timur (JAT) menjadi panggung bagi <i lang="en">upcoming artist</i>.</p></div>
+<div class="step"><h2>Terbenam di barat</h2><p>Jazz Aula Barat adalah <i lang="en">legacy concert</i>. Musisi jazz mapan tampil membawa karya panjang mereka.</p></div>
+<div class="step"><h2>Menghormati yang terdahulu</h2><p>JAB juga memberi penghormatan pada karya dan tokoh jazz terdahulu.</p></div>
+</div></div></div></div>
+<section class="layers" id="arsip"><header><h2>Setiap edisi menjadi satu lapisan</h2><p>Edisi yang sudah lewat tersimpan di bawah ufuk.</p></header>
+<div class="lbl"><b>Edisi [TAHUN]</b><span>GDV A</span></div><div class="band"><img src="gdv/a.png" alt="GDV A placeholder" style="object-position:50% 22%"></div>
+<div class="lbl"><b>Edisi [TAHUN]</b><span>GDV B</span></div><div class="band"><img src="gdv/b.png" alt="GDV B placeholder" style="object-position:50% 42%"></div>
+<div class="lbl"><b>Edisi [TAHUN]</b><span>GDV C</span></div><div class="band"><img src="gdv/c.png" alt="GDV C placeholder" style="object-position:50% 47%"></div>
+<div class="lbl"><b>Edisi [TAHUN]</b><span>GDV D</span></div><div class="band"><img src="gdv/d.png" alt="GDV D placeholder"></div>
+<div class="end"><a class="btn" href="#arsip">Jelajahi arsip</a><p class="note">Sketsa animasi. Semua GDV adalah placeholder.</p></div></section>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),freeze=q.has('p')?+q.get('p'):null
+const sky=$('.sky'),sun=$('.sun'),nav=$('nav'),ground=$('.ground'),track=$('.track'),steps=[...document.querySelectorAll('.step')]
+// tiap baris: waktu, 7 warna langit (atas ke ufuk), matahari, tanah
+const K=[
+[0,'#9db7ea #aec4ef #bccdf0 #ccd6ee #e2dfe2 #f2e2c8 #fadb9f','#ffd84a','#141c4a'],
+[.34,'#8fb0ec #9ebaee #acc5f0 #b8cdf1 #c5d5f2 #d1ddf3 #dde6f4','#ffe14a','#141c4a'],
+[.56,'#8d9fd6 #a9a8cc #c9b0b4 #e2b795 #efba74 #f6c25c #fbcf5c','#ffd23d','#1c1c48'],
+[.76,'#33386f #5a4672 #8a5068 #b9584f #d9713a #ea9434 #f4b94a','#ffe08a','#2a173c'],
+[.9,'#1b2254 #2a285d #443160 #6b3a5c #974a50 #c26241 #de8a3c','#ffc765','#1f1941'],
+[1,'#141c4a #1a204f #232555 #332b5a #4d3259 #713d52 #984d48','#ffb74f','#141c4a']]
+.map(([t,s,a,g])=>[t,[...s.split(' '),a,g].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)))])
+const cutsA=[20,38,54,68,80,90],cutsB=[24,44,60,73,83,91.5]
+const mix=(a,b,t)=>a+(b-a)*t, rgb=c=>`rgb(${c.map(Math.round)})`
+const lum=c=>c.map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)
+const range=[[0,.18],[.18,.44],[.44,.86],[.86,1.01]]
+function draw(p){
+ let i=0;while(i<K.length-2&&p>K[i+1][0])i++
+ const t=Math.min(1,Math.max(0,(p-K[i][0])/(K[i+1][0]-K[i][0]))),c=K[i][1].map((v,j)=>v.map((n,k)=>mix(n,K[i+1][1][j][k],t)))
+ const cut=[0,...cutsA.map((v,j)=>mix(v,cutsB[j],p)),100]
+ sky.style.background=`linear-gradient(${c.slice(0,7).map((v,j)=>`${rgb(v)} ${cut[j]}% ${cut[j+1]}%`)})`
+ sun.style.background=rgb(c[7]);ground.style.background=rgb(c[8])
+ nav.style.color=lum(c[0])>.21?'#141c4a':'#fff'
+ const W=sky.clientWidth,H=sky.clientHeight,r=sun.offsetWidth/2,th=Math.PI*1.13*Math.min(1,p/.94)
+ const x=W*mix(.8,.2,Math.min(1,p/.94)),s=mix(1,1.28,Math.max(0,(p-.5)/.5)),lewat=Math.max(0,(th-Math.PI)/(Math.PI*.13)),y=H-Math.sin(th)*H*.66*(th<Math.PI)+lewat*(r*1.28+12)
+ sun.style.transform=`translate(${x-r}px,${y-r}px) scale(${s})`
+ steps.forEach((el,n)=>{const[a,b]=range[n],f=.025
+  const o=Math.min(n?(p-a)/f:1,n<3?(b-p)/f:1,1);el.style.opacity=Math.max(0,o)})
+}
+if(freeze!==null||!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ document.documentElement.classList.add('gerak')
+ let cur=0,on=false
+ const goal=()=>Math.min(1,Math.max(0,-track.getBoundingClientRect().top/(track.offsetHeight-innerHeight)))
+ const tick=()=>{const g=goal();cur+=(g-cur)*.075;if(Math.abs(g-cur)<.0004){cur=g;on=false}draw(cur);if(on)requestAnimationFrame(tick)}
+ const kick=()=>{if(!on){on=true;requestAnimationFrame(tick)}}
+ if(freeze!==null)draw(freeze);else{addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>draw(cur));cur=goal();draw(cur)}
+}else{ // versi diam: satu adegan matahari menyentuh ufuk
+ draw(.8);steps.forEach(e=>e.style.opacity=1);addEventListener('resize',()=>{draw(.8);steps.forEach(e=>e.style.opacity=1)})}
+</script></html>

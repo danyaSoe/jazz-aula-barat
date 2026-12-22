@@ -1,0 +1,51 @@
+import fs from "node:fs";
+import path from "node:path";
+import { PLACEHOLDER_DIR } from "./edition-schema";
+import { loadEditions } from "./editions";
+
+export type Temuan = { file: string; letak: string; isi: string };
+
+const POLA = /\[[^[\]]*PERLU DATA[^[\]]*\]/g;
+/** Mendefinisikan atau mencari penandanya, bukan memakainya. */
+const DIABAIKAN = ["src/lib/edition-schema.ts", "src/lib/placeholders.ts"];
+
+export function cariPlaceholder(root = process.cwd()): Temuan[] {
+  const temuan: Temuan[] = [];
+
+  for (const e of loadEditions(root)) {
+    const file = `content/editions/${e.slug}.json`;
+    const catat = (letak: string, isi: string) => temuan.push({ file, letak, isi });
+    if (e.isPlaceholder) catat("isPlaceholder", "edisi contoh, ganti atau hapus");
+    if (e.poster.src.startsWith(PLACEHOLDER_DIR)) catat("poster.src", `poster placeholder ${e.poster.src}`);
+    e.foto.forEach((f, i) => {
+      if (!f.src || f.src.startsWith(PLACEHOLDER_DIR)) catat(`foto.${i}.src`, `foto belum ada: ${f.kebutuhan ?? f.alt}`);
+    });
+    e.video.forEach((v, i) => {
+      if (!v.url) catat(`video.${i}.url`, "video belum ada");
+    });
+    jelajahi(e, "", catat);
+  }
+
+  // Teks yang ditulis langsung di halaman dan aset SVG.
+  for (const dir of ["src", "public"]) {
+    const isiDir = fs.readdirSync(path.join(root, dir), { recursive: true, encoding: "utf8" });
+    for (const nama of isiDir.sort()) {
+      const file = path.posix.join(dir, nama.replaceAll("\\", "/"));
+      if (!/\.(tsx?|css|svg|json|md)$/.test(file) || DIABAIKAN.includes(file)) continue;
+      fs.readFileSync(path.join(root, file), "utf8")
+        .split("\n")
+        .forEach((baris, i) => {
+          for (const isi of baris.match(POLA) ?? []) temuan.push({ file, letak: `baris ${i + 1}`, isi });
+        });
+    }
+  }
+  return temuan;
+}
+
+function jelajahi(nilai: unknown, letak: string, catat: (letak: string, isi: string) => void): void {
+  if (typeof nilai === "string") {
+    for (const isi of nilai.match(POLA) ?? []) catat(letak, isi);
+  } else if (nilai && typeof nilai === "object") {
+    for (const [k, v] of Object.entries(nilai)) jelajahi(v, letak ? `${letak}.${k}` : k, catat);
+  }
+}
