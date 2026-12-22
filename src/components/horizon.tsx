@@ -24,12 +24,14 @@ export function Sun({ x = 25, terbenam = 0.5, ukuran = "8rem" }: SunProps) {
  * Langit di atas garis ufuk. Isinya berdiri di ufuk, dan yang mengikutinya di
  * halaman adalah tanah. Dipakai di semua halaman; warnanya mengikuti tema.
  */
-export function Horizon({ sun, className = "", children }: { sun?: SunProps; className?: string; children: ReactNode }) {
+export function Horizon({ sun, className = "", children }: { sun?: SunProps | false; className?: string; children: ReactNode }) {
   return (
     <div className={`relative isolate flex flex-col overflow-hidden border-b-4 border-matahari bg-latar text-teks ${className}`}>
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <Sun {...sun} />
-      </div>
+      {sun !== false && (
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Sun {...sun} />
+        </div>
+      )}
       {children}
     </div>
   );
