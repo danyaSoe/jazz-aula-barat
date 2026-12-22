@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeretPenampil } from "@/components/deret-penampil";
-import { TAUTAN, TOMBOL } from "@/components/gaya-aksi";
+import { TAUTAN } from "@/components/gaya-aksi";
 import { FotoEdisi, Label, Poster } from "@/components/media";
+import { Miring } from "@/components/miring";
 import { NavSenja } from "@/components/senja/nav-senja";
 import { Pemandangan } from "@/components/senja/pemandangan";
 import { SiteFooter } from "@/components/site-footer";
+import { TombolMagnet } from "@/components/tombol-magnet";
 import { VideoYoutube } from "@/components/video-youtube";
 import { type Edition, youtubeId } from "@/lib/edition-schema";
 import { loadEditions } from "@/lib/editions";
-import { formatTanggal } from "@/lib/format";
 import { situs } from "@/lib/situs";
 import { saatEdisi, themeVars } from "@/lib/theme";
 
@@ -48,7 +49,7 @@ export default async function DetailEdisi({ params }: Props) {
         <div className="relative isolate">
           {/* Langit berhenti sebelum tepi bawah poster, jadi posternya menggantung melewati ufuk. */}
           <div className="absolute inset-x-0 top-0 bottom-40 -z-10 [--x:15%] md:bottom-36 md:[--x:51%]">
-            <Pemandangan p={saat} gedung={false} matahari={[{ x: "var(--x)", p: saat }]} />
+            <Pemandangan p={saat} gedung={false} matahari={{ x: "var(--x)", p: saat }} />
           </div>
           <div className="mx-auto grid max-w-7xl px-5 pt-28 md:grid-cols-[1fr_auto] md:gap-12 md:px-10">
             <div className="pb-10 md:pb-40">
@@ -59,32 +60,21 @@ export default async function DetailEdisi({ params }: Props) {
                 </div>
               )}
               {i === 0 && situs.status === "dijual" && (
-                <Link href="/tiket" className={`mt-6 ${TOMBOL}`}>
+                <TombolMagnet href="/tiket" className="mt-6">
                   Beli tiket
-                </Link>
+                </TombolMagnet>
               )}
             </div>
             <div className="w-[min(68vw,20rem)] self-end justify-self-end md:mr-[4vw] md:w-[min(30vw,27rem,50svh)]">
-              <Poster poster={e.poster} sizes="(min-width: 48rem) 30vw, 68vw" />
+              <Miring sudut={8}>
+                <Poster poster={e.poster} sizes="(min-width: 48rem) 30vw, 68vw" />
+              </Miring>
             </div>
           </div>
         </div>
 
-        <section className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8 px-5 py-14 md:grid-cols-[1fr_2fr] md:px-10 md:pt-16 md:pb-24">
-          <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] content-start gap-x-3 gap-y-1.5">
-            {[
-              ["Tanggal", formatTanggal(e.tanggal)],
-              ["Tahun", e.tahun],
-              ["Nomor", e.nomor],
-              ["Tema", e.tema],
-            ].map(([k, v]) => (
-              <div key={k} className="contents">
-                <dt>{k}</dt>
-                <dd className="font-bold [overflow-wrap:anywhere]">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="max-w-[62ch] text-lg md:text-xl">
+        <section className="px-5 py-14 md:px-10 md:pt-20 md:pb-24">
+          <div className="mx-auto max-w-[62ch] text-lg md:text-xl">
             <p className="whitespace-pre-line">{e.deskripsi}</p>
             {e.sumber && (
               <p className="mt-4 text-lg">
@@ -152,7 +142,9 @@ function EdisiLain({ e, arah, kanan = false }: { e: Edition; arah: string; kanan
   return (
     <Link href={`/arsip/${e.slug}`} className={`group flex flex-col gap-5 sm:items-end ${kanan ? "items-end text-right sm:flex-row-reverse" : "sm:flex-row"}`} style={themeVars(e.theme)}>
       <div className="w-24 md:w-36">
-        <Poster poster={{ ...e.poster, alt: "" }} sizes="9rem" />
+        <Miring>
+          <Poster poster={{ ...e.poster, alt: "" }} sizes="9rem" />
+        </Miring>
       </div>
       <p>
         {arah}

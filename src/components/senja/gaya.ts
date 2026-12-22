@@ -32,7 +32,7 @@ export function terbenam(p: number): Gaya {
 const TIBA = 0.7;
 
 /**
- * Perjalanan sehari untuk halaman filosofi: terbit di timur (kanan), melewati langit,
+ * Perjalanan sehari untuk halaman sejarah: terbit di timur (kanan), melewati langit,
  * lalu terbenam di belakang Aula Barat. Setelah TIBA, sama dengan `terbenam`.
  */
 export function perjalanan(j: number): Gaya {

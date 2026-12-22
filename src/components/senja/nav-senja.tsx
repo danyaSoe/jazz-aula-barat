@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const HALAMAN = [
-  ["Filosofi", "/filosofi"],
+  ["Beranda", "/"],
+  ["Sejarah", "/sejarah"],
   ["Arsip", "/arsip"],
   ["Tiket", "/tiket"],
 ] as const;

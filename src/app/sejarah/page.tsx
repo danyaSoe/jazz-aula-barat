@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { TOMBOL } from "@/components/gaya-aksi";
 import type { ReactNode } from "react";
-import { DeretEdisi } from "@/components/deret-edisi";
 import { NavSenja } from "@/components/senja/nav-senja";
 import { Panggung } from "@/components/senja/panggung";
 import { Pemandangan } from "@/components/senja/pemandangan";
 import { SiteFooter } from "@/components/site-footer";
-import { loadEditions } from "@/lib/editions";
+import { situs } from "@/lib/situs";
 
 export const metadata: Metadata = {
-  title: "Filosofi",
-  description: "Matahari terbit di timur dan terbenam di barat. Makna di balik Jazz Aula Barat.",
+  title: "Sejarah",
+  description: "Sejarah Jazz Aula Barat, konser jazz tahunan di Aula Barat ITB.",
 };
 
 type Bab = {
@@ -25,7 +22,7 @@ type Bab = {
 };
 
 const BAB: Bab[] = [
-  { dari: 0, sampai: 0.18, diam: 0, judul: "Matahari terbit di timur dan terbenam di barat", isi: "Filosofi Jazz Aula Barat mengikuti perjalanan itu." },
+  { dari: 0, sampai: 0.18, diam: 0, judul: "Sejarah Jazz Aula Barat", isi: "Perjalanannya mengikuti matahari: terbit di timur, terbenam di barat." },
   {
     dari: 0.18,
     sampai: 0.38,
@@ -54,10 +51,10 @@ const BAB: Bab[] = [
 
 const JUDUL = "mx-auto max-w-[17ch] font-tajuk text-[clamp(2.5rem,min(7vw,9svh),5.5rem)] leading-[0.95] font-semibold";
 
-export default function Filosofi() {
+export default function Sejarah() {
   return (
     <>
-      <NavSenja aktif="/filosofi" />
+      <NavSenja aktif="/sejarah" />
       <main className="overflow-x-clip bg-malam text-gading">
         <Panggung label="Perjalanan matahari" gerak="perjalanan" awal={0} panjang={420}>
           <div data-panggung className="absolute inset-0 hidden gerak:block">
@@ -82,16 +79,8 @@ export default function Filosofi() {
           })}
         </Panggung>
 
-        <section className="pt-20 pb-20 text-center md:pt-28">
-          <div className="relative z-10 px-5">
-            <h2 className={JUDUL}>Setiap edisi punya senjanya sendiri</h2>
-            <Link href="/arsip" className={`mt-8 ${TOMBOL}`}>
-              Jelajahi arsip
-            </Link>
-          </div>
-          <div className="text-left">
-            <DeretEdisi edisi={loadEditions().slice(0, 3)} />
-          </div>
+        <section className="px-5 py-20 md:px-10 md:py-28">
+          <p className="mx-auto max-w-[62ch] text-lg whitespace-pre-line md:text-xl">{situs.sejarah}</p>
         </section>
       </main>
       <SiteFooter />

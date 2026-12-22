@@ -201,3 +201,67 @@
     transform: translate3d(calc(var(--arah) * 100vw), 0, 0) rotate(calc(var(--arah) * 14deg));
   }
 }
+
+/* ---------- Beranda ---------- */
+
+/* Semua gerak di bawah ini mengikuti scroll. Tanpa dukungan peramban, isinya tampil utuh dan diam. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Sejarah: isinya menempel di layar selama ruang scroll-nya dilewati. */
+    .baca {
+      height: calc(max(100svh, 35rem) + 110svh);
+      view-timeline: --baca;
+    }
+    .baca-isi {
+      position: sticky;
+      top: min(0px, 100svh - 35rem);
+      min-height: max(100svh, 35rem);
+    }
+    .terbit {
+      animation: terbit cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: --baca;
+      animation-range: entry calc(45% + var(--i) * 15%) entry calc(85% + var(--i) * 15%);
+    }
+    .kata {
+      animation: kata linear both;
+      animation-timeline: --baca;
+      animation-range: contain calc(var(--i) * 75%) contain calc(var(--i) * 75% + 12%);
+    }
+    /* Edisi: kartu datang dari kanan, satu per satu. */
+    .rel {
+      view-timeline: --rel;
+    }
+    .kartu-masuk {
+      animation: dari-kanan cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: --rel;
+      animation-range: entry calc(48% + var(--i) * 6%) entry calc(92% + var(--i) * 6%);
+    }
+    /* Tiket: karcisnya berputar naik. */
+    .karcis {
+      animation: karcis cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes terbit {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+@keyframes kata {
+  from {
+    opacity: 0.16;
+  }
+}
+@keyframes dari-kanan {
+  from {
+    transform: translate3d(100vw, 0, 0) rotate(8deg);
+  }
+}
+@keyframes karcis {
+  from {
+    transform: translate3d(0, 9rem, 0) rotate(-9deg) scale(0.82);
+    opacity: 0.2;
+  }
+}

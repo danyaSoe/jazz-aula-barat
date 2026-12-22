@@ -35,9 +35,9 @@ Filosofinya mengikuti arah matahari. Matahari terbit di timur, yaitu Jazz Aula T
 
 ## Capabilities and Constraints
 
-**Halaman:** beranda, filosofi, arsip, detail edisi, tiket.
+**Halaman:** beranda, sejarah, arsip, detail edisi, tiket.
 
-**Cakupan:** situs ini hanya untuk JAB. JAT bukan bagian situs dan cukup disebut singkat di halaman filosofi.
+**Cakupan:** situs ini hanya untuk JAB. JAT bukan bagian situs dan cukup disebut singkat di halaman sejarah.
 
 **Bahasa:** Indonesia.
 

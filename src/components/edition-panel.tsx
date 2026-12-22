@@ -21,7 +21,7 @@ export function EditionPanel({ edisi }: { edisi: Edition }) {
     <article className="row-span-2 grid grid-rows-subgrid bg-malam text-gading" style={themeVars(edisi.theme)}>
       <div className="relative isolate flex flex-col px-6 pt-8">
         <div className="absolute inset-0 -z-10">
-          <Pemandangan p={0} gedung={false} matahari={[{ x: "22%", p: 0.2 }]} />
+          <Pemandangan p={0} gedung={false} matahari={{ x: "22%", p: 0.2 }} />
         </div>
         <h2 className="mb-3 font-tajuk text-4xl leading-none font-semibold">{edisi.nama}</h2>
         {edisi.isPlaceholder && (

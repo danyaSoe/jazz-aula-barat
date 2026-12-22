@@ -6,18 +6,14 @@ type Matahari = {
   x?: string;
   /** Saat matahari ini: 0 di atas ufuk, 1 terbenam. */
   p: number;
-  /** Warna pendar edisi. Tanpa ini, memakai tema induknya. */
-  cahaya?: string;
 };
 
 type Props = {
   /** Saat senja: 0 matahari terbenam, 1 malam. */
   p: number;
-  /** Saat di tepi kanan, untuk satu langit yang makin malam ke arah kanan. */
-  sampai?: number;
   gerak?: Gerak;
   gedung?: boolean;
-  matahari?: Matahari[];
+  matahari?: Matahari;
   /** Diisi hanya kalau gambarnya perlu dibacakan. Selain itu, pemandangan dianggap hiasan. */
   label?: string;
   className?: string;
@@ -27,35 +23,27 @@ type Props = {
  * Satu-satunya langit, matahari, dan Aula Barat di situs ini. Mengisi induknya yang `relative`,
  * dan semua ukurannya mengikuti kotak itu.
  */
-export function Pemandangan({ p, sampai = p, gerak = "terbenam", gedung = true, matahari = [{ p }], label, className = "" }: Props) {
+export function Pemandangan({ p, gerak = "terbenam", gedung = true, matahari = { p }, label, className = "" }: Props) {
   const gaya = GERAK[gerak];
-  const g = gaya((p + sampai) / 2);
-  const gelap = (n: number) => `rgb(0 0 0 / ${Number(gaya(n).malam.opacity).toFixed(3)})`;
-  const malam: CSSProperties =
-    sampai === p ? g.malam : { maskImage: `linear-gradient(to right, ${gelap(p)}, ${gelap(p + (sampai - p) / 2)}, ${gelap(sampai)})` };
+  const g = gaya(p);
+  const gm = gaya(matahari.p);
 
   return (
     <div {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })} className={`pemandangan ${className}`}>
       <link rel="preload" as="image" href="/senja/awan-jauh.webp" fetchPriority="high" />
       <div className="langit" />
-      <div data-lapisan="malam" className="langit-malam" style={malam} />
+      <div data-lapisan="malam" className="langit-malam" style={g.malam} />
       <div data-lapisan="awan" className="absolute inset-0" style={g.awan}>
         <div className="awan top-[33%] h-[42%] bg-[url(/senja/awan-jauh.webp)]" />
       </div>
-      {matahari.map((m, i) => {
-        const gm = gaya(m.p);
-        const letak = { ...(m.x && { left: m.x }), ...(m.cahaya && { "--tema-cahaya": m.cahaya }) } as CSSProperties;
-        return (
-          <div key={i} className="di-matahari" style={letak}>
-            <div data-lapisan="pendar" style={gm.pendar}>
-              <div className="pendar-luas" />
-            </div>
-            <div data-lapisan="matahari" style={gm.matahari}>
-              <div className="inti-surya" />
-            </div>
-          </div>
-        );
-      })}
+      <div className="di-matahari" style={{ left: matahari.x }}>
+        <div data-lapisan="pendar" style={gm.pendar}>
+          <div className="pendar-luas" />
+        </div>
+        <div data-lapisan="matahari" style={gm.matahari}>
+          <div className="inti-surya" />
+        </div>
+      </div>
       <div data-lapisan="awan" className="absolute inset-0" style={g.awan}>
         <div className="awan top-[50%] h-[28%] bg-[url(/senja/awan-dekat.webp)]" />
       </div>

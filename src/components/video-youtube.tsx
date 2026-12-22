@@ -27,7 +27,7 @@ export function VideoYoutube({ judul, id }: { judul: string; id: string | null }
         title={judul}
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         referrerPolicy="strict-origin-when-cross-origin"
-        className="block aspect-video w-full"
+        className="block aspect-video w-full rounded-2xl"
       />
     );
   }
@@ -35,7 +35,7 @@ export function VideoYoutube({ judul, id }: { judul: string; id: string | null }
     <button
       type="button"
       onClick={() => setPutar(true)}
-      className="group relative isolate flex aspect-video w-full cursor-pointer flex-col items-start justify-between overflow-hidden bg-nila p-5 text-left text-gading md:p-8"
+      className="group relative isolate flex aspect-video w-full cursor-pointer flex-col items-start justify-between overflow-hidden rounded-2xl bg-nila p-5 text-left text-gading md:p-8"
     >
       <span className="font-tajuk text-3xl leading-none font-semibold underline-offset-4 group-hover:underline md:text-4xl">
         <span className="sr-only">Putar video: </span>

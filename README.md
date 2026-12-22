@@ -5,7 +5,7 @@ Situs Jazz Aula Barat (JAB), konser jazz tahunan di Aula Barat ITB. Dibuat denga
 | Halaman | Isi |
 |---|---|
 | `/` | Beranda |
-| `/filosofi` | Cerita matahari terbenam |
+| `/sejarah` | Sejarah Jazz Aula Barat. Teksnya di `sejarah`, file `content/situs.json` |
 | `/arsip`, `/arsip/<slug>` | Semua edisi dan detail tiap edisi |
 | `/tiket` | Prototipe pembelian. Hanya simulasi, tanpa pembayaran sungguhan |
 | `/pratinjau` | Alat kerja: semua edisi berdampingan |
@@ -68,11 +68,12 @@ Contoh poster dan foto yang sudah terisi:
 | `slug` | Huruf kecil, angka, dan tanda hubung. Sama dengan nama file |
 | `nama` | Judul yang tampil |
 | `nomor`, `tahun` | Angka tanpa tanda kutip, atau `"[PERLU DATA]"` |
-| `tanggal` | `"TTTT-BB-HH"`, atau `"[PERLU DATA]"` |
-| `tema`, `deskripsi` | Teks. Pisahkan paragraf dengan `\n\n` |
+| `tanggal` | `"TTTT-BB-HH"`, atau `"[PERLU DATA]"`. Tampil di alur tiket dan `/pratinjau` |
+| `tema` | Teks. Bagian sebelum titik dua tampil di kartu edisi, misalnya "10 Jazz Curiosity" |
+| `deskripsi` | Teks. Pisahkan paragraf dengan `\n\n` |
 | `sumber` | Boleh dihapus. Diisi `{ "nama": "...", "url": "https://..." }` kalau `deskripsi` diambil dari tulisan pihak lain |
 | `lineup` | Daftar `{ "nama": "...", "tingkat": "...", "peran": "..." }`. `tingkat` menentukan besar nama: `utama` (paling besar), `pendamping`, atau `penghargaan` (penerima Jazz Aula Barat Award). Tanpa `tingkat`, namanya paling kecil. `peran` boleh dihapus dan hanya tampil di `/pratinjau` |
-| `poster` | `src` (path dari folder `public`), `alt` (gambaran isi poster), dan `rasio` lebar/tinggi seperti `"4/5"`. `rasio` boleh dihapus kalau posternya A4 tegak. Poster selalu tampil utuh |
+| `poster` | `src` (path dari folder `public`), `alt` (gambaran isi poster), dan `rasio` lebar/tinggi seperti `"4/5"`. `rasio` boleh dihapus kalau posternya 4:5, rasio yang dipakai semua edisi. Poster selalu tampil utuh |
 | `foto` | Daftar foto, boleh kosong: `[]` |
 | `video` | Daftar `{ "judul": "...", "url": "https://youtu.be/..." }`, boleh kosong: `[]` |
 | `isPlaceholder` | `true` menampilkan label "Placeholder" |
@@ -97,10 +98,10 @@ Ubah `status` di `content/situs.json`:
 | Nilai | Beranda | Halaman tiket |
 |---|---|---|
 | `segera` | Segera hadir, tanpa tombol beli | Belum dijual |
-| `dijual` | Tombol "Beli tiket" | Alur pembelian |
-| `selesai` | Acara sudah selesai, mengarah ke arsip | Penjualan ditutup |
+| `dijual` | Karcis dengan tombol "Beli tiket" | Alur pembelian |
+| `selesai` | Acara sudah selesai | Penjualan ditutup |
 
-Status tidak berubah sendiri mengikuti tanggal. File yang sama juga berisi alamat, petunjuk arah, dan kontak.
+Status tidak berubah sendiri mengikuti tanggal. File yang sama juga berisi alamat, petunjuk arah, kontak, dan teks sejarah.
 
 ## Mengubah harga tiket
 
@@ -116,7 +117,7 @@ Kategori dan harga simulasi ada di `KATEGORI`, file `src/services/tiket/mock.ts`
 Jalankan `npm run check:placeholder` untuk melihat yang tersisa dan letaknya.
 
 - **Teks:** ganti `[PERLU DATA]` di file edisinya.
-- **Poster:** simpan file asli, lalu ubah `poster.src` dan `poster.alt`. Isi `poster.rasio` kalau posternya bukan A4 tegak.
+- **Poster:** simpan file asli, lalu ubah `poster.src` dan `poster.alt`. Pakai rasio 4:5 (misalnya 1080 x 1350 px) supaya semua edisi seragam. Kalau tidak bisa, isi `poster.rasio`.
 - **Foto:** isi `src`, `alt`, dan `kredit`. `kebutuhan` boleh dihapus setelah `src` terisi. Sesuaikan `rasio` dengan foto supaya tidak terpotong.
 - **Video:** ganti `"url": null` dengan tautan YouTube, lalu isi `judul`.
 

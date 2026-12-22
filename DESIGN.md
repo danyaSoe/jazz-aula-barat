@@ -20,7 +20,7 @@ Matahari terbenam di barat, dan JAB adalah konser di Aula Barat. Situs ini satu 
 - Langit selalu berurutan dari `malam` ke `ambar`, diinterpolasi di OKLCH. Versi sRGB ada sebagai cadangan.
 - Di CSS biasa, baca warna edisi lewat `var(--tema-cahaya)`, bukan `var(--color-cahaya)`: yang kedua dihitung di akar halaman dan kosong.
 - Teks `gading` hanya di atas `malam` sampai `lembayung`. Jangan menaruh teks di atas `mawar`, `bara`, atau matahari.
-- Tombol utama: latar `ambar`, teks `malam`, sudut siku.
+- Tombol utama: latar `ambar`, teks `malam`, berbentuk pil.
 - Hijau dan biru kehijauan pada logo tidak dipakai di luar logo.
 
 ## Yang berganti per edisi
@@ -44,23 +44,25 @@ Lapisan dari belakang: langit, awan jauh, pendar, matahari, awan dekat, kabut, p
 
 | Halaman | Senja |
 |---|---|
-| Beranda | Hero dari senja ke malam. Sesudahnya tetap malam sampai lokasi, dengan lampu aula menyala |
-| Filosofi | Matahari terbit di timur, lewat di atas atap, lalu terbenam di belakang Aula Barat |
-| Arsip | Satu ufuk menyambung. Tiap edisi punya mataharinya sendiri, makin lama makin malam |
-| Detail edisi | Matahari edisi itu, pada saat yang sama dengan di arsip. Langitnya pendek, dan poster menggantung melewati ufuk |
+| Beranda | Hero dari senja ke malam. Sesudahnya tetap malam. Gambar Aula Barat hanya ada di hero |
+| Sejarah | Matahari terbit di timur, lewat di atas atap, lalu terbenam di belakang Aula Barat |
+| Arsip | Satu matahari di satu langit yang diam. Hanya kartu edisi yang bergeser di depannya |
+| Detail edisi | Matahari edisi itu, makin lama edisinya makin malam. Langitnya pendek, dan poster menggantung melewati ufuk |
 | Tiket | Matahari turun setiap kali langkah maju |
 
 ## Poster
 
-Selalu utuh, tanpa filter dan tanpa teks di atasnya. `Poster` memberi cahaya lembut warna edisi di belakangnya.
+Selalu utuh, tanpa filter dan tanpa teks di atasnya. Hanya sudutnya yang membulat, sebanding dengan lebarnya. `Poster` memberi cahaya lembut warna edisi di belakangnya.
 
 ## Gerak
 
-- `src/components/senja/gaya.ts` menentukan semua lapisan: `terbenam` untuk senja ke malam, `perjalanan` untuk halaman filosofi. `Panggung` menjalankannya mengikuti scroll. Hanya `transform` dan `opacity`.
+- `src/components/senja/gaya.ts` menentukan semua lapisan: `terbenam` untuk senja ke malam, `perjalanan` untuk halaman sejarah. `Panggung` menjalankannya mengikuti scroll. Hanya `transform` dan `opacity`.
 - `prefers-reduced-motion` dan peramban tanpa JavaScript mendapat gambar diam yang utuh, tanpa ruang scroll tambahan.
 - Status acara menentukan titik awal: `segera` dan `dijual` mulai saat senja, `selesai` mulai saat petang.
 
 - Nama penampil di detail edisi menggelinding masuk dari kiri dan kanan mengikuti scroll, lewat `.gulung` di `globals.css`. Peramban tanpa `animation-timeline` menampilkannya diam.
+- Beranda punya tiga gerak yang berbeda setelah hero: kata-kata sejarah menyala satu per satu, kartu edisi datang dari kanan lalu bisa digeser, dan karcis berputar naik. Semuanya CSS `animation-timeline` di `globals.css`.
+- Kartu edisi miring mengikuti kursor lewat `Miring`. Layar sentuh dan `prefers-reduced-motion` tidak mendapat gerak kursor.
 
 ## Penampil
 
@@ -72,15 +74,15 @@ Disusun seperti poster festival, dengan huruf saja: tanpa kotak dan tanpa ketera
 
 ## Huruf
 
-- **Judul:** Truculenta (`font-tajuk`), tebal 600-700, huruf biasa tanpa kapital semua. Untuk judul halaman, judul bagian, serta tanggal dan tempat di hero. Minimal 24 px; di bawah itu pakai Hanken Grotesk.
+- **Judul:** Truculenta (`font-tajuk`), tebal 600-700, huruf biasa tanpa kapital semua. Untuk judul halaman, dan judul bagian. Minimal 24 px; di bawah itu pakai Hanken Grotesk.
 - **Isi:** Hanken Grotesk (`font-sans`). Untuk paragraf, tombol, nav, formulir, dan label.
 - Truculenta punya karakter kuat seperti huruf logo. Jangan menulis ulang nama acara dengannya di dekat logo.
 - File Truculenta sudah dipangkas: lebar 80, ukuran optik 72, tebal 400-700.
 
 ## Aksi dan layar kecil
 
-- Tombol dan tautan memakai `TOMBOL` dan `TAUTAN` dari `src/components/gaya-aksi.ts`. Satu tombol amber per bagian; aksi lain berupa tautan.
-- Selama tiket dijual, "Beli tiket" ada di hero, di akhir beranda, dan di detail edisi terbaru.
+- Tombol dan tautan memakai `TOMBOL` dan `TAUTAN` dari `src/components/gaya-aksi.ts`. Ajakan utama halaman memakai `TombolMagnet`, yang lebih besar dan tertarik ke arah kursor. Satu tombol amber per bagian; aksi lain berupa tautan.
+- Selama tiket dijual, "Beli tiket" ada di akhir beranda dan di detail edisi terbaru.
 - Di arsip, poster edisi berikutnya harus mengintip di tepi kanan layar 360 px.
 - Semua halaman harus tetap terbaca pada lebar 320 px dan teks 200%.
 
