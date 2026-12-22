@@ -13,7 +13,8 @@
   ],
   "poster": {
     "src": "/placeholder/edisi-contoh-a.svg",
-    "alt": "Poster contoh geometris dengan warna primer datar"
+    "alt": "Poster contoh geometris dengan warna primer datar",
+    "fokus": "50% 22%"
   },
   "foto": [
     {
